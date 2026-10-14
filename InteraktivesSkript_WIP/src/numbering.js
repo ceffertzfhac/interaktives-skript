@@ -176,12 +176,18 @@ function numberImages(page, prefix, state, figNumbers) {
 //   <a class="xref" data-ref-box="bsp-...">  -> "Beispiel 1.1.2" (Box-id)
 // Formelnummern kommen aus MathJax' Label-Register (allLabels: label ->
 // {tag, id}); MathJax rendert \ref selbst nur als Text, nicht als Link.
+//
+// KURZFORMEN (data-ref-form), fuer Stellen, an denen der Druck abkuerzt --
+// die Entscheidungsbaeume des Anhangs schreiben "-> Abschn. 1.2", "-> Kap. 1",
+// "-> Abb. A.3":
+//   data-ref-form="kurz" -> "Abb. N" bzw. "Abschn. N"
+//   data-ref-form="kap"  -> "Kap. N" (nur Abschnitte; N = erste Stelle)
 function resolveFigRefs(figNumbers) {
     document.querySelectorAll('a[data-ref-fig]').forEach(a => {
         const key = a.dataset.refFig;
         const num = figNumbers[key];
         if (num === undefined) return;
-        a.textContent = 'Abbildung ' + num;
+        a.textContent = (a.dataset.refForm === 'kurz' ? 'Abb. ' : 'Abbildung ') + num;
         a.setAttribute('href', '#' + key);
     });
 }
@@ -193,7 +199,10 @@ function resolveSecRefs() {
         const page = byId[a.dataset.refSec];
         if (!page) return;
         const n = titelNummer(page.title);
-        a.textContent = 'Abschnitt ' + (n || page.title);
+        const form = a.dataset.refForm;
+        a.textContent = (n && form === 'kap')  ? 'Kap. ' + n.split('.')[0]
+                      : (n && form === 'kurz') ? 'Abschn. ' + n
+                      : 'Abschnitt ' + (n || page.title);
         a.setAttribute('href', '#' + page.id);
     });
 }
