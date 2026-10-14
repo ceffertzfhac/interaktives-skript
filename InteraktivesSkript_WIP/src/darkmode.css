@@ -193,6 +193,14 @@ img {
     filter: none;
     mix-blend-mode: normal;
 }
+/* Fotos (class="grafik foto", P15) nicht invertieren -- die Sammelregel oben
+   machte sie zum Negativ (Tachometer gruenlich, Schneespur dunkel). Leicht
+   gedaempft, damit helle Fotos auf dunklem Grund nicht blenden
+   (Nutzerentscheidung 2026-10-14). */
+img.foto {
+    filter: brightness(0.85);
+    mix-blend-mode: normal;
+}
 #kontakt {
     background-color: var(--bg);
 }

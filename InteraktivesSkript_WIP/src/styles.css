@@ -404,6 +404,18 @@ mjx-container[display="true"] > svg { max-width: 100%; height: auto; }
     color: var(--ink-3);
     text-align: left;
 }
+/* Weisse Kacheln im Hellmodus (P15, Nutzerentscheidung 2026-10-14): Zeichnungen
+   und Diagramme werden mit dem Untergrund MULTIPLIZIERT -- Weiss nimmt die
+   Farbe von Papier bzw. Kasten an, Linien und Farben bleiben (die Toenungen
+   sind so hell, dass sie kaum mitfaerben). Keine Datei geaendert, gilt fuer
+   jedes kuenftige Bild automatisch. Fotos (.foto) sind ausgenommen: sie
+   werden nicht eingefaerbt. Nur im HELLmodus -- der Dunkelmodus hat seine
+   eigene Mischung (invert + lighten, darkmode.css), und ohne den :not()-
+   Filter gewaenne diese spezifischere Regel dort und braeche sie. Im Druck
+   (weisses Papier) aendert Multiplizieren nichts. */
+:root:not([data-darkmode="1"]) #paper img.grafik:not(.foto) {
+    mix-blend-mode: multiply;
+}
 #paper figure.abbildung .fig-label {
     font-weight: 600;
     color: var(--ink-2);
