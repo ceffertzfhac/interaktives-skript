@@ -37,6 +37,49 @@ zweites Mal prüft):
 | `65c798d`, `8b1ac66`, `830dcf9` | Neubauten des PDF | kein Inhalt — **aber** Verifikationsgrundlage, s. P26-2 |
 | `54304e1`, `6b5566c`, `4063250` | AP8a–c, fünf doppelte `\label` | stammen **aus** diesem Register (P21-A8); im WIP waren die Labels nie doppelt |
 
+### Runde `1c64edd` → `e764b98` (Bestandsaufnahme 14.10.2026, noch nicht nachgezogen)
+
+27 Quell-Commits (28.09.–01.10.2026). Gefunden beim Lauf von
+`quelle_pruefen.sh` während P16-10.
+
+**Ohne WIP-Anteil, geprüft am 2026-10-14:**
+
+| Quell-Commit | Was | Warum nichts zu tun |
+|---|---|---|
+| `e40973d` | Schwingungen: Label-Tippfehler `…schwingung2` → `…schwingung_2` | stammt **aus** dem WIP (P21-4, Quellfehler Nr. 8); das WIP verweist längst auf die Kosinus-Form (Fragmentkopf `ch_04_01_schwingungen.html`) |
+| `432d30a` | Schwingungen: „(siehe Abbildung …)" gestrichen | stammt **aus** dem WIP (P21-4, Quellfehler Nr. 7); im WIP nie vorhanden |
+| `7b5431e` | Schwingungen: `\label{chap_schwingungen}` ergänzt | reines Sprungziel für den Anhang, kein sichtbarer Text |
+| `c8b0065` (Master-Teil) | `\label{sec_…}` an allen Kapiteln/Abschnitten | Sprungziele für den Anhang, kein sichtbarer Text; das WIP hat eigene Seiten-Ids |
+| `cafbaaf` (Master-Teil) | Zeilenende nach `\end{document}` | kein Inhalt |
+| `98b3c98` | Fußzeile mit Uhrzeit | Satzspiegel des Druckdokuments; das WIP hat keine Fußzeile |
+| `72b341e`, `6221ed6`, `0214009`, `ab64dab`, `ccd4684` | Neubauten des PDF (431 → 435 → **449 Seiten**) | kein Inhalt — **aber** neue Verifikationsgrundlage; Kapitel 0–3 laut P21-5 nummernneutral, beim Zählen Präfix „A." herausfiltern |
+
+**Mit WIP-Anteil — zu entscheiden:**
+
+- [ ] **P26-4 Anhang A „Systematisches Lösen von Physikaufgaben" ins WIP?**
+  *(L, Nutzerentscheidung vorab)* — 17 Commits (`98e24ac`, `f676f4f`,
+  `203c18d`, `035fe57`, `dc1df79`, `3f4063e`, `c8b0065`, `7c2b122`, `b0f2536`,
+  `a05d391`, `9976bc2`, `e3211ff`, `4059deb`, `de79436`, `cafbaaf`, `26c30bd`,
+  `ff4967b`), alle in `pskript_anhang_loesungsstrategie_v1.tex` (506 Zeilen) +
+  Einbindung im Master nach den Wellen. Inhalt: sechs Abschnitte
+  (Aufgabenstellung erfassen → Skizze → Einordnung mit Mechanik/E-Lehre →
+  Vom Ansatz zur Lösung), **sechs TikZ-Entscheidungsbäume** (Abb. A.1–A.6),
+  Kästen „Wichtig A.1.1–A.1.3", viele `\ref` auf Kapitel/Abschnitte des
+  Skripts. **Stand 14.10.: kein „TODO" mehr in der Datei** — die sieben
+  Platzhalter aus `f676f4f` sind ausgearbeitet. P21-5 hatte am 28.09. notiert
+  „kein Gegenstück im interaktiven Skript"; das war eine Feststellung, keine
+  Entscheidung. Zu klären: (a) soll das WIP einen Anhang bekommen (neuer
+  Themenkomplex „A" in TOC/Nummerierung — `numbering.js` kennt bisher nur
+  Ziffern-Präfixe), (b) die Entscheidungsbäume als PNG (Skill
+  `v013-abbildungen`) oder als klickbare Navigation in die Kapitel — Letzteres
+  wäre der eigentliche Mehrwert eines interaktiven Skripts.
+- [ ] **P26-5 Kastenstandard „Akzentfläche" (`e764b98`)** *(S–M, Design)* —
+  der Akzentstreifen der Kästen ist im Druck jetzt eine versetzte Vollkopie
+  hinter der Box (1,6 mm, Rundung folgt der Box), festgelegt im
+  `physik-design-system` („Kastenstandard: die Akzentfläche"). Ob das WIP
+  nachzieht, entscheidet die Konvergenz-Entscheidung dort; dazu gehört P25.
+  Nur auf dem Host prüfbar (iCloud).
+
 ### Sub-Tasks
 
 - [x] **P26-1 Zehnerpotenzen 0.1: die beiden Beispielzahlen ausschreiben** *(S)*
