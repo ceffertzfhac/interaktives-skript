@@ -538,9 +538,40 @@ allein der Kontrast die Pruefung).
     angezeigt werden (auch nicht im Druck, Option B — dort steht die interaktive
     Figur), betrifft das keinen Leser; nur beim nächsten P26-Abgleich
     mitziehen, damit die Datei nicht zwei Wahrheiten enthält.
-- [ ] **P16-11 Sichtprüfung** — Optik je Figur in allen drei Breiten, Hell/Dunkel,
-  Lupe und Druckvorschau. Nur vom Nutzer oder nach Freigabe „JA"
-  [[feedback-screenshot-freigabe]]; alles automatisch Messbare steht unter P16-10. *(S–M)*
+- [x] **P16-11 Sichtprüfung** — Optik je Figur in allen drei Breiten, Hell/Dunkel,
+  Lupe und Druckvorschau. *(S–M)* — **erledigt 2026-10-14** (Screenshots vom
+  Nutzer freigegeben): 60 Aufnahmen — alle 15 Figuren von 1.1 je normal/hell,
+  normal/dunkel, schmal/hell (jeweils nach 1,5 s Wiedergabe) und in der Lupe.
+  **Ein Fehler, behoben:** Achsenzahlen und Zoom-Anzeige des
+  `schraeger_wurf`-Motors standen mit Dezimal**punkt** („0.5", „Zoom: 1.79x"),
+  ebenso die Zoom-Anzeige von `kreisbewegung` — `toFixed()` statt `fmt()`
+  (`958c3cb`, v1.57.19; im Browser gegengeprüft: 0 Achsenzahlen mit Punkt auf
+  1.1.7, 1.1.10, 1.4.2). Dieselbe Stelle steht vermutlich in der Stand-alone-Sim
+  „Schräger Wurf" (Sim-Repo, nicht hier). Ein Verdacht hat sich **nicht**
+  bestätigt: der Pfeil in Abb. 1.8 fehlte im Dunkel-Bild nur, weil die Masse
+  gerade in der Ruhelage stand (Länge 0) — Farbe dunkel #f0f0f0, sichtbar.
+  Alles Übrige ist Geschmack → P16-12.
+- [ ] **P16-12 Optische Restpunkte aus P16-11** — keiner davon ist falsch,
+  jeder ist eine Nutzerentscheidung („so lassen" ist eine gültige Antwort): *(S je Punkt)*
+  1. **Achsenzahlen am Ursprung kollidieren** — „0,00" der Zeitachse liegt auf
+     der „0" der Werteachse (1.3–1.7, 1.19); in 1.3 stößt „1,40" an die
+     Pfeilspitze; in 1.5/1.9/1.20 kreuzt die Kurve die Zeitachsen-Zahlen, weil
+     die Nulllinie mitten im Feld liegt.
+  2. **Abb. 1.15:** die Beschriftung „Δx = 0,85" sitzt auf der t-Achse, die
+     Achse streicht den Text durch.
+  3. **Abb. 1.19:** „t / s" steht unten rechts unter dem Feld statt am
+     Pfeilende der Zeitachse (in 1.3–1.7 am Pfeilende, s. P28-6).
+  4. **Szenen 1.9/1.14/1.18/1.20:** die Pfeilspitze der x-Achse sitzt bei
+     ~6 m mitten auf dem Boden, die Teilung läuft bis 15 m weiter — die Spitze
+     markiert nicht das Achsenende.
+  5. **Abb. 1.1:** die Beschriftungen \(\vec s_B\) und \(|\Delta\vec s_{BA}|\)
+     liegen auf der blauen Kurve bzw. der Abstandslinie.
+  6. **Lupe Abb. 1.8:** das Diagramm ist neben der hohen Federszene sehr klein.
+  7. **Abb. 1.5/1.19:** die Kugel fällt *vor* dem Haus herunter (x im Bereich
+     der Hauswand) — so auch in der Quell-Sim? Bei Bedarf Kugel neben die Wand.
+  8. **Dunkelmodus:** Diagrammflächen sind dunkelblau (#11…), die Szenen grau —
+     nur die Busfigur (1.2) hat auch im Diagramm Grau; einheitlich machen?
+  9. Unterschrift 1.9/1.20: „70 °" mit Leerzeichen (siunitx setzt 70° ohne).
 
 ---
 
