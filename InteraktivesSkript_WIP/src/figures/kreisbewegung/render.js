@@ -70,7 +70,7 @@ export function updateZoom() {
     const needed = store.R * DEFAULT_PIXELS_PER_METER;
     store.zoomFactor = needed > usable ? usable / needed : 1;
     store.currentPixelsPerMeter = DEFAULT_PIXELS_PER_METER * store.zoomFactor;
-    DOM.zoomTextDisplay.textContent = `Zoom ${store.zoomFactor.toFixed(2)}×`;
+    DOM.zoomTextDisplay.textContent = `Zoom ${fmt(store.zoomFactor, 2)}×`;
 }
 
 // -- Animations-Koordinatensystem (Achsenpfeile) ------------------------------

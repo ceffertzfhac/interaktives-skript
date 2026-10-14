@@ -391,7 +391,7 @@ function drawSingleGraph({ slot, titleEl, gridEl, lineEl, pointEl, type,
     const xp = scX(xv)
     gridEl.appendChild(el('line', { x1: xp, y1: padT, x2: xp, y2: padT + plotH, class: 'grid-line' }))
     const t = el('text', { x: xp, y: tBase + 18, 'text-anchor': 'middle', class: 'tick-label' })
-    t.textContent = xv.toFixed(xStep % 1 === 0 ? 0 : 1)
+    t.textContent = fmt(xv, xStep % 1 === 0 ? 0 : 1)
     gridEl.appendChild(t)
   }
   // Beim ersten glatten Vielfachen ANFANGEN, nicht bei yMin: ist die Achse
@@ -401,7 +401,7 @@ function drawSingleGraph({ slot, titleEl, gridEl, lineEl, pointEl, type,
     const yp = scY(v)
     gridEl.appendChild(el('line', { x1: padL, y1: yp, x2: padL + plotW, y2: yp, class: 'grid-line' }))
     const t = el('text', { x: padL - 8, y: yp + 4, 'text-anchor': 'end', class: 'tick-label' })
-    t.textContent = v.toFixed(yStep % 1 === 0 ? 0 : 1)
+    t.textContent = fmt(v, yStep % 1 === 0 ? 0 : 1)
     gridEl.appendChild(t)
   }
 
@@ -751,7 +751,7 @@ export function updatePhysicsFormulas() {
 // ── Zoom-Anzeige ─────────────────────────────────────────────────────────────
 export function updateZoomDisplay() {
   DOM.zoomTextDisplay.innerHTML = ''
-  DOM.zoomTextDisplay.appendChild(document.createTextNode(`Zoom: ${store.zoomFactor.toFixed(2)}`))
+  DOM.zoomTextDisplay.appendChild(document.createTextNode(`Zoom: ${fmt(store.zoomFactor, 2)}`))
   const t = document.createElementNS(NS, 'tspan')
   t.setAttribute('font-style', 'italic')
   t.textContent = 'x'
