@@ -244,6 +244,15 @@ pro Figur anhand Runbook-Vorlagenhierarchie [[feedback-vorlagen-hierarchie]].*
 - [ ] **P12-E1** 1.1: `geschwindigkeit` / `grundbegriffe_kinematik` / `freier_fall` /
   `schraeger_wurf`. *(L)*
 - [ ] **P12-E2** 1.2/1.3: `atwood` / `atwood_energy` / `3massen_umlenkrollen`. *(L)*
+  — **Teil 1 erledigt 2026-10-14 (v1.59.0)**: Motor `src/figures/atwood/`
+  (`84c6bf6`) und Abb. 1.24 interaktiv (`bec3f68`): Kräfte + v(t) beider
+  Massen, Regler m1/m2, Analyse nur Live-Werte (Nutzerentscheidungen).
+  Geprüft: Smoke, Marker-Prefix, Breiten (38–47 % / 59–62 %), CVD, Farbworte,
+  DOM-Harness, Druck (QR, Abb. 1.20–1.31 lückenlos, 947 Gleichungen), Physik
+  von Hand (a = 0,392 m/s², F_S = 48,97 N), Sicht hell/dunkel/Lupe.
+  **Offen:** `atwood_energy` für das Beispiel in 1.3 (wäre eine NEUE Abbildung
+  → verschiebt die Nummern, wenn nicht auch im Druck; Nutzer: „später, eigener
+  Schritt") und `3massen_umlenkrollen` (Abb. 1.25).
 - [ ] **P12-E3** 1.5.13 Rollbewegung: `rolling_bodies` (in ch_02 nachrüsten). *(M)*
 - [ ] **P12-E4** 1.7: `stoss`. *(M)*
 - [ ] **P12-E5** 2.3: `lorentz_force`. *(M)*
