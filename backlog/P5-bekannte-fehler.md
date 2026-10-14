@@ -49,9 +49,9 @@
   `grep -rn "url(#" src/figures/*/render.js | grep -v idPrefix` findet nur noch
   Kommentare. Die Prüfung gehört in die Checkliste jedes künftigen Ports.
 
-- [ ] **Formeln im Fliesstext fehlen sporadisch, Formeln in Boxen sind da.**
-  **Ursache mit hoher Wahrscheinlichkeit beseitigt (2026-08-31, v1.38.3/1.39.0)
-  — Beobachtung läuft weiter, s. „Was jetzt anders ist" am Ende.**
+- [x] **Formeln im Fliesstext fehlen sporadisch, Formeln in Boxen sind da.**
+  **Erledigt 2026-10-14 — Ursache beseitigt (v1.38.3/1.39.0), unter Last
+  gegengemessen, s. „Abschluss" am Ende des Eintrags.**
   Beobachtet 2026-08-28 vom Nutzer (VS-Code-Live-Server, Port 5500,
   `#p-1-1-7`): im Fliesstext keine Formeln, in den Boxen schon. Beim naechsten
   Laden **von selbst wieder korrekt** — also sporadisch, nicht reproduziert.
@@ -123,6 +123,30 @@
   sie setzt ihre Boxen weiterhin mit einem **eigenen** `typesetPromise(jobs)`,
   allerdings erst in der `.then()`-Kette hinter `reload_mathjax` — also
   nachgelagert, nicht überlappend.
+
+  **Abschluss (2026-10-14, v1.57.18): Belastungstest statt Abwarten.**
+  Neues Werkzeug `formel_stress.mjs` (Stufe 4e im Verifikations-Skill). Es
+  wiederholt den unguenstigsten Ablauf: jsdelivr kuenstlich um 0–3 s
+  verzoegert, Start auf zufaelliger Seite, 40 Seitenwechsel im Abstand
+  0–60 ms — einmal **waehrend** MathJax laedt, einmal **danach**, sodass sich
+  die `typeset_seite`-Laeufe ueberlappen und um `eq_run_index` konkurrieren.
+  Geprueft gegen eine langsame Referenz (137 Seiten, 947 Nummern): sichtbare
+  Seite ohne rohen TeX, gesetzte Seiten ohne rohen TeX, **identische
+  Gleichungsnummern**, keine Konsolenmeldung.
+  *Ergebnis: 49 Laeufe (25 waehrend, 24 nach dem Laden), ~1700 Seitenwechsel,
+  0 Befunde, 0 Meldungen.* Bei der frueheren Rate (rund jeder fuenfte Aufruf)
+  waere die Chance, 49-mal in Folge nichts zu sehen, ≈ 2·10⁻⁵.
+  Warum die Ueberlappung harmlos ist: sind die MathJax-Komponenten geladen,
+  laeuft `typesetPromise([el])` synchron am Stueck durch, ein zweiter Lauf
+  kann sich nicht dazwischenschieben. **Theoretischer Restfall:** eine
+  TeX-Erweiterung, die erst beim ersten Gebrauch per `autoload` nachgeladen
+  wird, macht den Lauf asynchron (MathJax-„retry") — dann koennte ein
+  Seitenwechsel genau in dieser Luecke den Laufindex verschieben. Nicht
+  beobachtet; faellt es je auf, ist die Abhilfe, die Laeufe zu verketten
+  (`MathJax.startup.promise = MathJax.startup.promise.then(...)`, wie in der
+  MathJax-Doku empfohlen). Messfalle beim Bau: wer misst, bevor die
+  Ladeblende faellt, findet „rohen TeX auf der sichtbaren Seite", den niemand
+  sieht — die ersten Testlaeufe zeigten genau diesen Scheinbefund.
 
 - [x] **Sprungmarken landen nicht am Ziel.** Gemeldet vom Nutzer 2026-08-31:
   *„1.2.5 Kraeftezerlegung 2 springt zu tief"* und *„auch spruenge ueber
