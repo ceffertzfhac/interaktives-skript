@@ -1,6 +1,10 @@
 <!-- ch_01_02_dynamik_impuls_kraft.html — v0.13-Abschnitt 1.2 "Dynamik - Impuls und Kraft"
      (1:1-Transkription aus Input/v0.13/pskript_mech_dyn_kraft_impuls_gmni_v3.tex).
-     TK 1 "Mechanik", Section 1.2. Rein statisch (keine interaktiven gcN-Container).
+     TK 1 "Mechanik", Section 1.2. Eine interaktive Aspekt-Figur: Abb. 1.24
+     Atwood'sche Fallmaschine (#aspekt-atwood, Motor src/figures/atwood/, P12-E2);
+     die statische Abbildung bleibt als .nur-druck-Gegenstueck daneben. Ihre
+     interaktive Unterschrift erweitert die Quelle nur um Bedien- und
+     Diagrammhinweise (v(t) gibt es im Druck nicht) -> P21-7, nichts nachzuziehen.
      Abbildungen Abb. 1.21-1.30, Gleichungen 1.2.1-1.2.107, Beispiele 1.2.1-1.2.11,
      eine Zusammenfassung (1.2). KEIN data-figure-/zusammenfassung-offset am h2:
      1.2 folgt luekenlos auf das migrierte 1.1 (Abb. 1.1-1.20, Zusammenfassung 1.1),
@@ -477,7 +481,9 @@
 
     <div class="beispiel" data-title="Die Atwood'sche Fallmaschine">
         <p>Die Atwood'sche Fallmaschine besteht aus zwei Massen, die über eine Umlenkrolle miteinander verbunden sind. Die Umlenkrolle wird zunächst idealisiert als reibungsfrei und masselos angenommen, von der Idealisierung der Masselosigkeit werden wir uns im Abschnitt zur Rotation starrer Körper wieder trennen. Die Massen \(m_1\) und \(m_2\) sind unterschiedlich groß, sodass die größere Masse \(m_2\) die kleinere Masse \(m_1\) nach unten zieht. Dadurch wird die kleinere Masse \(m_1\) nach oben gezogen. Die Bewegung der beiden Massen ist durch die zweite Newton'sche Gesetz zu beschreiben, dabei wirkt auf jede Masse die Gewichtskraft nach unten und die Seilkraft nach oben. Da auch das Seil als masselos und nicht dehnbar angenommen wird, ist die Seilkraft auf beiden Seiten der Umlenkrolle gleich groß. Außerdem ist die Beschleunigung beider Massen betragsmäßig gleich groß. Die Atwood'sche Fallmaschine kann als Experiment zur Bestimmung von \(g\) genutzt werden. Sind die beiden Massen ähnlich, aber unterschiedlich, groß, so ist die Beschleunigung der Massen relativ klein, sodass die Bewegung gut beobachtet werden kann. Allerdings ist die Idealbedingung, dass die Umlenkrolle reibungsfrei ist, in der Praxis nur schwer zu erreichen, sodass das gemessene \(g\) meist etwas kleiner als der tatsächliche Wert ist.</p>
-        <figure class="abbildung" id="fig-attwood">
+        <div class="aspekt-figur nur-bildschirm" id="aspekt-atwood" data-aspekt="atwood" data-motor="atwood" data-title="Atwood&#39;sche Fallmaschine: Kräfte und Geschwindigkeit (interaktiv)" data-figref="fig-attwood" data-caption="Atwood&#39;sche Fallmaschine: Zwei Massen \(m_1\) und \(m_2\) sind über eine Umlenkrolle miteinander verbunden. Angenommen, \(m_2\) sei größer als \(m_1\), dann gilt: Die größere Masse \(m_2\) zieht die kleinere Masse \(m_1\) nach oben. Interaktiv: die Wiedergabe oder der Zeit-Regler \(t\) lässt die Massen laufen; an jeder Masse greifen die Gewichtskraft nach unten und die Seilkraft nach oben an, dazu ist die resultierende Kraft eingezeichnet. Im Diagramm entstehen dabei \(v_1(t)\) und \(v_2(t)\) — zwei Geraden mit entgegengesetzt gleicher Steigung. Die Regler \(m_1\) und \(m_2\) ändern die beiden Massen."></div>
+
+        <figure class="abbildung nur-druck" id="fig-attwood">
             <img class="grafik" style="width:30%" src="bilder/attwood.png" alt="">
             <figcaption>Atwood'sche Fallmaschine: Zwei Massen \(m_1\) und \(m_2\) sind über eine Umlenkrolle miteinander verbunden. Angenommen, \(m_2\) sei größer als \(m_1\), dann gilt: Die größere Masse \(m_2\) zieht die kleinere Masse \(m_1\) nach oben.</figcaption>
         </figure>

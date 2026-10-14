@@ -1,0 +1,216 @@
+/* aspekt_atwood.css — Optik der Aspekt-Figur(en) des atwood-Motors
+   (Abb. 1.24 Atwood'sche Fallmaschine, Kap. 1.2.7; BACKLOG P12-E2).
+   Ergaenzung zu aspekt_kreisbahn.css (gemeinsame Panel-/Diagramm-/Overlay-
+   Regeln). Hier: Farb-Tokens, Szenen-Klassen des Motors und — ab „Ablaufleiste"
+   — der Layout-Block 1:1 aus aspekt_freier_fall.css (dort begruendet),
+   gescopt auf data-motor="atwood".
+   IDs sind pro Instanz prefixt (at0_, …) -> Suffix-Selektoren [id$="…"].
+
+   PALETTE — die statische Abb. 1.24 (bilder/attwood.png) ist ungefaerbt
+   (Massen grau mit rotem Rand), gibt also keine Vektorfarbe vor. Massgeblich
+   ist deshalb die Stand-alone-Sim (Vorlagen-Kaskade Stufe 2): m1 blau, m2 rot
+   — Masse und ihre v(t)-Gerade teilen die Farbe —, Gewichtskraft violett,
+   Seilkraft gruen, resultierende Kraft orange (Werte aus dem Design-System der
+   Sims, --c-fg/--c-fn/--c-fr). Eigene Tokenfamilie --at-* fuer Kapitel 1.2;
+   Dunkel-Zweig in darkmode.css, CVD-Zweige in aspekt_paletten.css. */
+
+/* ── Farb-Palette (--at-*, Kapitel 1.2) ───────────────────────────────────── */
+.aspekt-figur[data-motor="atwood"] {
+    --at-m1: #2060d0;   /* Masse m1 + Kurve v1(t) */
+    --at-m2: #c03030;   /* Masse m2 + Kurve v2(t) */
+    --at-fg: #7030cc;   /* Gewichtskraft */
+    --at-fs: #1a8a50;   /* Seilkraft */
+    --at-fr: #c06010;   /* resultierende Kraft */
+    --at-fixed: color-mix(in srgb, var(--kb-text) 14%, var(--kb-surface));   /* Decke, Blende, Boden */
+    --at-pulley: color-mix(in srgb, var(--kb-text) 32%, var(--kb-surface));
+    --at-ruler-bg: color-mix(in srgb, var(--kb-text) 6%, var(--kb-surface));
+    --at-ruler-stroke: var(--kb-border2);
+}
+
+/* ── Szene ─────────────────────────────────────────────────────────────────── */
+.aspekt-figur[data-motor="atwood"] .aspekt-scene [id$="ceiling"],
+.aspekt-figur[data-motor="atwood"] .aspekt-scene [id$="floor"],
+.aspekt-figur[data-motor="atwood"] .aspekt-scene [id$="aperture_path"] { fill: var(--at-fixed); }
+.aspekt-figur[data-motor="atwood"] .aspekt-scene [id$="pulley"] {
+    fill: var(--at-pulley); stroke: var(--kb-text2);
+}
+.aspekt-figur[data-motor="atwood"] .aspekt-scene [id$="pulley_mount"] { fill: var(--kb-text2); }
+.aspekt-figur[data-motor="atwood"] .aspekt-scene [id$="pulley_axle"] { fill: var(--kb-surface); stroke: var(--kb-text); }
+.aspekt-figur[data-motor="atwood"] .aspekt-scene [id$="rope"] {
+    stroke: var(--kb-text); stroke-width: calc(1.5px * var(--kb-lw, 1));
+}
+.aspekt-figur[data-motor="atwood"] .aspekt-scene [id$="mass1_rect"] { fill: var(--at-m1); }
+.aspekt-figur[data-motor="atwood"] .aspekt-scene [id$="mass2_rect"] { fill: var(--at-m2); }
+.aspekt-figur[data-motor="atwood"] .at-mass-label {
+    font-family: var(--kb-font); font-size: calc(10px * var(--kb-text-scale) * var(--kb-fs));
+}
+.aspekt-figur[data-motor="atwood"] [id$="mass1_label"] { fill: var(--at-m1); }
+.aspekt-figur[data-motor="atwood"] [id$="mass2_label"] { fill: var(--at-m2); }
+/* Kraftpfeile: Strichstaerke der Sim (2,5) mit dem Figuren-Faktor; die
+   Spitzen sind Marker mit fester Groesse (markerWidth in Strich-Einheiten). */
+.aspekt-figur[data-motor="atwood"] .force-g   { stroke: var(--at-fg); stroke-width: 2.5; }
+.aspekt-figur[data-motor="atwood"] .force-t   { stroke: var(--at-fs); stroke-width: 2.5; }
+.aspekt-figur[data-motor="atwood"] .force-net { stroke: var(--at-fr); stroke-width: 2.5; }
+.aspekt-figur[data-motor="atwood"] .arr-fg-poly  { fill: var(--at-fg); }
+.aspekt-figur[data-motor="atwood"] .arr-ft-poly  { fill: var(--at-fs); }
+.aspekt-figur[data-motor="atwood"] .arr-net-poly { fill: var(--at-fr); }
+/* Lineal (cm ueber dem Boden) */
+.aspekt-figur[data-motor="atwood"] .ruler-bg { fill: var(--at-ruler-bg); stroke: var(--at-ruler-stroke); }
+.aspekt-figur[data-motor="atwood"] .ruler-tick { stroke: var(--kb-text2); }
+.aspekt-figur[data-motor="atwood"] .ruler-text {
+    fill: var(--kb-text2); font-family: var(--kb-font-mono);
+    font-size: calc(9px * var(--kb-text-scale) * var(--kb-fs));
+}
+/* Stoppuhr */
+.aspekt-figur[data-motor="atwood"] .aspekt-scene [id$="sw-face"],
+.aspekt-figur[data-motor="atwood"] .aspekt-scene [id$="sw-subdial-face"] { fill: var(--kb-surface); stroke: var(--kb-text); }
+.aspekt-figur[data-motor="atwood"] .sw-mark { stroke: var(--kb-text); fill: var(--kb-text); }
+.aspekt-figur[data-motor="atwood"] .aspekt-scene [id$="stopwatch_main_hand"] { stroke: var(--kb-text); }
+.aspekt-figur[data-motor="atwood"] .aspekt-scene [id$="stopwatch_sub_hand"] { stroke: var(--at-m2); }
+
+/* ── Diagramm ──────────────────────────────────────────────────────────────── */
+.aspekt-figur[data-motor="atwood"] .aspekt-graph .arr-axis-poly { fill: var(--kb-text); }
+.aspekt-figur[data-motor="atwood"] .graph_line_1,
+.aspekt-figur[data-motor="atwood"] .graph_line_2 {
+    stroke-width: calc(2px * var(--kb-lw, 1)); fill: none; stroke-linejoin: round; stroke-linecap: round;
+}
+.aspekt-figur[data-motor="atwood"] .graph_point_1,
+.aspekt-figur[data-motor="atwood"] .graph_point_2 { stroke: var(--kb-surface); stroke-width: 2; }
+
+/* ── Legende + Hinweis ─────────────────────────────────────────────────────── */
+.aspekt-figur[data-motor="atwood"] .legend-swatch[data-c="at-m1"] { background: var(--at-m1); }
+.aspekt-figur[data-motor="atwood"] .legend-swatch[data-c="at-m2"] { background: var(--at-m2); }
+.aspekt-figur[data-motor="atwood"] .legend-swatch[data-c="at-fg"] { background: var(--at-fg); }
+.aspekt-figur[data-motor="atwood"] .legend-swatch[data-c="at-fs"] { background: var(--at-fs); }
+.aspekt-figur[data-motor="atwood"] .legend-swatch[data-c="at-fr"] { background: var(--at-fr); }
+.aspekt-figur[data-motor="atwood"] .at-hinweis {
+    font-size: calc(11px * var(--kb-text-scale)); color: var(--kb-text3); margin-top: 6px;
+}
+/* Farb-Worte in der Bildunterschrift (apply_farbwoerter-Muster). */
+.aspekt-figur[data-motor="atwood"] .at-sw-m1 { color: var(--at-m1); }
+.aspekt-figur[data-motor="atwood"] .at-sw-m2 { color: var(--at-m2); }
+
+/* ── Ablaufleiste + Tempo-Pills + Knoepfe (1:1 aus aspekt_bus_weg_zeit.css,
+   auf atwood gescopt — diese Klassen sind dort nicht shared). ────────── */
+.aspekt-figur[data-motor="atwood"] .aspekt-main {
+    position: relative;
+    display: flex; flex-direction: column; align-items: stretch; min-width: 0;
+}
+.aspekt-figur[data-motor="atwood"] .aspekt-main-content {
+    position: relative;
+    display: flex; flex-direction: row; align-items: flex-start; min-width: 0;
+}
+.aspekt-figur[data-motor="atwood"] .aspekt-runbar {
+    position: sticky; top: 0; z-index: 7;
+    display: flex; align-items: center; justify-content: flex-start; gap: 8px;
+    padding: 8px; background: var(--kb-surface); border-bottom: none; box-shadow: none;
+}
+/* Zeitanzeige des Motors (updateScene schreibt „t = …") neben den Knoepfen. */
+.aspekt-figur[data-motor="atwood"] .aspekt-ff-time {
+    font-family: var(--kb-font-mono); font-size: calc(12px * var(--kb-text-scale));
+    color: var(--kb-text2); white-space: nowrap;
+}
+
+.aspekt-figur[data-motor="atwood"] .aspekt-btn-row { display: flex; gap: 6px; }
+.aspekt-figur[data-motor="atwood"] .aspekt-btn.aspekt-btn-icon {
+    flex: 0 0 auto; width: 28px; height: 28px; padding: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid var(--kb-border2); border-radius: 6px;
+    background: var(--kb-surface); color: var(--kb-text2); cursor: pointer;
+}
+.aspekt-figur[data-motor="atwood"] .aspekt-btn.aspekt-btn-icon:hover {
+    color: var(--kb-accent); border-color: var(--kb-accent);
+}
+.aspekt-figur[data-motor="atwood"] .aspekt-btn.aspekt-btn-icon svg { width: 15px; height: 15px; display: block; }
+
+.aspekt-figur[data-motor="atwood"] .speed-pills { display: flex; gap: 5px; }
+.aspekt-figur[data-motor="atwood"] .speed-pill {
+    flex: 1; padding: 5px 0; border: 1px solid var(--kb-border2); border-radius: 20px;
+    background: var(--kb-surface); text-align: center; font-size: calc(11.5px * var(--kb-text-scale, 1));
+    color: var(--kb-text2); cursor: pointer; transition: all .15s;
+    position: relative; -webkit-user-select: none; user-select: none;
+}
+.aspekt-figur[data-motor="atwood"] .speed-pill input { position: absolute; opacity: 0; inset: 0; pointer-events: none; }
+.aspekt-figur[data-motor="atwood"] .speed-pill.active {
+    background: color-mix(in srgb, var(--kb-accent) 12%, transparent);
+    border-color: var(--kb-accent); color: var(--kb-accent); font-weight: 700;
+}
+
+/* ── Layout Szene | Diagramm ────────────────────────────────────────────────
+   Die Szene ist hochformatig (viewBox 340×480), das Diagramm querformatig
+   (550×475). Beide sind breitengetrieben (width:100%, height:auto): die
+   Flex-Basis der Szene bestimmt also ihre Hoehe, und bei rund einem Drittel der
+   Zeilenbreite stehen Szene und Diagramm etwa gleich hoch. Anders als bei
+   Abb. 1.2 muss KEINE Pixel-Sync laufen — dort korrespondieren Straßenband und
+   Ordinate in derselben Skala, hier hat die Szene ihre eigene Hoehenskala
+   (Lineal) und das Diagramm seine eigene Achse. */
+.aspekt-figur[data-motor="atwood"] .aspekt-main .aspekt-scene {
+    flex: 0 0 38%; padding: 0 0 8px 8px; min-width: 0;
+}
+.aspekt-figur[data-motor="atwood"] .aspekt-main .aspekt-svg {
+    display: block; width: 100%; height: auto; max-width: none; max-height: 56vh;
+}
+.aspekt-figur[data-motor="atwood"] .aspekt-graph { padding: 0 8px 8px; min-width: 0; flex: 1 1 auto; }
+.aspekt-figur[data-motor="atwood"] .aspekt-graph-svg {
+    display: block; width: 100%; height: auto; max-height: 56vh; max-width: none; margin: 0 auto;
+}
+
+/* ── Breiten-Modi (Vorbild aspekt_bus_weg_zeit.css) ─────────────────────────
+   Schmal: gestapelt (Regelfall — die Szene braucht keine Achsen-Korrespondenz
+   zum Diagramm, anders als bei Abb. 1.2, wo das Stapeln ausdruecklich verboten
+   ist). Breit: mehr Hoehe. Overlay: Zeile, an der Viewport-Hoehe gedeckelt. */
+/* align-items der Zeile ist flex-start (Szene und Diagramm sollen oben buendig
+   stehen). In der Spalte wuerde daraus ein Schrumpfen auf die Inhaltsbreite —
+   beide Kaesten muessen die Spalte fuellen, damit ihr Inhalt darin zentriert
+   werden kann. Deshalb hier stretch. */
+:root[data-width-mode="schmal"] .aspekt-figur:not(.aspekt-im-overlay)[data-motor="atwood"] .aspekt-main-content {
+    flex-direction: column; align-items: stretch;
+}
+:root[data-width-mode="schmal"] .aspekt-figur:not(.aspekt-im-overlay)[data-motor="atwood"] .aspekt-main-content .aspekt-scene {
+    flex: 0 0 auto; padding: 0 8px 8px;
+}
+:root[data-width-mode="schmal"] .aspekt-figur:not(.aspekt-im-overlay)[data-motor="atwood"] .aspekt-svg {
+    width: auto; height: min(38vh, 340px); max-width: 100%; margin: 0 auto;
+}
+/* Gestapelt wird das Diagramm ueber die HOEHE bemessen (wie die Szene darueber)
+   und mittig gesetzt: mit width:100% + max-height bliebe links und rechts
+   Leerraum stehen, weil preserveAspectRatio den Inhalt einpasst. */
+:root[data-width-mode="schmal"] .aspekt-figur:not(.aspekt-im-overlay)[data-motor="atwood"] .aspekt-graph-svg {
+    width: auto; height: min(40vh, 380px); max-height: none; max-width: 100%; margin: 0 auto;
+}
+
+:root[data-width-mode="breit"] .aspekt-figur:not(.aspekt-im-overlay)[data-motor="atwood"] .aspekt-graph-svg { max-height: 62vh; }
+:root[data-width-mode="breit"] .aspekt-figur:not(.aspekt-im-overlay)[data-motor="atwood"] .aspekt-svg { max-height: 62vh; }
+
+/* Overlay (Lupe): Zeile (Szene | Diagramm), an Viewport-Hoehe gedeckelt. */
+.aspekt-figur.aspekt-im-overlay[data-motor="atwood"] .aspekt-main { flex-direction: column; }
+.aspekt-figur.aspekt-im-overlay[data-motor="atwood"] .aspekt-main-content { flex-direction: row; }
+/* Lupe: Szene 40 % statt 30 % (freier_fall) — die Atwood-Szene traegt Massen-
+   Labels und Kraftpfeile, die bei 30 % kaum lesbar waren (Screenshot). */
+.aspekt-figur.aspekt-im-overlay[data-motor="atwood"] .aspekt-main-content .aspekt-scene { flex: 0 0 40%; padding: 12px; }
+.aspekt-figur.aspekt-im-overlay[data-motor="atwood"] .aspekt-main-content .aspekt-graph { flex: 1 1 auto; padding: 0 12px 12px; }
+.aspekt-figur.aspekt-im-overlay[data-motor="atwood"] .aspekt-svg {
+    width: 100%; height: auto; max-width: none; max-height: 64vh;
+}
+.aspekt-figur.aspekt-im-overlay[data-motor="atwood"] .aspekt-graph-svg {
+    width: 100%; height: auto; max-width: none; max-height: 64vh;
+}
+
+/* Zoom + schmal: stapeln + rechte Analyse-Leiste ausblenden (Platz priorisieren). */
+:root[data-width-mode="schmal"] .aspekt-figur.aspekt-im-overlay[data-motor="atwood"] .aspekt-main-content {
+    flex-direction: column; align-items: stretch;   /* s. o. */
+}
+:root[data-width-mode="schmal"] .aspekt-figur.aspekt-im-overlay[data-motor="atwood"] .aspekt-main-content .aspekt-scene { flex: 0 0 auto; }
+:root[data-width-mode="schmal"] .aspekt-figur.aspekt-im-overlay[data-motor="atwood"] .aspekt-main-content .aspekt-graph { flex: 1 1 auto; }
+:root[data-width-mode="schmal"] .aspekt-figur.aspekt-im-overlay[data-motor="atwood"] .aspekt-body { display: block; }
+:root[data-width-mode="schmal"] .aspekt-figur.aspekt-im-overlay[data-motor="atwood"] .aspekt-panel-left {
+    width: auto; border-right: none; border-bottom: 1px solid var(--kb-border);
+}
+:root[data-width-mode="schmal"] .aspekt-figur.aspekt-im-overlay[data-motor="atwood"] .aspekt-panel-right { display: none; }
+:root[data-width-mode="schmal"] .aspekt-figur.aspekt-im-overlay[data-motor="atwood"] .aspekt-runbar { padding: 6px 8px; }
+:root[data-width-mode="schmal"] .aspekt-figur.aspekt-im-overlay[data-motor="atwood"] .aspekt-svg {
+    height: min(30vh, 270px); width: auto; max-width: 100%; margin: 0 auto;
+}
+:root[data-width-mode="schmal"] .aspekt-figur.aspekt-im-overlay[data-motor="atwood"] .aspekt-graph-svg {
+    height: auto; max-height: min(34vh, 300px); width: 92%; margin: 0 auto;
+}

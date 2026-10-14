@@ -21,7 +21,9 @@
    im Darkmode darkmode.css.
 
    Jeder Block setzt WERT- UND ALIAS-Token (20 --kb-*, dazu 5 --gk-* fuer die
-   Kapitel-1.1-Figur = 25 je Block): weil darkmode.css die
+   Kapitel-1.1-Figur, --k11-kurve und 5 --at-* fuer die Atwood-Figur in 1.2;
+   die --at-* liegen auf .aspekt-figur[data-motor="atwood"] mit (0,2,0) und
+   werden hier ebenso ueberstimmt): weil darkmode.css die
    Alias-Token direkt setzt, müsste sonst im Dark+CVD-Fall der Darkmode-Alias-
    Wert gewinnen. Spezifität (0,4,0) schlägt sowohl Default (0,1,0) als auch
    darkmode.css (0,1,0). #gc10 wird mitgeführt (Forward-Compat, parity mit
@@ -84,6 +86,12 @@
        rot-naechste noch klar erkennbare Farbe; dieselbe, die Abb. 1.1 fuer
        ihren "roten" Vektor nutzt (--gk-dba). */
     --k11-kurve: #D55E00;
+    /* Kapitel 1.2, Atwood (--at-*, Abb. 1.24): Massen m1/m2, Kraefte F_G/F_S/F_ges */
+    --at-m1: #0072B2;
+    --at-m2: #D55E00;
+    --at-fg: #CC79A7;
+    --at-fs: #009E73;
+    --at-fr: #E69F00;
 }
 
 /* ── Deuteranopia (Rot-Grün) — Dunkel ───────────────────────────────────── */
@@ -121,6 +129,12 @@
        wie hell — der Wert traegt auf dem dunklen Diagrammgrund
        4,6:1 und bleibt damit ueber der 3:1-Schwelle fuer Grafik. */
     --k11-kurve: #D55E00;
+    /* Kapitel 1.2, Atwood (--at-*, Abb. 1.24): Massen m1/m2, Kraefte F_G/F_S/F_ges */
+    --at-m1: #56B4E9;
+    --at-m2: #D55E00;
+    --at-fg: #CC79A7;
+    --at-fs: #009E73;
+    --at-fr: #F0E442;
 }
 
 /* ── Tritanopia (Blau-Gelb) — Hell ──────────────────────────────────────── */
@@ -162,6 +176,12 @@
        unter Tritanopie ist die Rot/Gruen-Achse intakt, das Rot
        bleibt also rot; derselbe Wert wie --gk-dba dieser Palette. */
     --k11-kurve: #c0392b;
+    /* Kapitel 1.2, Atwood (--at-*, Abb. 1.24): Massen m1/m2, Kraefte F_G/F_S/F_ges */
+    --at-m1: #0072B2;
+    --at-m2: #c0392b;
+    --at-fg: #B84DBF;
+    --at-fs: #5fb88a;
+    --at-fr: #3a3a3a;
 }
 
 /* ── Tritanopia (Blau-Gelb) — Dunkel ────────────────────────────────────── */
@@ -200,4 +220,10 @@
        aufgehellte Variante fuer den dunklen Grund, wie --gk-dba
        dieser Palette. */
     --k11-kurve: #e05a4a;
+    /* Kapitel 1.2, Atwood (--at-*, Abb. 1.24): Massen m1/m2, Kraefte F_G/F_S/F_ges */
+    --at-m1: #3f8fd6;
+    --at-m2: #e05a4a;
+    --at-fg: #B84DBF;
+    --at-fs: #7fd4b0;
+    --at-fr: #d0d0d0;
 }

@@ -326,6 +326,16 @@ input[type="range"]::-moz-range-track {
        und immer noch dieselbe Farbfamilie wie im Hellmodus. */
     --k11-kurve: #ff7777;
 }
+/* Farb-Palette der Atwood-Figur (Abb. 1.24, --at-*, s. aspekt_atwood.css):
+   Werte 1:1 aus dem Dunkel-Set der Stand-alone-Sim (body.dark --c-m1/--c-m2
+   und die Kraftfarben des Sim-Design-Systems). */
+.aspekt-figur[data-motor="atwood"] {
+    --at-m1: #66aaff;
+    --at-m2: #ff7777;
+    --at-fg: #b47dff;
+    --at-fs: #52d68a;
+    --at-fr: #f09a40;
+}
 /* Farb-Palette der Ableitungs-Figur (Abb. 1.15, --ab-*, s.
    aspekt_ableitung.css): eigene Tokenfamilie, daher eigener Dunkel-Zweig.
    Werte 1:1 aus dem Dunkel-Set der Stand-alone-Sim; es ist dieselbe

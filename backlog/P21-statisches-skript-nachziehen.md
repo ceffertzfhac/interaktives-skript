@@ -686,4 +686,17 @@ des Fragments.
     im Master setzen — dann im WIP den Link auf `p-3-0` mit `data-ref-form="kap"` umstellen.
   - Nummernneutral. Nach dem Neubau prüfen: Baum A.1 zeigt „→ Kap. 1 bzw. Abschn. 3.1".
 
+- [x] **P21-7 Abb. 1.24 (Atwood) — interaktive Bildunterschrift** — **eingetragen
+  2026-10-14** (P12-E2, interaktive Figur `#aspekt-atwood` in
+  `ch_01_02_dynamik_impuls_kraft.html`). Die interaktive Unterschrift übernimmt
+  den v0.13-Text unverändert und hängt zwei Sätze an: „Interaktiv: die
+  Wiedergabe oder der Zeit-Regler \(t\) lässt die Massen laufen; an jeder Masse
+  greifen die Gewichtskraft nach unten und die Seilkraft nach oben an, dazu ist
+  die resultierende Kraft eingezeichnet. Im Diagramm entstehen dabei
+  \(v_1(t)\) und \(v_2(t)\) — zwei Geraden mit entgegengesetzt gleicher
+  Steigung. Die Regler \(m_1\) und \(m_2\) ändern die beiden Massen."
+  **Nichts nachzuziehen** (Sonderregel Bildunterschriften): Regler-Hinweise
+  entfallen im Druck, und das v(t)-Diagramm hat die gedruckte Abb. 1.24 nicht —
+  der Satz dazu hätte dort keinen Gegenstand. Daher direkt abgehakt.
+
 ---
