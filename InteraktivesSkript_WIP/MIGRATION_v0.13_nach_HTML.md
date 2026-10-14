@@ -179,6 +179,16 @@ interaktiven SVG-Figuren) überschreibt das. Deshalb in `styles.css`:
 `#paper figure.abbildung > img.grafik { width: auto; max-width: 100%; }` —
 `max-width` allein genügt **nicht**, `width` muss aktiv zurückgenommen werden.
 
+### 2.4 Fotos markieren (P15)
+
+Zeichnungen und Diagramme brauchen **keine** Nachbearbeitung ihres weißen
+Hintergrunds: im Hellmodus verrechnet `styles.css` sie per
+`mix-blend-mode: multiply` mit Papier bzw. Kasten, im Dunkelmodus invertiert
+`darkmode.css` sie. **Fotos** (reale Aufnahmen, auch Falschfarben- und
+Mikroskopbilder) vertragen beides nicht — sie bekommen deshalb
+`<img class="grafik foto" …>`. Ohne die Klasse wird ein Foto im Dunkelmodus
+zum Negativ. Faustregel: alles, was nicht gezeichnet wurde, ist ein Foto.
+
 ---
 
 ## 3. Dokumentstruktur
@@ -573,6 +583,7 @@ Alle real aufgetreten, mit Symptom und Erkennungsweg.
 - [ ] TikZ als `standalone` kompilieren, nicht nachbauen
 - [ ] Endung gegen Magic Bytes prüfen (alle Bilder)
 - [ ] SVGs auf eingebettete Schriften prüfen
+- [ ] Fotos mit `class="grafik foto"` markieren (Abschnitt 2.4)
 
 **Text**
 - [ ] Makro-Tabelle aus Abschnitt 4 abarbeiten

@@ -69,7 +69,7 @@ Kacheln; Linien/Punkte bleiben sichtbar, der Hintergrund wird transparent.
   Diagramme) per CSS-Filter invertieren oder separate Dark-Variante.
 
 **Sub-Tasks (Aufwand Schätzung — erst nach Klärung verlässlich):**
-- [ ] **P15-0 Klärung** — die 6 offenen Fragen mit Nutzer klären
+- [x] **P15-0 Klärung** — die 6 offenen Fragen mit Nutzer klären
   (insb. Foto-Liste & Verfahren PNG-Transparenz vs. CSS), Ergebnis hier
   festhalten. *(M)*
 - [x] **P15-1 Inventur** — alle `bilder/`-Abbildungen + Klassifikation
@@ -96,17 +96,41 @@ Kacheln; Linien/Punkte bleiben sichtbar, der Hintergrund wird transparent.
     stehen die Diagramme dagegen als weiße Kacheln auf dem cremefarbenen
     Papier (`--paper` #f6f4ef) und auf den getönten Kästen (gesichtet:
     Abb. 1.21 auf Papier, Abb. 1.24 im Beispiel-Kasten).
-- [ ] **P15-2 Foto-Markierung** — `data-photograph`/Klasse auf Fotos
+- [x] **P15-2 Foto-Markierung** — `data-photograph`/Klasse auf Fotos
   im Quell-HTML (alle Kapitel). *(S)*
-- [ ] **P15-3 Transparenz** — pro Diagramm mit weißem Bg PNG-Transparenz
+- [x] **P15-3 Transparenz** *(entfällt — CSS statt Bildbearbeitung, s. P15-0)* — pro Diagramm mit weißem Bg PNG-Transparenz
   erzeugen (Backup, ImageMagick/Pillow), `bilder/` ersetzen. *(M)*
-- [ ] **P15-4 Darkmode-Follow-up** — ggf. CSS-Filter/Invert-Variante für
+- [x] **P15-4 Darkmode-Follow-up** — ggf. CSS-Filter/Invert-Variante für
   Diagramme im Darkmode (nur falls P15-0 als nötig erachtet). *(S–M)*
-- [ ] **P15-5 Pipeline-Regel** — in MIGRATION_v0.13 / P12-F aufnehmen:
+- [x] **P15-5 Pipeline-Regel** — in MIGRATION_v0.13 / P12-F aufnehmen:
    Nicht-Foto-PNGs transparent abliefern. *(S)*
-- [ ] **P15-6 Verifikation** — Sicht in hell + dunkel auf mehreren
+- [x] **P15-6 Verifikation** — Sicht in hell + dunkel auf mehreren
   betroffenen Abbildungen (Stufe 5, Freigabe „JA"); keine weißen Kacheln
   mehr auf farbigen Boxen/Darkmode. *(M)*
 
----
+### Ergebnis (2026-10-14, v1.58.1, `6f13c24`)
 
+**P15-0, Entscheidung des Nutzers** (nach der Inventur P15-1):
+1. *Foto-Kriterium:* manuelle Markierung `class="grafik foto"` — 8 Fotos.
+2. *„Weiß":* entfällt als Frage — kein Schwellwert nötig, weil nicht
+   freigestellt, sondern verrechnet wird.
+3. *Verfahren:* **CSS** `mix-blend-mode: multiply`, nur im Hellmodus
+   (`:root:not([data-darkmode="1"]) #paper img.grafik:not(.foto)`), keine
+   Bilddatei geändert. Weiß nimmt die Farbe von Papier bzw. Kasten an;
+   weiße Flächen im Inneren einer Zeichnung ebenso (bei den hellen Tönungen
+   kaum sichtbar). Im Druck (weißes Papier) wirkungslos.
+4. *Dunkelmodus:* war schon gelöst (Invertier-Sammelregel); Fotos davon
+   ausgenommen und auf Helligkeit 85 % gedämpft (`darkmode.css`, `img.foto`).
+5. *Künftige Bilder:* die CSS-Regel gilt automatisch; nur Fotos müssen
+   markiert werden → Runbook `MIGRATION_v0.13_nach_HTML.md` §2.4 + Checkliste.
+6. *`make_static`:* gegenstandslos (gcN-Pfad ruht seit v1.7).
+
+**Verifikation (Sicht, Screenshots freigegeben):** Abb. 1.21 auf Papier und
+Abb. 1.24 im Beispiel-Kasten ohne Kachel (hell), Abb. 1.24 unverändert gut im
+Dunkelmodus, Tachometer (Abb. 1.16) im Dunkelmodus wieder natürlich,
+Kilogramm-Foto (Abb. 4) im Hellmodus unverändert.
+
+**Design-System:** Bildbehandlung (multiply hell, Foto-Ausnahme dunkel) ist
+design-relevant → `physik-design-system` `## 4` nachziehen (nur auf dem Host).
+
+---
