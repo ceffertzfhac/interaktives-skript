@@ -32,7 +32,7 @@ die Links hier zeigen auf den Pfad.
 | [P13 — Text- & Formel-Marker für Studierende](backlog/P13-marker-und-notizbuch.md) | 0/16 | 4 Farben, persistent; plus begleitendes Notizbuch (P13-N) |
 | [P16 — Wurf-/Fall-Figuren interaktiv (Kap. 1.1)](backlog/P16-wurf-fall-figuren.md) | 18/1 | alle Figuren stehen, automatisiert verifiziert (P16-10) und gesichtet (P16-11, Dezimalkomma-Fix v1.57.19); offen nur optische Geschmacksfragen (P16-12) |
 | [P17 — Weitere interaktive Figuren aus Kap. 1.1](backlog/P17-weitere-figuren-kap-1.1.md) | 4/0 | **durch**: Abb. 1.8, 1.10 und 1.15 stehen (1.15 auf dem neuen `ableitung`-Motor), Breite und Beschriftung in 1.8 korrigiert |
-| [P15 — Weiße Hintergründe aus Nicht-Foto-Abbildungen entfernen](backlog/P15-weisse-hintergruende.md) | 0/7 | Darkmode-Verträglichkeit der statischen Bilder |
+| [P15 — Weiße Hintergründe aus Nicht-Foto-Abbildungen entfernen](backlog/P15-weisse-hintergruende.md) | 1/6 | Inventur steht: hell = weiße Kacheln auf Papier/Kästen, dunkel = Fotos werden zum Negativ (8 Fotos); Klärung P15-0 offen |
 | [P6 — Cross-Referenzing & Verweissystem („Karte der Physik")](backlog/P6-cross-referenzing.md) | — | großes Paket, noch Vision: einheitliches datengetriebenes Verweismodell statt heutiger Ad-hoc-Mechanismen |
 | [P3 — Offene Punkte aus der Verifikation Kapitel 1.4](backlog/P3-verifikation-kapitel-1.4.md) | 16/1 | offen nur noch die Browser-Phasen (Wort-für-Wort gegen PDF, Druck, Sicht) |
 | [P25 — Restpunkte der Design-Angleichung](backlog/P25-design-angleichung-restpunkte.md) | 1/4 | nach v1.45.0–v1.48.0: Stern-Kollision `motivation`/`wichtig` (E1), Web-Entsprechung für `\point` (F3), Icon-Größe und Schatten als benannte Divergenzen; `lernziel` ist seit v1.49.0 in Gebrauch |

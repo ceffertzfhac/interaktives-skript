@@ -72,8 +72,30 @@ Kacheln; Linien/Punkte bleiben sichtbar, der Hintergrund wird transparent.
 - [ ] **P15-0 Klärung** — die 6 offenen Fragen mit Nutzer klären
   (insb. Foto-Liste & Verfahren PNG-Transparenz vs. CSS), Ergebnis hier
   festhalten. *(M)*
-- [ ] **P15-1 Inventur** — alle `bilder/`-Abbildungen + Klassifikation
-  (Foto/Diagramm) + hat-weiß-Bg? *(S–M)*
+- [x] **P15-1 Inventur** — alle `bilder/`-Abbildungen + Klassifikation
+  (Foto/Diagramm) + hat-weiß-Bg? *(S–M)* — **erledigt 2026-10-14** (v1.58.0):
+  - **98** Bilder werden von den Kapiteln eingebunden, davon **32 nur als
+    `.nur-druck`-Gegenstück** interaktiver Figuren (am Bildschirm nie
+    sichtbar). **66 sichtbar**, 15 davon in farbigen Kästen (Beispiel,
+    Rechenbeispiel, Bemerkung).
+  - Klassifikation (Pillow: Randpixel ≥ 240 je Kanal, Anteil Mitteltöne,
+    Sättigung; Zweifelsfälle per Kontaktbogen gesichtet): **8 Fotos** —
+    `Geocolor_Image_of_Hurricane_Irma.jpg`, `STScI-01HRD1Z19WZYMNB8J1BNVSS1HE-inset-hw.jpg`,
+    `US_National_Length_Meter.jpeg`, `atom_manipulation_figures-fig3.jpg`
+    (Rastertunnelbild, Falschfarben), `kilo.jpg`,
+    `kinematik_geschwindigkeit_tachometer.jpg`, `rutsche.jpg`,
+    `spur_im_schnee.jpg`. Alle übrigen sind Zeichnungen/Diagramme; davon
+    haben fast alle einen weißen Rand, 5 sind bereits transparent, eine ist
+    ein Scan auf vergilbtem Papier (`Flemings_right_hand_rule.png`).
+  - **Wichtiger Befund, der die Ausgangsfrage verschiebt:** `darkmode.css`
+    invertiert seit jeher **jedes** `img` (`invert(1) hue-rotate(180deg)
+    saturate(3)` + `mix-blend-mode: lighten`). Im **Dunkelmodus** gibt es
+    deshalb **keine** weißen Kacheln — Diagramme werden sauber hell auf
+    dunkel. Dafür werden dort die **8 Fotos zum Negativ** (Tachometer
+    grünlich-invertiert, Schneespur dunkel; gesichtet). Im **Hellmodus**
+    stehen die Diagramme dagegen als weiße Kacheln auf dem cremefarbenen
+    Papier (`--paper` #f6f4ef) und auf den getönten Kästen (gesichtet:
+    Abb. 1.21 auf Papier, Abb. 1.24 im Beispiel-Kasten).
 - [ ] **P15-2 Foto-Markierung** — `data-photograph`/Klasse auf Fotos
   im Quell-HTML (alle Kapitel). *(S)*
 - [ ] **P15-3 Transparenz** — pro Diagramm mit weißem Bg PNG-Transparenz
