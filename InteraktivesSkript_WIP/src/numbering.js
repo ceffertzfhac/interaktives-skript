@@ -33,7 +33,7 @@
 // deklarativ am h2 des Kapitel-Fragments (data-figure-offset /
 // data-zusammenfassung-offset) und faellt weg, sobald die vorherigen
 // Abschnitte migriert sind.
-import { getPages } from './pages.js';
+import { getPages, titelNummer } from './pages.js';
 
 const BOX_LABELS = {
     lernziel: 'Lernziel',
@@ -56,14 +56,14 @@ const BOX_SELECTOR = Object.keys(BOX_LABELS).map(c => '.' + c).join(', ');
 // ("1.4 Kinematik …" -> "1.4", "1.4.3 Die Beschleunigung" -> "1.4",
 //  "2 Kinematik des starren Körpers" -> "2", "2.1 …" -> "2").
 function sectionPrefix(page, index) {
-    const m = page.title.match(/^(\d+(?:\.\d+)?)/);
-    return m ? m[1] : String(index + 1);
+    const n = titelNummer(page.title);
+    return n ? n.split('.').slice(0, 2).join('.') : String(index + 1);
 }
 
 // Kapitel-Praefix: nur die erste Nummer ("1.4.3 …" -> "1", "2.1 …" -> "2").
 function chapterPrefix(page, index) {
-    const m = page.title.match(/^(\d+)/);
-    return m ? m[1] : String(index + 1);
+    const n = titelNummer(page.title);
+    return n ? n.split('.')[0] : String(index + 1);
 }
 
 function numberBoxes(page, prefix, chapter, counters, boxNumbers) {
@@ -192,8 +192,8 @@ function resolveSecRefs() {
     document.querySelectorAll('a[data-ref-sec]').forEach(a => {
         const page = byId[a.dataset.refSec];
         if (!page) return;
-        const m = page.title.match(/^([0-9.]+)/);
-        a.textContent = 'Abschnitt ' + (m ? m[1] : page.title);
+        const n = titelNummer(page.title);
+        a.textContent = 'Abschnitt ' + (n || page.title);
         a.setAttribute('href', '#' + page.id);
     });
 }

@@ -6,7 +6,7 @@
 // display:none, ein reiner Anker-Sprung wuerde ins Leere zeigen.
 
 import { ge, show, hide, toggle_visibility, update_all, kopf_hoehe, ANKER_LUFT } from './core.js';
-import { getPages, showPage, getCurrentPage } from './pages.js';
+import { getPages, showPage, getCurrentPage, titelNummer } from './pages.js';
 
 export let zoom_enabled = false;
 
@@ -182,14 +182,14 @@ function renderTocKapitel(g, container, current) {
     groupEl.className = "toc_group" + (isCurrentGroup ? " toc_group_current" : "");
     groupEl.dataset.tocSearch = (g.chapter.title + " " + g.subs.map(s => s.title).join(" ")).toLowerCase();
 
-    const numMatch = g.chapter.title.match(/^[0-9]+(?:\.[0-9]+)*/);
+    const nummer = titelNummer(g.chapter.title);
 
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "toc_group_header";
     btn.innerHTML =
-        "<span class='toc_group_number'>" + (numMatch ? "Kap. " + numMatch[0] : "") + "</span>" +
-        "<span class='toc_group_title'>" + g.chapter.title.replace(/^[0-9.]+\s*/, "") + "</span>" +
+        "<span class='toc_group_number'>" + (nummer ? "Kap. " + nummer : "") + "</span>" +
+        "<span class='toc_group_title'>" + (nummer ? g.chapter.title.trim().slice(nummer.length).trim() : g.chapter.title) + "</span>" +
         "<span class='toc_group_chevron'>▾</span>";
     groupEl.appendChild(btn);
 

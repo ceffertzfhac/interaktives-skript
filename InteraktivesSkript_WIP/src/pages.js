@@ -33,10 +33,21 @@ function merkeLetzteSeite(id) {
     try { localStorage.setItem(LAST_PAGE_KEY, id); } catch (e) { /* egal */ }
 }
 
+// Nummer am Anfang eines Seitentitels: "1.4.3 Die Beschleunigung" -> "1.4.3".
+// Die erste Stelle darf ein einzelner GROSSBUCHSTABE sein (Anhang: "A.3.1
+// Mechanik" -> "A.3.1", "A Systematisches …" -> "A") -- aber nur, wenn danach
+// ein Punkt oder Leerraum folgt, sonst waere jeder Titel, der mit einem
+// Grossbuchstaben beginnt, eine Nummer. Einzige Quelle fuer alle Module, die
+// Nummern aus Titeln lesen (numbering.js, ui.js); null ohne Nummer.
+const TITEL_NUMMER = /^((?:[A-Z](?=[.\s])|\d+)(?:\.\d+)*)/;
+export function titelNummer(text) {
+    const m = String(text).trim().match(TITEL_NUMMER);
+    return m ? m[1] : null;
+}
+
 function slugFor(headingEl, index) {
-    const text = headingEl.textContent.trim();
-    const m = text.match(/^([0-9]+(?:\.[0-9]+)*)/);
-    return m ? 'p-' + m[1].replace(/\./g, '-') : 'p-' + index;
+    const n = titelNummer(headingEl.textContent);
+    return n ? 'p-' + n.replace(/\./g, '-') : 'p-' + index;
 }
 
 function titleFor(headingEl) {
