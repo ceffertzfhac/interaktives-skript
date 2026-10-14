@@ -56,7 +56,18 @@ zweites Mal prüft):
 
 **Mit WIP-Anteil — zu entscheiden:**
 
-- [ ] **P26-4 Anhang A „Systematisches Lösen von Physikaufgaben" ins WIP?**
+- [x] **P26-4 Anhang A „Systematisches Lösen von Physikaufgaben" ins WIP?**
+  — **erledigt 2026-10-14 (v1.58.0, Branch `anhang-a`)**: Nutzerentscheidung
+  „Ja", mit klickbaren Entscheidungsbäumen. Fragment
+  `chapters/ch_A_loesungsstrategie.html` (TK „A", 7 Seiten); Vorarbeiten
+  `titelNummer()` (Buchstaben-Kapitel), Kurzform-Verweise, Baum- und
+  Hinweis-Stil. Im Browser gegen das PDF: Abb. A.1–A.6, Wichtig A.3.1–A.3.9,
+  Beispiel A.3.1–A.3.6 und 16 Hinweise in Wert und Reihenfolge identisch, 0
+  roher TeX, 0 Konsolenmeldungen, Klick Karte → Abschnitt und Karte → Baum
+  geprüft; DOM-Harness: 201/201 Verweise aufgelöst, die übrigen Kapitel
+  unverändert. Quellfehler: `QUELLEN_FEHLER.md` Anhang A (Nr. 5 korrigiert →
+  P21-6). Offen bleibt hier nur P26-5; erst danach `ANKER_NACHGEZOGEN` setzen.
+  *Ursprüngliche Fragestellung:*
   *(L, Nutzerentscheidung vorab)* — 17 Commits (`98e24ac`, `f676f4f`,
   `203c18d`, `035fe57`, `dc1df79`, `3f4063e`, `c8b0065`, `7c2b122`, `b0f2536`,
   `a05d391`, `9976bc2`, `e3211ff`, `4059deb`, `de79436`, `cafbaaf`, `26c30bd`,

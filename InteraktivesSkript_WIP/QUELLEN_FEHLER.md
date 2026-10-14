@@ -290,6 +290,20 @@ Abschnitt wurde als **Platzhalter-Stub** (h2 + Quellnotiz) migriert.
 
 ---
 
+## Anhang A — Systematisches Lösen von Physikaufgaben
+
+Quelle: `pskript_anhang_loesungsstrategie_v1.tex` (Stand `e764b98`) · WIP: `ch_A_loesungsstrategie.html`
+
+| # | Art | Quelle (Abschnitt) | Stelle | Befund | Korrekt | WIP |
+|---|-----|----------------|--------|--------|---------|-----|
+| 1 | S | § Aufgabenstellung erfassen | „wieviel signifikante Stellen" | Getrennt- und Pluralschreibung | wie viele signifikante Stellen | erhalten |
+| 2 | S | § Aufgabenstellung erfassen | „ob **eine** Vektor oder ein Skalar" | Genus | ein Vektor | erhalten |
+| 3 | T | § Aufgabenstellung erfassen | „sollten Sie sich darüber **gedanken** machen" | Großschreibung | Gedanken | erhalten |
+| 4 | S | § Einordnung › Rotiert, Kasten „Vorgehen bei Drehbewegungen …" | „muss noch \(m\cdot d^2\) **zu vorher** ermittelten Massenträgheitsmoment addiert werden" | Artikel fehlt | zum vorher ermittelten | erhalten |
+| 5 | F | § Einordnung, `fig:diagramm1`, Knoten „Mechanik" | „Kap.~\ref{chap_schwingungen}" | `\label{chap_schwingungen}` steht in `pskript_sw_schwingungen.tex`, also hinter `\section{Schwingungen}` — `\ref` liefert die **Abschnitts**nummer, im PDF steht „Kap. 3.1" | Abschn.~\ref{sec_sw_schwingungen} (Abschn. 3.1) | korrigiert — „Abschn. 3.1" auf dieselbe Zielseite; P21-6 |
+
+---
+
 ## Noch nicht migriert
 
 - **Kapitel „Dynamik der Drehbewegung" (ch_02-Gerüst `ch_02_kinematik_starrer_koerper.html`)** — Altgerüst, nicht Teil der aktiven Migration.

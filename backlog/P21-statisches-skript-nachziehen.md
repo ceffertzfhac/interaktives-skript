@@ -673,4 +673,17 @@ des Fragments.
   Buchstaben-Präfix filtern. Sieben Abschnitte darin sind mit rotem
   „[TODO …]" markiert — noch nicht ausformuliert, mit dem Autor zu klären.
 
+- [ ] **P21-6 Anhang A, Baum A.1: „Kap. 3.1" → „Abschn. 3.1"** — **eingetragen
+  2026-10-14** bei der Übernahme von Anhang A ins WIP (P26-4); Quellfehler
+  Anhang A Nr. 5 in `InteraktivesSkript_WIP/QUELLEN_FEHLER.md`.
+  - **Zieldatei:** `Input/v0.13/pskript_anhang_loesungsstrategie_v1.tex`
+  - **Stelle:** `figure` mit `\label{fig:diagramm1}`, Knoten `(mech)`.
+  - **Ersetzen:** `\small\textcolor{skizzegrau}{$\to$ Kap.~\ref{chap_mechanik} bzw. Kap.~\ref{chap_schwingungen}}`
+    **durch** `\small\textcolor{skizzegrau}{$\to$ Kap.~\ref{chap_mechanik} bzw. Abschn.\,\ref{sec_sw_schwingungen}}`
+    (Schreibweise wie die übrigen Abschnittsverweise der Bäume).
+  - **Alternative**, falls „Kap. 3" gemeint war: `\label{chap_schwingungen}` aus
+    `pskript_sw_schwingungen.tex` entfernen und hinter `\chapter{Schwingungen und Wellen}`
+    im Master setzen — dann im WIP den Link auf `p-3-0` mit `data-ref-form="kap"` umstellen.
+  - Nummernneutral. Nach dem Neubau prüfen: Baum A.1 zeigt „→ Kap. 1 bzw. Abschn. 3.1".
+
 ---

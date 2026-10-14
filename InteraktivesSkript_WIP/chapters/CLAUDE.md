@@ -189,7 +189,9 @@ Das Abschnitts-Präfix ist **dynamisch**, keine fest verdrahtete Konstante:
 `numbering.js::renumber_equations()` läuft **vor** dem Typeset über `getPages()`
 und baut `eq_tag_map[laufendeNr] = sectionPrefix(page) + '.' + lokal`, wobei
 `sectionPrefix` die Abschnittsnummer aus dem Seitentitel liest (`1.4.3 …` →
-`1.4`, `0.2.1 …` → `0.2`). Gezählt wird dabei aus der **LaTeX-Quelle**, die
+`1.4`, `0.2.1 …` → `0.2`, Anhang `A.3.1 …` → `A.3`). Alle Module lesen
+Titelnummern über **`pages.js::titelNummer()`** — die erste Stelle darf ein
+einzelner Großbuchstabe sein (Anhang), sonst Ziffern. Gezählt wird dabei aus der **LaTeX-Quelle**, die
 solange im DOM-Text steht, bis MathJax sie ersetzt — deshalb der einzige
 Durchgang, in dem die Nummern von Anfang an stimmen. Ein neuer Abschnitt braucht
 daher **keine** Nummerierungsänderung — das Präfix kommt aus seinen Seitentiteln.
@@ -213,6 +215,10 @@ Label**:
 | `data-ref-sec` | `Abschnitt N` |
 | `data-ref-eq` | `(N)` |
 | `data-ref-box` | `Beispiel N` (bzw. der Typ der Box, adressiert über deren stabile `id`) |
+
+**Kurzformen** für Stellen, an denen der Druck abkürzt (Entscheidungsbäume in
+Anhang A): `data-ref-form="kurz"` → „Abb. N" / „Abschn. N",
+`data-ref-form="kap"` → „Kap. N" (erste Stelle der Abschnittsnummer).
 
 **Die Prosa darf den Deskriptor NICHT wiederholen:** `im <a data-ref-sec>`
 schreiben, nicht `im Abschnitt <a data-ref-sec>` (letzteres rendert „im Abschnitt
