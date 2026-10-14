@@ -24,10 +24,12 @@ mitlaufen. Entstanden für die Physik-Vorlesung im Fachbereich 8 der
 
 ## Was drin ist (Arbeitsstand)
 
-- **Vier Themenkomplexe** (Stand: 17 Kapitel-Fragmente, aus dem LaTeX-Skript
-  `v0.13` transkribiert): **TK 0** Grundlagen, **TK 1** Mechanik (Kinematik,
-  Dynamik, Bezugssysteme/Scheinkräfte, Stöße, Gravitation, Drehbewegung/
-  Kreisbahnen), **TK 2** Elektromagnetismus, **TK 3** Schwingungen & Wellen —
+- **Vier Themenkomplexe und ein Anhang** (Stand: 18 Kapitel-Fragmente, aus dem
+  LaTeX-Skript `v0.13` transkribiert): **TK 0** Grundlagen, **TK 1** Mechanik
+  (Kinematik, Dynamik, Bezugssysteme/Scheinkräfte, Stöße, Gravitation,
+  Drehbewegung/Kreisbahnen), **TK 2** Elektromagnetismus, **TK 3** Schwingungen
+  & Wellen, **Anhang A** Systematisches Lösen von Physikaufgaben — dessen sechs
+  Entscheidungsbäume sind klickbar und führen direkt in das passende Kapitel —
   Formeln in LaTeX-Satz (MathJax), Kästen für Lernziel, Beispiel,
   Rechenbeispiel, Wichtig, Zusammenfassung, Aufgabe und Bemerkung — wo die
   Vorlage ein Lernziel setzt, steht es am Anfang des Abschnitts.
