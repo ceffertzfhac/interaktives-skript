@@ -505,11 +505,42 @@ allein der Kontrast die Pruefung).
   tiefgestelltes **Gamma**, ein tiefgestelltes y gibt es in Unicode nicht).
   In SVG-Titeln und -Achsen echte Tiefstellung per `<tspan>`; gleiche Korrektur
   in der Stand-alone-Sim (dort BACKLOG FW9).
-- [ ] **P16-10 Verifikation** — pro Figur: Static `.nur-druck` + `data-figref`-
+- [x] **P16-10 Verifikation** — pro Figur: Static `.nur-druck` + `data-figref`-
   Übertrag (Abb.-Nummer unverändert), `node --check`, Smoke, Nummerierung (keine
   Regression), CVD-Palette (P-AF-2 — neue Vektor-Tokens für v⃗/vₓ/vᵧ/a⃗ kapitel-
-  konsistent in `aspekt_kreisbahn.css`/`darkmode.css`/`aspekt_paletten.css`),
-  Stufe 5 (Sicht) nur nach Freigabe „JA" [[feedback-screenshot-freigabe]]. *(M)*
+  konsistent in `aspekt_kreisbahn.css`/`darkmode.css`/`aspekt_paletten.css`). *(M)*
+  — **erledigt 2026-10-14 auf v1.57.18, automatisierter Teil, über ALLE 15
+  Aspekt-Figuren von Kap. 1.1** (die zehn aus P16 plus 1.1, 1.2, 1.8, 1.10, 1.15 —
+  derselbe Aufwand, und 1.8/1.10/1.15 liefen nie durch diese Prüfung):
+  - **Nummern:** Abb. 1.1–1.20 lückenlos in derselben Reihenfolge wie im PDF
+    (Soll aus `pdftotext`, „Abbildung 1.N.:"); jede interaktive Figur trägt die
+    Nummer ihres `.nur-druck`-Gegenstücks, alle 15 `data-figref` lösen auf, alle
+    15 Gegenstücke sind `display:none`. `dom_harness.mjs`: 54/54 Abbildungs-,
+    24/24 Abschnittsverweise aufgelöst.
+  - **Code:** `node --check` auf 56 Modulen (Fabriken, Motoren, `lib/`, `src/*.js`)
+    fehlerfrei; `figur_smoke.mjs` auf allen sieben beteiligten Fabriken
+    fehlerfrei; keine `url(#…)` ohne Instanz-Prefix; CSS-Klammern balanciert.
+  - **Im echten Browser** (alle sieben Seiten von 1.1): alle 15 Figuren gebaut,
+    Lupe öffnet und schließt bei jeder, **0** Konsolenmeldungen.
+  - **Farben:** keine hartkodierte Vektorfarbe — v/vₓ/vᵧ/Ortsvektor laufen über
+    `--kb-vlat`/`--kb-vx`/`--kb-vy`/`--kb-omega` (dieselben wie Kap. 1.4), die
+    Kurvenfarbe `--k11-kurve` hat Hell, Dunkel und alle vier CVD-Zweige.
+    `cvd_check.mjs` und `caption_farbwort_check.mjs`: OK.
+  - **Druck** (`?print=true`): 15/15 Figuren mit genau einem QR-Code, 15
+    eindeutige `?g=`-Links, Nummer in der Unterschrift korrekt; Rückweg
+    `?g=aspekt-grundbegriffe` öffnet Seite 1.1.3 mit Lupe.
+  - **Breiten** (`breiten_check.mjs`): keine 1.1-Figur auffällig außer
+    **Abb. 1.2, Szene 26 %** in allen drei Modi — **keine Regression** (auf dem
+    Stand vor `eced857` identisch), gehört zum Bus-Ausbau (niedrige Priorität).
+  - *Nebenbefund, unsichtbar:* die Unterschriften der `.nur-druck`-Gegenstücke
+    1.3–1.8 sind noch der v0.13-Wortlaut **vor** P21-A3; das Druckskript trägt
+    inzwischen den „Koordinatensystem:"-Satz. Da die Gegenstücke nirgends
+    angezeigt werden (auch nicht im Druck, Option B — dort steht die interaktive
+    Figur), betrifft das keinen Leser; nur beim nächsten P26-Abgleich
+    mitziehen, damit die Datei nicht zwei Wahrheiten enthält.
+- [ ] **P16-11 Sichtprüfung** — Optik je Figur in allen drei Breiten, Hell/Dunkel,
+  Lupe und Druckvorschau. Nur vom Nutzer oder nach Freigabe „JA"
+  [[feedback-screenshot-freigabe]]; alles automatisch Messbare steht unter P16-10. *(S–M)*
 
 ---
 
