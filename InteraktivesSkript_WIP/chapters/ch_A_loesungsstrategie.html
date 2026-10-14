@@ -1,0 +1,488 @@
+<!-- ch_A_loesungsstrategie.html — v0.13-Anhang A "Systematisches Lösen von
+     Physikaufgaben" (1:1-Transkription aus
+     Input/v0.13/pskript_anhang_loesungsstrategie_v1.tex, Quellstand e764b98;
+     im Master per \appendix nach den Wellen eingebunden). Einziger Abschnitt
+     von TK "A" (data-tk-num="A" in index.html). Übernommen 2026-10-14, P26-4.
+
+     NUMMERN (aus dem PDF, 449 Seiten): Abschnitte A.1–A.4, Unterabschnitte
+     A.3.1 Mechanik / A.3.2 E-Lehre; die \subsubsection-Überschriften
+     (Translatorische Bewegung, Kreisbahn, …) sind im PDF unnummeriert -> <h4>.
+     Abbildungen A.1–A.6 (kapitelweit), Kästen Wichtig A.3.1–A.3.9 und
+     Beispiel A.3.1–A.3.6 (pro Abschnitt). Keine nummerierte Gleichung.
+     Das Buchstaben-Präfix liest pages.js::titelNummer().
+
+     DARSTELLUNGSBEDINGT (kein P21-Eintrag, s. chapters/CLAUDE.md):
+     - Die beiden Einleitungsabsätze stehen im PDF direkt unter der
+       Kapitelüberschrift "Anhang A"; im WIP braucht loser Inhalt eine Seite,
+       daher die h2 "A Systematisches Lösen von Physikaufgaben" (ohne
+       erfundene Abschnittsnummer).
+     - Die sechs TikZ-Entscheidungsbäume sind als HTML gebaut statt als Bild
+       (Nutzerentscheidung 2026-10-14): jeder Knoten ist ein Link auf das
+       Kapitel bzw. den Baum, auf den er verweist. Text und Reihenfolge der
+       Knoten 1:1 aus der Quelle; Optik nach den TikZ-Stilen knoten/wurzel/
+       pfeil (CSS in styles.css, "Entscheidungsbaum").
+     - Verweise in den Bäumen in der Kurzform des Drucks ("Abschn. 1.2",
+       "Kap. 1", "Abb. A.3") über data-ref-form, s. numbering.js.
+     - \hinweis -> <p class="hinweis"> (Glühbirne + "Hinweis:"), kein Kasten.
+
+     QUELLENFEHLER (s. QUELLEN_FEHLER.md, Anhang A): Nr. 1–3 erhalten; Nr. 4
+     korrigiert — Baum A.1, Knoten "Mechanik": die Quelle schreibt
+     "Kap.~\ref{chap_schwingungen}", das Label sitzt aber im Abschnitt 3.1,
+     im PDF steht deshalb "Kap. 3.1". Im WIP: "Abschn. 3.1" auf dieselbe
+     Zielseite. -->
+
+<section>
+    <h2 class="inhaltsverzeichnis" data-figure-offset="0">A Systematisches Lösen von Physikaufgaben</h2>
+
+    <p>Aus den Rückmeldungen von Studierenden hören wir immer wieder, dass die größte Herausforderung beim Lösen von Physikaufgaben nicht das eigentliche Rechnen ist, sondern, den richtigen Ansatz zu finden.</p>
+
+    <p>Allerdings gilt: Unabhängig davon, welchem Teilgebiet oder Unterthema der Physikvorlesung am Fachbereich 8 eine Physikaufgabe am Ende zuzuordnen ist, ist die Ansatzfindung oft einfacher, wenn man sich an einem systematischen Vorgehen orientiert.</p>
+</section>
+
+<section>
+    <h2 class="inhaltsverzeichnis">A.1 Aufgabenstellung erfassen</h2>
+
+    <p>Die Aufgabenstellung wird zunächst mindestens dreimal gelesen, wobei sich der Fokus mit jedem Durchgang ändert:</p>
+
+    <ol>
+        <li><strong>Überblick verschaffen</strong> – worum geht es in der Aufgabe grundsätzlich? Kann man die Aufgabe schon einem bestimmten Themengebiet bzw. Abschnitt zuordnen?</li>
+        <li><strong>Gegeben und Gesucht identifizieren</strong> – welche Größen liefert die Aufgabenstellung, welche Größe(n) sollen bestimmt werden? Dabei muss immer auch darauf geachtet werden, wieviel signifikante Stellen die Angaben haben, in welcher Einheit die gegebenen Größen vorliegen und ob eine Vektor oder ein Skalar gegeben oder gesucht ist.</li>
+        <li><strong>Physikalische Gesetzmäßigkeiten überlegen</strong> – welche physikalischen Zusammenhänge könnten hier greifen, und wie lässt sich die Situation bildlich vorstellen? In diesem Durchgang sollten Sie sich darüber gedanken machen, ob zum Beispiel Erhaltungssätze gelten.</li>
+    </ol>
+
+    <p class="hinweis"><span class="hinweis-label">Hinweis:</span> Dieses dreimalige Lesen wirkt zunächst nach Mehraufwand, verhindert aber die häufigste Fehlerquelle bei Einstiegsaufgaben: das vorschnelle Anwenden einer bekannten Formel, bevor die eigentliche Fragestellung verstanden ist.</p>
+
+    <p>Im Anschluss werden Gegeben und Gesucht <strong>schriftlich festgehalten</strong>. Das schafft eine verbindliche Referenz für den weiteren Lösungsweg und macht sofort sichtbar, ob Angaben fehlen.</p>
+</section>
+
+<section>
+    <h2 class="inhaltsverzeichnis">A.2 Skizze anfertigen</h2>
+
+    <p>Es folgt eine große, saubere und sorgfältig angelegte Skizze. Sie enthält mindestens eine Visualisierung aller gegebenen und gesuchten Größen und wird, wo sinnvoll, um Folgendes ergänzt:</p>
+
+    <ul>
+        <li>eine Aufteilung in <strong>Phasen</strong>, falls sich die Situation im Zeitverlauf qualitativ ändert,</li>
+        <li><strong>Hilfsgrößen</strong>, insbesondere bei Vektoren oder geometrischen Zusammenhängen, die in der Aufgabenstellung nicht explizit benannt sind, aber zur Lösung benötigt werden. Das können zum Beispiel Hilfslinien, Dreiecke oder Parallelogramme sein.</li>
+    </ul>
+
+    <p>Ein zentraler Teil der Skizze ist die bewusste Wahl des <strong>Koordinatensystems</strong>. Es wird nicht automatisch in eine Standardlage gelegt, sondern gezielt so orientiert, dass die weitere Rechnung möglichst einfach wird (siehe Merkkasten <em>Vorgehen beim Kraftansatz</em>).</p>
+</section>
+
+<section>
+    <h2 class="inhaltsverzeichnis">A.3 Einordnung</h2>
+
+    <p>Erst danach erfolgt die fachliche Einordnung der Aufgabe: top-down, beginnend bei der Frage nach dem Fachgebiet (<a class="xref" data-ref-fig="fig-diagramm1"></a>) und von dort verzweigend entlang der weiteren Diagramme. Die Einordnung ist kein separater, abgehobener Schritt, sondern eine direkte Konsequenz aus Skizze und Gegeben/Gesucht: Erst wer die Situation bildlich vor sich hat, kann zuverlässig entscheiden, welcher Ast zutrifft.</p>
+
+    <figure class="abbildung entscheidungsbaum" id="fig-diagramm1">
+        <div class="eb">
+            <div class="eb-wurzel">Aufgabe</div>
+            <ul class="eb-aeste">
+                <li><div class="eb-knoten">
+                    <span class="eb-titel">Mechanik</span>
+                    <span class="eb-ziel">→ <a class="xref" data-ref-sec="p-1-0" data-ref-form="kap"></a> bzw. <a class="xref" data-ref-sec="p-3-1" data-ref-form="kurz"></a></span>
+                </div></li>
+                <li><div class="eb-knoten eb-ein-ziel">
+                    <span class="eb-titel">E-Lehre</span>
+                    <span class="eb-text">Reizwörter: Spannung, Strom, Ladung</span>
+                    <span class="eb-ziel">→ <a class="xref" data-ref-sec="p-2-0" data-ref-form="kap"></a></span>
+                </div></li>
+                <li><div class="eb-knoten">
+                    <span class="eb-titel">Mischform</span>
+                    <span class="eb-text">Mechanik meist übergeordnet, Ladung/Strom als Ursache von Kraft/Moment</span>
+                    <span class="eb-ziel">→ <a class="xref" data-ref-sec="p-1-0" data-ref-form="kap"></a> u. <a class="xref" data-ref-sec="p-2-0" data-ref-form="kap"></a></span>
+                </div></li>
+            </ul>
+        </div>
+        <figcaption>Entscheidungsbaum Ebene 1: Zuordnung zum Fachgebiet.</figcaption>
+    </figure>
+</section>
+
+<h3 class="inhaltsverzeichnis">A.3.1 Mechanik</h3>
+<section>
+    <p>Innerhalb der Mechanik wird zuerst danach gefragt, ob sich überhaupt etwas bewegt (<a class="xref" data-ref-fig="fig-diagramm2"></a>); bewegt sich etwas, folgt die Unterscheidung der fünf Bewegungsformen (<a class="xref" data-ref-fig="fig-diagramm3"></a>).</p>
+
+    <figure class="abbildung entscheidungsbaum" id="fig-diagramm2">
+        <div class="eb">
+            <div class="eb-wurzel">Mechanik</div>
+            <ul class="eb-aeste">
+                <li><div class="eb-knoten eb-ein-ziel">
+                    <span class="eb-titel">Statisch</span>
+                    <span class="eb-text">\(\vec F_{\text{ges}}=\vec 0\) <em>und</em> \(\vec M_{\text{ges}}=\vec 0\)</span>
+                    <span class="eb-ziel">→ <a class="xref" data-ref-sec="p-1-2" data-ref-form="kurz"></a></span>
+                </div></li>
+                <li><div class="eb-knoten eb-ein-ziel">
+                    <span class="eb-titel">In Bewegung</span>
+                    <span class="eb-text">fünf Unterfälle</span>
+                    <span class="eb-ziel">→ <a class="xref" data-ref-fig="fig-diagramm3" data-ref-form="kurz"></a></span>
+                </div></li>
+            </ul>
+        </div>
+        <figcaption>Entscheidungsbaum: Mechanik – statisch oder bewegt.</figcaption>
+    </figure>
+
+    <figure class="abbildung entscheidungsbaum" id="fig-diagramm3">
+        <div class="eb">
+            <div class="eb-wurzel">In Bewegung</div>
+            <ul class="eb-aeste">
+                <li><div class="eb-knoten eb-ein-ziel">
+                    <span class="eb-titel">Translatorisch</span>
+                    <span class="eb-text">kinematisch oder Ursachen der Bewegung</span>
+                    <span class="eb-ziel">→ <a class="xref" data-ref-fig="fig-diagramm4" data-ref-form="kurz"></a></span>
+                </div></li>
+                <li><div class="eb-knoten eb-ein-ziel">
+                    <span class="eb-titel">Kreisbahn</span>
+                    <span class="eb-text">Zentripetalbeschleunigung nötig</span>
+                    <span class="eb-ziel">→ <a class="xref" data-ref-sec="p-1-4" data-ref-form="kurz"></a></span>
+                </div></li>
+                <li><div class="eb-knoten eb-ein-ziel">
+                    <span class="eb-titel">Rotiert</span>
+                    <span class="eb-text">feste Achse, keine Bewegung durch den Raum</span>
+                    <span class="eb-ziel">→ <a class="xref" data-ref-sec="p-1-5" data-ref-form="kurz"></a></span>
+                </div></li>
+                <li><div class="eb-knoten eb-ein-ziel">
+                    <span class="eb-titel">Rollt</span>
+                    <span class="eb-text">translatorisch <em>und</em> rotierend</span>
+                    <span class="eb-ziel">→ <a class="xref" data-ref-sec="p-1-5" data-ref-form="kurz"></a></span>
+                </div></li>
+                <li><div class="eb-knoten eb-ein-ziel">
+                    <span class="eb-titel">Schwingt</span>
+                    <span class="eb-text">muss aus Aufgabe ersichtlich sein</span>
+                    <span class="eb-ziel">→ <a class="xref" data-ref-sec="p-3-1" data-ref-form="kurz"></a></span>
+                </div></li>
+            </ul>
+        </div>
+        <figcaption>Entscheidungsbaum: die fünf Formen von Bewegung.</figcaption>
+    </figure>
+
+    <h4>Translatorische Bewegung</h4>
+
+    <figure class="abbildung entscheidungsbaum" id="fig-diagramm4">
+        <div class="eb">
+            <div class="eb-wurzel">Translatorisch</div>
+            <ul class="eb-aeste">
+                <li><div class="eb-knoten eb-ein-ziel">
+                    <span class="eb-titel">Kinematisch</span>
+                    <span class="eb-text">reine Bewegungsbeschreibung</span>
+                    <span class="eb-ziel">→ <a class="xref" data-ref-sec="p-1-1" data-ref-form="kurz"></a></span>
+                </div></li>
+                <li><div class="eb-knoten eb-ein-ziel">
+                    <span class="eb-titel">Ursachen der Bewegung</span>
+                    <span class="eb-text">Kräfte/Momente als Ursache</span>
+                    <span class="eb-ziel">→ <a class="xref" data-ref-fig="fig-diagramm5" data-ref-form="kurz"></a></span>
+                </div></li>
+            </ul>
+        </div>
+        <figcaption>Entscheidungsbaum: Translatorische Bewegung – Kinematik oder Ursachen.</figcaption>
+    </figure>
+
+    <figure class="abbildung entscheidungsbaum" id="fig-diagramm5">
+        <div class="eb">
+            <div class="eb-wurzel">Ursachen der<br>Bewegung</div>
+            <ul class="eb-aeste">
+                <li><div class="eb-knoten eb-ein-ziel">
+                    <span class="eb-titel">Kraftansatz</span>
+                    <span class="eb-text">Kräfte gegeben, \(\vec a\) gesucht</span>
+                    <span class="eb-ziel">→ <a class="xref" data-ref-sec="p-1-2" data-ref-form="kurz"></a></span>
+                </div></li>
+                <li><div class="eb-knoten eb-ein-ziel">
+                    <span class="eb-titel">Energieerhaltung</span>
+                    <span class="eb-text">zwei Situationen, \(v\) gesucht, Reibungsarbeit bekannt oder null</span>
+                    <span class="eb-ziel">→ <a class="xref" data-ref-sec="p-1-3" data-ref-form="kurz"></a></span>
+                </div></li>
+                <li><div class="eb-knoten">
+                    <span class="eb-titel">Impulserhaltung</span>
+                    <span class="eb-text">Stoß-/Rückstoßprobleme</span>
+                    <span class="eb-ziel">→ <a class="xref" data-ref-sec="p-1-2" data-ref-form="kurz"></a>, <a class="xref" data-ref-sec="p-1-7" data-ref-form="kurz"></a></span>
+                </div></li>
+                <li><div class="eb-knoten eb-ein-ziel">
+                    <span class="eb-titel">Arbeit/Leistung</span>
+                    <span class="eb-text">meist direkt gefordert</span>
+                    <span class="eb-ziel">→ <a class="xref" data-ref-sec="p-1-3" data-ref-form="kurz"></a></span>
+                </div></li>
+            </ul>
+        </div>
+        <figcaption>Entscheidungsbaum: Wahl des Lösungsansatzes bei den Ursachen der Bewegung.</figcaption>
+    </figure>
+
+    <p>Sind Kraftansatz und Energieerhaltung beide grundsätzlich anwendbar, entscheidet, für welchen Ansatz mehr Informationen vorliegen. Analog gilt für Rotationen: Momente und \(\vec{\alpha}\) statt Kräfte und \(\vec a\), Energieerhaltung über \(\omega\) statt über \(\vert\vec v\vert\), Drehimpulserhaltung analog zur Impulserhaltung.</p>
+
+    <div class="wichtig" data-title="Vorgehen beim Kraftansatz">
+        <p>Sobald feststeht, dass ein Kraftansatz (\(\vec F_{\text{ges}}=m\cdot\vec a\) bzw. \(\vec M_{\text{ges}}=J\cdot\vec{\alpha}\)) der richtige Weg ist, wird in vier Schritten vorgegangen:</p>
+        <ol>
+            <li><strong>Kräfte identifizieren.</strong> Aus der Überlegung zur Situation und aus der Skizze: Welche Kräfte greifen am Körper an?</li>
+            <li><strong>Fehlende Kräfte erschließen.</strong> Nicht immer sind alle Kräfte explizit gegeben. Hinweise liefert die Bewegung bzw. Zwangsbedingung des Körpers: Eine schiefe Ebene lässt Beschleunigung nur entlang der Ebene zu, eine Kreisbahn erzwingt eine radiale Beschleunigungskomponente zum Mittelpunkt. Aus einer solchen Bedingung an \(\vec a\) folgt eine Bedingung an die fehlende Kraft. Bei Drehbewegungen gilt dasselbe für \(\vec M_{\text{ges}}\), das aus allen Kräften bezüglich der gewählten Achse berechnet wird.</li>
+            <li><strong>Kräfte als Vektoren aufschreiben.</strong> Das Koordinatensystem wird so gewählt bzw. gedreht, dass möglichst viele Vektoren nur eine Komponente besitzen. Gelingt das nicht vollständig, werden Dreiecks- und Winkelbeziehungen gezeichnet und über Sinus/Kosinus aufgelöst. Auch das resultierende Drehmoment \(\vec M\) wird in Komponenten zerlegt; weitergerechnet wird nur mit der Komponente entlang der Drehachse.</li>
+            <li><strong>Vorzeichen bestimmen.</strong> Für jeden Vektor wird geprüft, ob seine Komponente in oder gegen die positive Achsenrichtung zeigt – im Zweifel mithilfe einer kleinen Nebenzeichnung (Hilfsdreieck). Das Vorzeichen eines Drehmoments richtet sich entsprechend nach der gewählten positiven Drehachsenrichtung.</li>
+        </ol>
+        <p>Anschließend werden die Kräfte zur <strong>Kräftebilanz</strong> \(\vec F_{\text{ges}}=m\vec a\) bzw. die Momente zur <strong>Momentenbilanz</strong> \(\vec M_{\text{ges}}=J\vec{\alpha}\) summiert und die resultierende Gleichung nach der gesuchten Größe aufgelöst. Liegt zusätzlich ein Gleichungssystem aus mehreren Bedingungen vor (z.&nbsp;B. aus Schritt&nbsp;2), ist ab hier reine Mathematik gefragt.</p>
+    </div>
+
+    <div class="wichtig" data-title="Reibung erkennen und einordnen">
+        <p>Reibung ist keine eigenständige Fallunterscheidung, sondern eine weitere Kraft in der Kräftebilanz und wird im Kraftansatz entsprechend mitgeführt.</p>
+        <p>Es wird zwischen zwei Fällen unterschieden:</p>
+        <ul>
+            <li><strong>Haftreibung</strong> – der Körper bewegt sich (noch) nicht relativ zur Kontaktfläche. Die Haftreibungskraft passt sich der Situation an, bis ein Grenzwert erreicht ist: \(\vert\vec F_{\text{R}}\vert \leq \mu_{\text{H}} \cdot \vert\vec F_{\text{N}}\vert\). Es gilt also zunächst eine <em>Ungleichung</em>, keine feste Gleichung.</li>
+            <li><strong>Gleitreibung</strong> – der Körper gleitet relativ zur Kontaktfläche. Hier gilt die Gleichung \(\vec F_{\text{R}} = -\mu_{\text{G}} \cdot \vert\vec F_{\text{N}}\vert \cdot \vec v/\vert\vec v\vert\) (die Reibungskraft zeigt der Relativbewegung entgegen), und sie geht wie jede andere Kraft direkt in die Kräftebilanz ein.</li>
+        </ul>
+        <p class="hinweis"><span class="hinweis-label">Hinweis:</span> Reibung liefert nicht immer nur eine Kraft entlang der Bewegungsrichtung. Beispiel Kurvenfahrt eines Autos: Die Bewegung erfolgt tangential zur Kurve, aber die (Haft-)Reibung zwischen Reifen und Fahrbahn wirkt radial – sie ist hier die Ursache der benötigten Zentripetalkraft.</p>
+    </div>
+
+    <h4>Kreisbahn</h4>
+
+    <p>Eine Bewegung auf einer Kreisbahn liegt vor, wenn sich ein Körper als Ganzes auf einer Bahn mit konstantem Radius \(r\) um einen festen Mittelpunkt bewegt. Davon zu unterscheiden ist die Rotation, bei der sich ein Körper um eine feste Achse durch ihn selbst dreht, ohne sich durch den Raum zu bewegen. Typische Reizwörter sind: Zentripetalbeschleunigung, Kreisbewegung, gleichförmige Kreisbewegung, Bahngeschwindigkeit, Umlauffrequenz, Drehwinkel.</p>
+
+    <div class="beispiel">
+        <p>Ein Körper der Masse \(m\) gleitet reibungsfrei auf einer horizontalen Tischplatte und wird von einem waagerechten Seil auf einer Kreisbahn mit Radius \(r\) gehalten. Seine Bahngeschwindigkeit hat den konstanten Betrag \(v\). Wie groß ist die Seilkraft \(\vert\vec F_{\text{S}}\vert\)?</p>
+    </div>
+
+    <div class="wichtig" data-title="Vorgehen bei Kreisbahnen">
+        <p>Sobald feststeht, dass eine Bewegung auf einer Kreisbahn vorliegt, wird in vier Schritten vorgegangen:</p>
+        <ol>
+            <li><p><strong>Skizze anfertigen.</strong> Die Kreisbahn wird als Kreisbogen mit Radius \(r\) und Mittelpunkt \(M\) gezeichnet, der Körper an einer beliebigen Stelle der Bahn. Eingezeichnet werden die Bahngeschwindigkeit \(\vec v\) (tangential zur Bahn) und die Zentripetalbeschleunigung \(\vec a_{\text{Z}}\) (radial zum Mittelpunkt hin).</p></li>
+            <li><p><strong>Beschleunigung bestimmen.</strong> Bei gleichförmiger Kreisbewegung (konstanter Betrag von \(\vec v\)) ist die Gesamtbeschleunigung rein radial: \(\vec a = \vec a_{\text{Z}}\). Sie zeigt zum Mittelpunkt, also entgegen dem nach außen zeigenden Ortsvektor \(\vec r\), und hat den Betrag</p>
+                \[\vert\vec a_{\text{Z}}\vert = \frac{v^2}{r} = \omega^2 r\]
+                <p>mit der Bahngeschwindigkeit \(v=\vert\vec v\vert\) und der Winkelgeschwindigkeit \(\omega\); beide hängen über \(v=\omega\, r\) zusammen, und es gilt \(\omega = 2\pi f = 2\pi/T\) (Umlauffrequenz \(f\), Umlaufdauer \(T\)).</p>
+                <p>Ändert sich der Betrag von \(\vec v\) (<em>ungleichförmige</em> Kreisbewegung), kommt eine Tangentialbeschleunigung \(\vec a_{\text{t}}\neq\vec 0\) hinzu, parallel zu \(\vec v\) beim Schneller-, antiparallel beim Langsamerwerden: \(\vec a = \vec a_{\text{Z}} + \vec a_{\text{t}}\). Der Betrag \(\vert\vec a_{\text{Z}}\vert\) wird dann mit der jeweils momentanen Bahngeschwindigkeit berechnet.</p></li>
+            <li><p><strong>Kräfte analysieren.</strong> Alle am Körper angreifenden Kräfte werden eingezeichnet und in Komponenten radial zum Mittelpunkt und tangential zur Bahn zerlegt (Vorgehen wie beim Kraftansatz, siehe <a class="xref" data-ref-sec="p-1-2" data-ref-form="kurz"></a>). Die Zentripetalkraft \(\vec F_{\text{Z}}\) ist die Summe der zum Mittelpunkt hin gerichteten Komponenten; Komponenten, die vom Mittelpunkt weg zeigen, gehen mit negativem Vorzeichen ein. Typische Beiträge sind die Seilkraft (bzw. ihre radiale Komponente), die Normalkraft der Schiene und der radiale Anteil der Gewichtskraft im Looping sowie die Haftreibung bei Kurvenfahrten.</p></li>
+            <li><p><strong>Radialbedingung ansetzen und auflösen.</strong> In radialer Richtung muss die Kräftebilanz den Betrag</p>
+                \[\vert\vec F_{\text{Z}}\vert = m\,\vert\vec a_{\text{Z}}\vert = m\,\frac{v^2}{r} = m\,\omega^2 r\]
+                <p>ergeben. Aus dieser Bedingung wird die gesuchte oder eine fehlende Kraft bestimmt. Liegt zusätzlich eine Tangentialbeschleunigung vor, wird die Kräftebilanz in tangentialer Richtung separat angesetzt: Die Summe der tangentialen Kraftkomponenten ist \(m\,a_{\text{t}}\) (\(a_{\text{t}}\) ist die Komponente von \(\vec a_{\text{t}}\) entlang \(\vec v\), mit Vorzeichen).</p></li>
+        </ol>
+        <p class="hinweis"><span class="hinweis-label">Hinweis:</span> Die Zentripetalkraft \(\vec F_{\text{Z}}\) ist keine <em>neue</em> physikalische Kraft, sondern die Summe der radial zum Mittelpunkt hin gerichteten Komponenten der real wirkenden Kräfte. Sie wird deshalb nie zusätzlich in die Kräftebilanz eingetragen. Sie zeigt stets zum Kreismittelpunkt.</p>
+        <p class="hinweis"><span class="hinweis-label">Hinweis:</span> Bei ungleichförmiger Kreisbewegung, etwa im Looping, ändert sich \(v\) entlang der Bahn. Die Radialbedingung gilt an jeder Stelle mit der dortigen Bahngeschwindigkeit; diese folgt aus der Energieerhaltung zwischen zwei Punkten der Bahn (siehe <a class="xref" data-ref-sec="p-1-3" data-ref-form="kurz"></a>). Für Grenzfälle wird die betreffende Kraft am Grenzwert angesetzt: Am höchsten Punkt eines Loopings ist für die Mindestgeschwindigkeit die Normalkraft null (\(\vert\vec F_{\text{N}}\vert=0\)), die Gewichtskraft allein liefert \(\vec F_{\text{Z}}\), also \(m g = m\,v_{\text{min}}^2/r\) und damit \(v_{\text{min}}=\sqrt{g\,r}\). Entsprechend gilt \(\vert\vec F_{\text{S}}\vert=0\) für ein gerade noch gespanntes Seil und \(\vert\vec F_{\text{R}}\vert=\mu_{\text{H}}\,\vert\vec F_{\text{N}}\vert\) für Haftreibung an der Rutschgrenze.</p>
+        <p class="hinweis"><span class="hinweis-label">Hinweis:</span> Bei Kurvenfahrten (z.&nbsp;B. Auto) kann die Zentripetalkraft durch die Haftreibung zwischen Reifen und Fahrbahn bereitgestellt werden.</p>
+    </div>
+
+    <h4>Rotiert</h4>
+
+    <p>Ein Körper rotiert um eine feste Achse, wenn er sich ausschließlich dreht, ohne sich dabei durch den Raum zu bewegen. Die Drehachse ist raumfest, der Körper dreht sich um diese Achse, aber sein Schwerpunkt bewegt sich nicht durch den Raum. Diese Form der Bewegung liegt vor, wenn die Aufgabenstellung explizit erwähnt, dass ein Körper um eine Achse rotiert, oder wenn durch die Geometrie und die Kräfte/Momente klar ist, dass nur eine Drehung um eine feste Achse möglich ist.</p>
+
+    <p>Typische Reizwörter sind: feste Achse, Rotation, Drehimpuls, Massenträgheitsmoment, Drehmoment, Winkelgeschwindigkeit, Drehwinkel, Rotationsenergie, Kippbedingung, Starrer Körper.</p>
+
+    <div class="beispiel">
+        <p>Ein homogener Zylinder der Masse \(m\) und Radius \(R\) rotiert reibungsfrei mit konstanter Winkelgeschwindigkeit \(\omega\) um seine Symmetrieachse.</p>
+    </div>
+
+    <div class="wichtig" data-title="Vorgehen bei Drehbewegungen um eine feste Achse">
+        <p>Sobald feststeht, dass der Körper um eine feste Achse rotiert, wird in vier Schritten vorgegangen:</p>
+        <ol>
+            <li><strong>Geometrie und Achse klären.</strong> Zunächst wird eine Skizze des starren Körpers mit der Drehachse angefertigt und der Schwerpunkt markiert. Entscheidend ist, ob die Drehachse durch den Schwerpunkt verläuft. Ist das nicht der Fall, wird das Massenträgheitsmoment \(J\) mit dem Satz von Steiner bestimmt: \(J = J_{\text{sym}} + m d^2\), wobei \(d\) der Abstand zwischen der Symmetrieachse und der Drehachse ist.</li>
+            <li><strong>Massenträgheitsmoment bestimmen.</strong> \(J\) wird der Tabelle für die passende Körpergeometrie entnommen und dabei stets bezogen auf die tatsächliche Drehachse. Beispiel: Ein Vollzylinder hat um seine Symmetrieachse \(J = \frac{1}{2} m R^2\), ein dünnwandiger Hohlzylinder \(J = m R^2\). Rotieren die Zylinder um eine Achse, die parallel zur Symmetrieachse verläuft, aber um \(d\) verschoben ist, muss noch \(m\cdot d^2\) zu vorher ermittelten Massenträgheitsmoment addiert werden.</li>
+            <li><strong>Drehmoment und Winkelbeschleunigung bestimmen.</strong> Alle am Körper angreifenden Drehmomente werden identifiziert, insbesondere die aus äußeren Kräften. Angesetzt wird die Grundgleichung der Rotation \(M_{\text{ges}} = J\,\alpha\) – bei fester Achse genügt die Komponentenschreibweise entlang der Drehachse, auf deren Vorzeichen zu achten ist. (Die allgemeine Form \(\vec M = \dot{\vec L}\) ist der Drehimpulssatz; \(\vec M_{\text{ges}} = J\vec{\alpha}\) folgt daraus für eine raumfeste Achse mit konstantem \(J\).)</li>
+            <li><strong>Energie- und Drehimpulserhaltung prüfen.</strong> Wirken nur Kräfte und Momente, die kein resultierendes Drehmoment um die Drehachse erzeugen (z.&nbsp;B. die Lagerkräfte in der Achse selbst), so ist der Drehimpuls \(L = J\,\omega\) erhalten. Liegt dagegen ein Moment entlang der Drehachse an, gilt \(M = J\,\alpha\). Bei konservativen Kräften (z.&nbsp;B. der Schwerkraft an einem Hebel) wird der Energieerhaltungssatz mit der Rotationsenergie \(E_{\text{rot}} = \frac{1}{2} J\,\omega^2\) angesetzt.</li>
+        </ol>
+    </div>
+
+    <p class="hinweis"><span class="hinweis-label">Hinweis:</span> Die Drehachse muss nicht durch den Schwerpunkt verlaufen. Wenn sie durch den Schwerpunkt geht, vereinfacht sich das Massenträgheitsmoment \(J\) zu dem Tabellenwert für die Symmetrieachse. Geht die Achse nicht durch den Schwerpunkt, muss der Satz von Steiner berücksichtigt werden.</p>
+
+    <p class="hinweis"><span class="hinweis-label">Hinweis:</span> Greifen von außen keine Drehmomente an (z.&nbsp;B. beim kräftefrei gelagerten Kreisel), so ist der Drehimpulsvektor \(\vec L\) nach Betrag <em>und</em> Richtung erhalten – die Drehachse behält ihre Lage im Raum bei. Erhalten bleibt dabei der Vektor, nicht notwendigerweise \(\omega\): Ändert sich \(J\) (z.&nbsp;B. wenn eine Person auf dem Drehschemel die Arme anlegt), ändert sich \(\omega\) gerade so, dass \(J\,\omega\) konstant bleibt.</p>
+
+    <h4>Rollt</h4>
+
+    <p>Ein Körper rollt, wenn er sich translatorisch und gleichzeitig rotierend bewegt. Dabei gibt es einen festen Auflagepunkt auf der Unterlage, der momentan in Ruhe ist (reine Rollbedingung). Die Bewegung setzt sich aus zwei Anteilen zusammen: der Translation des Schwerpunkts und der Rotation um den Schwerpunkt (oder alternativ um den Auflagepunkt). Typisch ist die Rollbewegung auf einer schiefen Ebene.</p>
+
+    <p>Diese Bewegung ist abzugrenzen von der reinen Translation (keine Rotation) und von der freien Rotation (keine Translation). Die Rollbedingung lautet: \(v_{\text{S}} = R\,\omega\) bzw. \(a_{\text{S}} = R\,\alpha\), wobei \(R\) der Radius des rollenden Körpers ist und \(\omega\), \(\alpha\) Winkelgeschwindigkeit bzw. Winkelbeschleunigung bezeichnen; der Index S steht für den Schwerpunkt. Die Haftreibungskraft im Auflagepunkt ist die einzige Kraft mit einem Hebelarm um den Schwerpunkt: Sie erzeugt das Drehmoment, das den Körper überhaupt erst in Drehung versetzt, und verringert zugleich die Beschleunigung des Schwerpunkts. Eine Zentripetalkraft tritt beim Rollen auf gerader Bahn nicht auf – der Schwerpunkt bewegt sich geradlinig.</p>
+
+    <p>Typische Reizwörter sind: Rollen, Rollbedingung, Abrollvorgang, Zylinderrennen, Maxwell’sches Rad, Hohlzylinder, Vollzylinder, Haftreibung, reines Rollen, ohne Rutschen.</p>
+
+    <div class="beispiel">
+        <p>Zwei Zylinder gleichen Durchmessers und gleicher Masse, aber unterschiedlicher Massenverteilung (Vollzylinder und dünnwandiger Hohlzylinder), rollen eine schiefe Ebene hinunter. Welcher Zylinder gewinnt das Rennen?</p>
+    </div>
+
+    <div class="wichtig" data-title="Vorgehen bei Rollbewegungen">
+        <p>Sobald feststeht, dass der Körper rollt, wird in vier Schritten vorgegangen:</p>
+        <ol>
+            <li><p><strong>Rollbedingung anwenden.</strong> Zuerst wird geprüft, ob die Rollbedingung \(v_{\text{S}} = R\,\omega\) bzw. \(a_{\text{S}} = R\,\alpha\) für den Schwerpunkt gilt. In der Skizze wird der Auflagepunkt als momentaner Drehpunkt eingetragen, dazu die Translation des Schwerpunkts und die Rotation um den Schwerpunkt bzw. um den Auflagepunkt.</p></li>
+            <li><p><strong>Massenträgheitsmoment bestimmen.</strong> \(J\) wird für die Rotation um die relevante Achse angesetzt, meist die Symmetrieachse. Für den Vollzylinder ist \(J = \frac{1}{2} m R^2\), für den dünnwandigen Hohlzylinder \(J = m R^2\); ansonsten helfen Tabellenwerte oder die Berechnung aus der Geometrie.</p></li>
+            <li><p><strong>Translations- und Rotationsanteil kombinieren.</strong> Angesetzt wird entweder die Energieerhaltung oder die Translations- gemeinsam mit der Rotationsbewegung. Die kinetische Energie setzt sich aus beiden Anteilen zusammen:</p>
+                \[E_{\text{kin}} = E_{\text{trans}} + E_{\text{rot}} = \frac{1}{2} m v_{\text{S}}^2 + \frac{1}{2} J \omega^2\]
+                <p>Mit der Rollbedingung \(v_{\text{S}} = R\,\omega\) folgt:</p>
+                \[E_{\text{kin}} = \frac{1}{2} m v_{\text{S}}^2 + \frac{1}{2} \left(\frac{J}{R^2}\right) v_{\text{S}}^2 = \frac{1}{2} m_{\text{eff}} v_{\text{S}}^2, \qquad m_{\text{eff}} = m + \frac{J}{R^2}\]
+                <p>Erhalten ist dabei nicht \(E_{\text{kin}}\) allein: Beim reinen Rollen ruht der Auflagepunkt momentan, die Haftreibung verrichtet deshalb keine Arbeit, und es gilt \(E_{\text{kin}} + E_{\text{pot}} = \text{konst.}\)</p></li>
+            <li><p><strong>Kräfte- und Momentenbilanz aufstellen.</strong> Eingetragen werden alle Kräfte: Gewichtskraft \(m \vec g\), Normalkraft \(\vec F_{\text{N}}\), Haftreibungskraft \(\vec F_{\text{H}}\). Entscheidend ist, den Bezugspunkt konsequent zu wählen – entweder Schwerpunkt <em>oder</em> Auflagepunkt, niemals beides gemischt. Bezogen auf den <em>Schwerpunkt</em> lauten die beiden Bilanzen (Neigungswinkel \(\varphi\)):</p>
+                \[m\,a_{\text{S}} = m g \sin(\varphi) - F_{\text{H}}, \qquad J_{\text{S}}\,\alpha = F_{\text{H}}\,R\]
+                <p>Zusammen mit der Rollbedingung \(a_{\text{S}} = R\,\alpha\) sind das drei Gleichungen für die drei Unbekannten \(a_{\text{S}}\), \(\alpha\) und \(F_{\text{H}}\).</p>
+                <p>Bezogen auf den <em>Auflagepunkt</em> genügt dagegen eine einzige Gleichung, weil die Haftreibung dort den Hebelarm null hat und folglich kein Moment erzeugt – das antreibende Moment liefert die Gewichtskraft:</p>
+                \[J_{\text{A}}\,\alpha = m g R \sin(\varphi), \qquad J_{\text{A}} = J_{\text{S}} + m R^2\]
+                <p>mit \(J_{\text{A}}\) nach dem Satz von Steiner (\(d = R\)).</p></li>
+        </ol>
+    </div>
+
+    <p class="hinweis"><span class="hinweis-label">Hinweis:</span> Die Rollbedingung gilt nur bei reinem Rollen ohne Rutschen. Bei Schlupf muss Haftreibung durch Gleitreibung ersetzt werden, und die Rollbedingung ist verletzt.</p>
+
+    <p class="hinweis"><span class="hinweis-label">Hinweis:</span> Die kinetische Energie des rollenden Körpers setzt sich aus Translations- und Rotationsenergie zusammen. Je höher das Massenträgheitsmoment, desto mehr Energie steckt in der Rotation und desto langsamer bewegt sich der Schwerpunkt bei gleicher Höhenabnahme (erkennbar im Zylinderrennen).</p>
+
+    <h4>Schwingt</h4>
+
+    <p>Eine Schwingung liegt vor, wenn ein physikalisches System nach einer Störung eine periodische Bewegung um eine Ruhelage ausführt. Die Bewegung wiederholt sich in gleichen Zeitabständen (Periode \(T\)) und ist durch eine rücktreibende Kraft oder ein rücktreibendes Moment charakterisiert. Typisch ist die Abfolge von Auslenkung, Rückkehr zur Ruhelage und erneuter Auslenkung in die Gegenrichtung. Die Schwingung kann ungedämpft oder gedämpft sein, harmonisch (linear rücktreibende Kraft) oder nichtlinear.</p>
+
+    <p>Diese Bewegungsform ist abzugrenzen von der freien Rotation (feste Achse) und der reinen Translation. Sie ist auch von der Kreisbahn zu unterscheiden, obwohl sie mathematisch ähnlich beschrieben wird (Winkelfunktionen). Entscheidend ist der Hinweis auf die periodische Rückkehr zur Ruhelage in der Aufgabenstellung.</p>
+
+    <p>Typische Reizwörter sind: Schwingung, harmonisch, Periode, Frequenz, Amplitude, rücktreibende Kraft, Dämpfung, Resonanz, Phasenverschiebung, Eigenfrequenz, Feder, Pendel, gedämpft, ungedämpft, erzwungen.</p>
+
+    <div class="beispiel">
+        <p>Eine Masse \(m\) hängt an einer Schraubenfeder der Federkonstanten \(D\). Sie wird um die Strecke \(A\) aus der Ruhelage ausgelenkt und dann losgelassen. Wie lautet das Weg-Zeit-Gesetz \(s(t)\), und wie groß ist die Periodendauer \(T\)?</p>
+    </div>
+
+    <div class="wichtig" data-title="Vorgehen bei Schwingungen">
+        <p>Sobald feststeht, dass eine Schwingung vorliegt, wird in fünf Schritten vorgegangen:</p>
+        <ol>
+            <li><p><strong>System und Ruhelage identifizieren.</strong> In der Skizze werden die Auslenkung aus der Ruhelage sowie alle Kräfte und Momente eingetragen. Entscheidend ist, ob die Rückstellkraft linear von der Auslenkung abhängt (harmonische Schwingung) oder nicht (z.&nbsp;B. Pendel mit großer Amplitude).</p></li>
+            <li><p><strong>Rückstellkraft oder Rückstellmoment bestimmen.</strong> Für Federn gilt das Hooke’sche Gesetz \(F_{\text{R}} = -D\,s\), für Drehschwingungen das rücktreibende Moment \(M_{\text{R}} = -D_\varphi\,\varphi\). Für ein Fadenpendel der Länge \(l\) lautet das Rückstellmoment \(M_{\text{R}} = -m g l \sin(\varphi) \approx -m g l\,\varphi\) bei kleinen Auslenkungen; entlang des Bogens entspricht das der Rückstellkraft \(F_{\text{R}} = -m g \sin(\varphi) \approx -m g\,\varphi\).</p></li>
+            <li><p><strong>Differentialgleichung aufstellen.</strong> In \(m\,a = F_{\text{ges}}\) bzw. \(J\,\alpha = M_{\text{ges}}\) wird die Rückstellkraft bzw. das Rückstellmoment eingesetzt. Für die ungedämpfte harmonische Schwingung folgt:</p>
+                \[m \ddot s + D s = 0\quad\text{oder}\quad J \ddot{\varphi} + D_\varphi \varphi = 0\]
+                <p>Für die gedämpfte Schwingung mit linearer Dämpfung (\(F_{\text{D}} = -b \dot s\)) gilt:</p>
+                \[m \ddot s + b \dot s + D s = 0\]</li>
+            <li><p><strong>Lösung der Schwingungsgleichung.</strong> Für die ungedämpfte harmonische Schwingung ist die Lösung:</p>
+                \[s(t) = A \cos(\omega_0 t + \varphi_0)\quad\text{mit der Eigenkreisfrequenz}\quad \omega_0 = \sqrt{\frac{D}{m}}\]
+                <p>Für die gedämpfte Schwingung ist die Lösung:</p>
+                \[s(t) = A e^{-\delta t} \cos(\omega t + \varphi_0)\]
+                <p>wobei \(\delta = b/(2m)\) der Abklingkoeffizient und \(\omega = \sqrt{\omega_0^2 - \delta^2}\) die Eigenkreisfrequenz der gedämpften Schwingung ist. Beide sind Kreisfrequenzen; die Frequenz folgt daraus über \(f = \omega/(2\pi)\).</p></li>
+            <li><p><strong>Periodendauer und Frequenz bestimmen.</strong> Zuerst wird geprüft, ob überhaupt noch eine Schwingung vorliegt: Für \(\delta \geq \omega_0\) ist der Radikand in \(\omega = \sqrt{\omega_0^2 - \delta^2}\) nicht mehr positiv, das System kriecht (aperiodischer Grenzfall bzw. Kriechfall) in die Ruhelage zurück, ohne sie zu durchlaufen. Andernfalls ergibt sich die Periodendauer zu \(T = 2\pi/\omega_0\) für die ungedämpfte und \(T = 2\pi/\omega\) für die gedämpfte Schwingung.</p></li>
+        </ol>
+    </div>
+
+    <p class="hinweis"><span class="hinweis-label">Hinweis:</span> Bei nichtlinearen Rückstellkräften (z.&nbsp;B. Fadenpendel mit großer Amplitude) ist die Schwingung nicht harmonisch. Dann muss die Differentialgleichung numerisch oder durch Reihenentwicklung gelöst werden. Das ist jedoch nicht Stoff dieser Vorlesung.</p>
+
+    <p class="hinweis"><span class="hinweis-label">Hinweis:</span> Erzwungene Schwingungen mit einer externen Anregungsfrequenz erfordern eine zusätzliche Analyse der Resonanzkurve. In diesem Fall ist die stationäre Lösung durch einen Partikuläransatz der Form \(s_{\text{p}}(t) = A(\Omega) \cos(\Omega t - \varphi(\Omega))\) gegeben, wobei \(\Omega\) die Erregerkreisfrequenz ist. Die Phasenverschiebung \(\varphi\) darf nicht weggelassen werden – ohne sie lässt sich die Differentialgleichung mit Dämpfung gar nicht erfüllen, und sie ist bei der Resonanz die eigentlich interessante Größe.</p>
+</section>
+
+<h3 class="inhaltsverzeichnis">A.3.2 E-Lehre</h3>
+<section>
+    <p>Der E-Lehre-Ast verzweigt nach der Frage, ob ein Netzwerk zu berechnen ist, ob ruhende Ladungen im Feld betrachtet werden oder ob bewegte Ladungen bzw. Ströme wechselwirken (<a class="xref" data-ref-fig="fig-diagramm6"></a>).</p>
+
+    <figure class="abbildung entscheidungsbaum" id="fig-diagramm6">
+        <div class="eb">
+            <div class="eb-wurzel">E-Lehre</div>
+            <ul class="eb-aeste">
+                <li><div class="eb-knoten eb-ein-ziel">
+                    <span class="eb-titel">Schaltungslehre</span>
+                    <span class="eb-text">Schaltsymbole, Widerstand, Strom</span>
+                    <span class="eb-ziel">→ <a class="xref" data-ref-sec="p-2-1" data-ref-form="kurz"></a></span>
+                </div></li>
+                <li><div class="eb-knoten eb-ein-ziel">
+                    <span class="eb-titel">Elektrostatik</span>
+                    <span class="eb-text">Ladung, \(\vec E\)-Feld, Coulombkraft, keine Bewegung</span>
+                    <span class="eb-ziel">→ <a class="xref" data-ref-sec="p-2-2" data-ref-form="kurz"></a></span>
+                </div></li>
+                <li><div class="eb-knoten eb-ein-ziel">
+                    <span class="eb-titel">Lorentzkraft</span>
+                    <span class="eb-text">Wechselwirkung bewegter Ladungen/Ströme</span>
+                    <span class="eb-ziel">→ <a class="xref" data-ref-sec="p-2-3" data-ref-form="kurz"></a></span>
+                </div></li>
+            </ul>
+        </div>
+        <figcaption>Entscheidungsbaum: E-Lehre – Schaltungslehre, Elektrostatik oder Lorentzkraft.</figcaption>
+    </figure>
+
+    <h4>Schaltungslehre</h4>
+
+    <p>Die Schaltungslehre beschäftigt sich mit der Analyse und dem Entwurf elektrischer Netzwerke aus idealen Zweipolen (Widerstände, Spannungs- und Stromquellen) und deren Verschaltung durch ideale Knoten und Verbindungen. Ziel ist es, für eine gegebene Schaltung die Ströme, Spannungen und Leistungen zu bestimmen. Typische Aufgabenstellungen fragen nach Ersatzwiderständen, Teilspannungen, Leistungsanpassung oder dem Verhalten von Netzwerken bei Laständerungen.</p>
+
+    <p>Diese Zuordnung gilt, wenn die Aufgabenstellung explizit eine Schaltung mit Widerständen, Quellen und Verbindungselementen beschreibt, ohne explizite Erwähnung von Ladungen in Feldern oder bewegten Ladungen. Die Schaltungslehre nutzt idealisierte Bauelemente und betrachtet Gleichstrom- oder Wechselstromvorgänge idealisiert (keine parasitären Effekte, ideale Quellen).</p>
+
+    <p>Typische Reizwörter sind: Widerstand, Spannung, Strom, Knoten, Masche, Knotenanalyse, Maschenanalyse, Ersatzwiderstand, Spannungsteiler, Stromteiler, Leistung, Leitwert, Parallelschaltung, Reihenschaltung, Kirchhoff’sche Regeln, Überlagerungssatz, Ersatzspannungsquelle, Ersatzstromquelle.</p>
+
+    <div class="beispiel">
+        <p>An einer Spannungsquelle mit der Quellenspannung \(U_0\) liegt eine Schaltung aus drei Widerständen: \(R_2\) und \(R_3\) sind parallel geschaltet, diese Parallelschaltung liegt in Reihe zu \(R_1\). Wie groß sind der Ersatzwiderstand \(R_{\text{ers}}\) der Schaltung und die Spannung über \(R_2\)?</p>
+    </div>
+
+    <div class="wichtig" data-title="Vorgehen in der Schaltungslehre">
+        <p>Sobald feststeht, dass eine Schaltungsanalyse vorzunehmen ist, wird in vier Schritten vorgegangen:</p>
+        <ol>
+            <li><p><strong>Schaltung analysieren und strukturieren.</strong> Die Schaltung wird gezeichnet und alle Bauelemente (Widerstände, Quellen) sowie Knoten werden durchnummeriert. Anschließend werden Knoten, Maschen und Zweige identifiziert. Hilfreich ist, die Schaltung vorher so umzuzeichnen, dass sich möglichst keine Leitungen kreuzen – dann sind die Maschen unmittelbar ablesbar.</p></li>
+            <li><p><strong>Systematik wählen.</strong> Grundlage sind immer die Kirchhoff’schen Regeln – die Knotenregel (die Summe aller Ströme in einem Knoten ist null) und die Maschenregel (die Summe aller Spannungen in einer Masche ist null). Welches Verfahren darauf aufsetzt, richtet sich nach der Schaltung:</p>
+                <ul>
+                    <li>wenige Knoten \(\to\) Knotenanalyse (Stromsummen),</li>
+                    <li>wenige Maschen \(\to\) Maschenanalyse (Spannungssummen),</li>
+                    <li>gemischte Schaltungen \(\to\) Überlagerungssatz oder Ersatzquellen.</li>
+                </ul></li>
+            <li><p><strong>Gleichungssystem aufstellen und lösen.</strong> Widerstände, Spannungsquellen und gegebene Ströme werden eingetragen, die Knoten- bzw. Maschenregeln formuliert und das lineare Gleichungssystem nach den Unbekannten (Ströme, Spannungen) aufgelöst. Parallel und in Reihe geschaltete Gruppen von Widerständen werden zweckmäßigerweise zusammengefasst, bevor das Gesamtsystem angegangen wird.</p></li>
+            <li><p><strong>Leistungsbilanz prüfen.</strong> Für jedes Bauelement wird die Leistung \(P_i = U_i\,I_i\) berechnet (bei Widerständen \(P = R I^2 = U^2/R\)). Zur Plausibilitätskontrolle dient die Leistungsbilanz \(\sum P_{\text{Quellen}} = \sum P_{\text{Verbraucher}}\); bei mehreren Quellen kann eine davon Leistung aufnehmen statt abgeben und geht dann mit negativem Vorzeichen ein.</p></li>
+        </ol>
+    </div>
+
+    <p class="hinweis"><span class="hinweis-label">Hinweis:</span> In einem <em>linearen</em> Netzwerk ist der Überlagerungssatz für Ströme und Spannungen immer anwendbar: Man lässt jeweils eine Quelle allein wirken (die übrigen Spannungsquellen werden kurzgeschlossen, die übrigen Stromquellen aufgetrennt) und addiert die Teilergebnisse. Für <em>Leistungen</em> gilt das nicht – wegen \(P = R I^2\) ist der Zusammenhang nichtlinear; Leistungen dürfen deshalb nie überlagert, sondern müssen immer aus den bereits überlagerten Gesamtströmen bzw. -spannungen berechnet werden.</p>
+
+    <p class="hinweis"><span class="hinweis-label">Hinweis:</span> Die Zählpfeile für Spannung und Strom werden vor der Rechnung festgelegt und danach nicht mehr verändert. Üblich ist das <em>Verbraucherzählpfeilsystem</em>: An jedem Verbraucher zeigen Strom- und Spannungspfeil in dieselbe Richtung, sodass \(U = R\,I\) ohne zusätzliches Vorzeichen gilt. Ein negatives Ergebnis ist kein Fehler – es bedeutet nur, dass die tatsächliche Richtung der angenommenen entgegengesetzt ist.</p>
+
+    <h4>Elektrostatik</h4>
+
+    <p>Die Elektrostatik behandelt ruhende Ladungen und die von ihnen erzeugten Kräfte, Felder und Potentiale. Es fließt kein Strom, und es treten keine bewegten Ladungen auf, die mit einem Magnetfeld wechselwirken könnten – das unterscheidet die Elektrostatik von der Schaltungslehre, in der Ladungen als Strom durch Bauelemente fließen, und von der Lorentzkraft, die gerade die Wechselwirkung bewegter Ladungen mit einem Magnetfeld beschreibt. Typische Aufgabenstellungen fragen nach der Coulomb-Kraft oder dem elektrischen Feld einer oder mehrerer Punktladungen, nach dem elektrischen Potential bzw. der Spannung zwischen zwei Punkten, oder nach der Kapazität und der gespeicherten Energie eines Kondensators.</p>
+
+    <p>Typische Reizwörter sind: Punktladung, Ladungsdichte, Coulomb-Kraft, elektrisches Feld, Feldlinien, elektrischer Dipol, Dipolmoment, elektrisches Potential, Potentialdifferenz, Kondensator, Plattenkondensator, Kapazität, Flächenladungsdichte.</p>
+
+    <div class="beispiel">
+        <p>Zwei Punktladungen \(Q_1\) und \(Q_2\) befinden sich im Abstand \(r\) auf einer Geraden. Wie groß ist die Kraft, die \(Q_1\) auf \(Q_2\) ausübt, und in welche Richtung wirkt sie?</p>
+    </div>
+
+    <div class="wichtig" data-title="Vorgehen bei der Elektrostatik">
+        <p>Sobald feststeht, dass eine elektrostatische Situation vorliegt, wird in vier Schritten vorgegangen:</p>
+        <ol>
+            <li><p><strong>Ladungssituation und gesuchte Größe klären.</strong> Eine Skizze mit allen Ladungen (Punktladungen, Ladungsverteilung oder zwei leitende Objekte als Kondensator), den Abständen und dem betrachteten Aufpunkt wird angefertigt. Geklärt wird, ob Kraft, Feld, Potential/Spannung oder Kapazität/Energie gesucht ist.</p></li>
+            <li><p><strong>Passendes Gesetz wählen.</strong> Je nach gesuchter Größe:</p>
+                <ul>
+                    <li>Kraft zwischen Ladungen \(\to\) Coulomb-Gesetz \(\vec F_{C} = \dfrac{1}{4\pi\varepsilon_0}\dfrac{q_A q_B}{r^2}\,\vec e_r\),</li>
+                    <li>elektrisches Feld am Aufpunkt \(\to\) \(\vec E = \vec F_C / q\), für eine Punktladung direkt \(\vec E = \dfrac{1}{4\pi\varepsilon_0}\dfrac{Q}{r^2}\,\vec e_r\),</li>
+                    <li>Potential bzw. Spannung \(\to\) \(U = E_{\text{pot}}/q\) bzw. \(\Delta U = -\int_A^B \vec E \cdot \mathrm{d}\vec r\),</li>
+                    <li>Kapazität/Energie eines Kondensators \(\to\) \(C = Q/U\) (Plattenkondensator: \(C = \varepsilon_0 A/d\)), \(W = \tfrac12 C U^2 = \tfrac12 Q^2/C\).</li>
+                </ul></li>
+            <li><p><strong>Superposition anwenden.</strong> Wirken mehrere Ladungen, wird jede Einzelkraft bzw. jedes Einzelfeld vektoriell berechnet und aufsummiert (Superpositionsprinzip). Bei Symmetrie (z.&nbsp;B. Dipol, gleichseitiges Dreieck aus Ladungen) lassen sich die Komponenten oft direkt aus der Geometrie ablesen, ohne alle Vektoren einzeln aufzustellen.</p></li>
+            <li><p><strong>Ergebnis einordnen.</strong> Das Vorzeichen wird geprüft (gleiche Ladungen stoßen sich ab, ungleiche ziehen sich an; Feldlinien zeigen von \(+\) nach \(-\)), Grenzfälle werden betrachtet (\(r\to\infty\): Kraft, Feld und Potential gehen gegen null; homogenes Feld im Inneren eines Plattenkondensators), und die Einheiten werden kontrolliert (\([\vec E]=\frac{\mathrm{V}}{\mathrm{m}}\), \([U]=\mathrm{V}\), \([C]=\mathrm{F}\)).</p></li>
+        </ol>
+    </div>
+
+    <p class="hinweis"><span class="hinweis-label">Hinweis:</span> Kraft, Feld und Potential unterscheiden sich in ihrer Abhängigkeit von einer <em>Testladung</em> \(q\): Die Coulomb-Kraft \(\vec F_C\) wirkt auf \(q\), das Feld \(\vec E=\vec F_C/q\) ist die Kraft <em>pro</em> Ladung und damit unabhängig von \(q\), das Potential \(U=E_{\text{pot}}/q\) entsprechend die potentielle Energie <em>pro</em> Ladung. Feld und Potential beschreiben also die Ladungsanordnung selbst, nicht die konkrete Testladung.</p>
+
+    <p class="hinweis"><span class="hinweis-label">Hinweis:</span> Ein homogenes elektrisches Feld (ortsunabhängig in Betrag und Richtung) tritt in diesem Skript vor allem im Inneren eines Plattenkondensators auf. Für das Feld einer einzelnen Punktladung gilt das nicht – hier nimmt \(\vec E\) mit \(1/r^2\) radial nach außen ab.</p>
+
+    <h4>Lorentzkraft</h4>
+
+    <p>Die Lorentzkraft beschreibt die Kraft, die eine bewegte Ladung oder ein stromdurchflossener Leiter in einem Magnetfeld erfährt. Sie ist kein statisches Phänomen wie die Coulomb-Kraft zwischen ruhenden Ladungen, sondern entsteht durch die Wechselwirkung zwischen Ladungsbewegung und magnetischer Induktion. Die Lorentzkraft ist die Grundlage für die Entstehung magnetischer Kräfte zwischen stromdurchflossenen Leitern und erklärt die Ablenkung geladener Teilchen in Magnetfeldern.</p>
+
+    <div class="wichtig" data-title="Vorgehen bei der Lorentzkraft">
+        <ol>
+            <li><p><strong>Koordinatensystem und Vektoren festlegen.</strong> Identifizieren Sie die relevante Geometrie: Raumrichtung der Ladungsbewegung \(\vec{v}\), Richtung des Magnetfeldes \(\vec{B}\). Nutzen Sie ein kartesisches Koordinatensystem, um Richtungen eindeutig zu definieren. Bei stromdurchflossenen Leitern ist die technische Stromrichtung (konventionell: positive Ladungsträger) zu beachten.</p></li>
+            <li><p><strong>Drei-Finger-Regel (rechte Hand) anwenden.</strong></p>
+                <p><em>Daumen: Bewegungsrichtung der Ladung \(q\) (bei Strom: technische Stromrichtung)</em></p>
+                <p><em>Zeigefinger: Richtung des Magnetfeldes \(\vec{B}\)</em></p>
+                <p><em>Mittelfinger: Richtung der Lorentzkraft \(\vec{F}_L\)</em></p>
+                <p>Beachten Sie: Bei negativer Ladung (z.&nbsp;B. Elektronen) kehrt sich die Kraftrichtung um!</p></li>
+            <li><p><strong>Betrag berechnen.</strong></p>
+                <p>Grundformel der Lorentzkraft:</p>
+                \[\vec{F}_L = q\left(\vec{v} \times \vec{B}\right)\]
+                <p>Betrag der Kraft:</p>
+                \[F_L = \left\vert q\right\vert \,\, v \,\, B \,\, \sin(\theta) \quad\text{mit}\quad \theta = \angle(\vec{v}, \vec{B})\]
+                <p>Vereinfachungen:</p>
+                <ul>
+                    <li>\(\theta = 90^\circ\) (senkrechte Bewegung): \(F_L = \left\vert q\right\vert \,\, v \,\, B\)</li>
+                    <li>\(\theta = 0^\circ\) oder \(180^\circ\) (parallele Bewegung): \(F_L = 0\)</li>
+                    <li>Bewegung in Magnetfeldrichtung: Es wirkt keine Kraft, da das Kreuzprodukt verschwindet.</li>
+                </ul></li>
+            <li><p><strong>Lösungssystem vervollständigen.</strong></p>
+                <p>Bei stromdurchflossenen Leitern: Leiten Sie die Kraft auf den Leiter aus der Lorentzkraft auf die bewegten Ladungsträger ab. Nutzen Sie die Grundformel \(\vec{F}_L = q\left(\vec{v} \times \vec{B}\right)\) und summieren Sie über alle Ladungsträger oder verwenden Sie die Kraft auf einen Leiterabschnitt:</p>
+                \[\vec{F}_L = I\left(\vec{l} \times \vec{B}\right) \quad\text{mit}\quad \vec{l} = \text{Leiterlänge in Stromrichtung}\]</li>
+        </ol>
+        <p class="hinweis"><span class="hinweis-label">Hinweis:</span> Die Lorentzkraft wirkt stets senkrecht zur Bewegungsrichtung der Ladung und zum Magnetfeld. Sie ändert daher nicht den Betrag der Geschwindigkeit, sondern nur die Richtung – es handelt sich um eine Zentripetalkraft bei gekrümmter Bahn!</p>
+        <p class="hinweis"><span class="hinweis-label">Hinweis:</span> Für \(\vec{B}\)-Felder stromdurchflossener Leiter (Geradenleiter, Spulen): Bestimmen Sie zunächst die magnetische Induktion \(\vec{B}\) am Ort der Ladung oder des Leiters, bevor Sie die Lorentzkraft berechnen. Nutzen Sie die Symmetrieeigenschaften: Geradenleiter erzeugen zylindersymmetrische \(\vec{B}\)-Felder, Spulen erzeugen annähernd homogene \(\vec{B}\)-Felder im Inneren.</p>
+    </div>
+</section>
+
+<section>
+    <h2 class="inhaltsverzeichnis">A.4 Vom Ansatz zur Lösung</h2>
+
+    <p>Mit der Einordnung steht fest, welcher Ast des Entscheidungsbaums bzw. welche Lösungsprozedur einschlägig ist. Von hier bis zum Ergebnis führen vier weitere Schritte:</p>
+
+    <ol>
+        <li><strong>Formeln unter Randbedingungen finden.</strong> Zum eingeordneten Ast wird geprüft, welche Formeln unter den gegebenen Randbedingungen der Aufgabe überhaupt gültig sind – Formeln haben Gültigkeitsbedingungen. Anschließend wird verkettet: vorwärts von den gegebenen Größen aus (was lässt sich berechnen?) und rückwärts von der gesuchten Größe aus (welche Formel enthält sie?). Oft trifft man sich in der Mitte – eine <em>Scherenbewegung</em> aus beiden Richtungen.</li>
+        <li><strong>Mathematische Operationen bis zur finalen Formel.</strong> Aus den verketteten Formeln wird durch Gleichsetzen, Einsetzen und Umstellen die finale Formel gebildet. Die konkreten Umformungsschritte sind aufgabenabhängig und folgen den üblichen Regeln der Algebra. Die finale Formel hat dabei explizit folgende Eigenschaften: Sie enthält ausschließlich die gesuchte Größe auf der einen Seite und ausschließlich gegebene Größen sowie Konstanten auf der anderen – keine Zwischengrößen mehr –, und ist vollständig symbolisch, noch ohne eingesetzte Zahlenwerte.</li>
+        <li><strong>Zahlenwerte einsetzen.</strong> Erst jetzt werden die gegebenen Zahlenwerte in die fertige symbolische Formel eingesetzt.</li>
+        <li><strong>Plausibilitätsprüfung.</strong> Das Ergebnis wird vor der endgültigen Angabe geprüft:
+            <ul>
+                <li><em>Verhalten der Formel:</em> Wie reagiert das Ergebnis, wenn einzelne Eingangsgrößen verändert werden? Ergibt sich ein physikalisch sinnvoller Zusammenhang?</li>
+                <li><em>Extremwerte/Grenzfälle:</em> Was passiert im Grenzfall (z.&nbsp;B. eine Größe geht gegen null oder gegen unendlich)? Liefert das Ergebnis dort ein sinnvolles, bekanntes Verhalten?</li>
+                <li><em>Einheitenkontrolle:</em> Ergibt sich die erwartete Einheit der gesuchten Größe?</li>
+                <li><em>Größenordnung:</em> Ist der berechnete Zahlenwert für die beschriebene physikalische Situation plausibel?</li>
+            </ul></li>
+    </ol>
+</section>
