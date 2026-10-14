@@ -2,6 +2,7 @@
 ## P-Aspekt-Bus — Abb. 1.2 Busfahrt: Strichmännchen als Mitfahrer (Kapitel 1.1)
 
 Eingetragen 2026-07-29 nach Nutzervorgabe (**nur Backlog, noch nicht umgesetzt**).
+**Priorität: niedrig** (Nutzervorgabe 2026-10-14) — erst nach den dringenden/wichtigen Items angehen.
 Betroffen: `src/figures/bus_weg_zeit/` (Motor) + `src/figures/aspekt_bus_weg_zeit.js|.css`.
 
 Erweiterung der interaktiven Abb. 1.2 (Busfahrt Linie 42, Weg-Zeit-Diagramm)

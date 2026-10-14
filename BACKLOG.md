@@ -33,12 +33,12 @@ die Links hier zeigen auf den Pfad.
 | [P16 — Wurf-/Fall-Figuren interaktiv (Kap. 1.1)](backlog/P16-wurf-fall-figuren.md) | 16/1 | beide Motoren + Abb. 1.3–1.7, 1.9, 1.14 und 1.18–1.20 stehen; offen nur noch die Verifikation (P16-10) |
 | [P17 — Weitere interaktive Figuren aus Kap. 1.1](backlog/P17-weitere-figuren-kap-1.1.md) | 4/0 | **durch**: Abb. 1.8, 1.10 und 1.15 stehen (1.15 auf dem neuen `ableitung`-Motor), Breite und Beschriftung in 1.8 korrigiert |
 | [P15 — Weiße Hintergründe aus Nicht-Foto-Abbildungen entfernen](backlog/P15-weisse-hintergruende.md) | 0/7 | Darkmode-Verträglichkeit der statischen Bilder |
-| [P-Aspekt-Bus — Abb. 1.2 Strichmännchen als Mitfahrer](backlog/PA-aspekt-bus-strichmaennchen.md) | 0/3 | Ausbau der Busfahrt-Figur (Kap. 1.1) |
 | [P6 — Cross-Referenzing & Verweissystem („Karte der Physik")](backlog/P6-cross-referenzing.md) | — | großes Paket, noch Vision: einheitliches datengetriebenes Verweismodell statt heutiger Ad-hoc-Mechanismen |
 | [P3 — Offene Punkte aus der Verifikation Kapitel 1.4](backlog/P3-verifikation-kapitel-1.4.md) | 16/1 | offen nur noch die Browser-Phasen (Wort-für-Wort gegen PDF, Druck, Sicht) |
 | [P5 — Bekannte Fehler (Interaktivität / Shell)](backlog/P5-bekannte-fehler.md) | 6/1 | offen: Formeln im Fliesstext fehlen sporadisch (Boxen bleiben da) — der vermutete MathJax-Ladewettlauf ist mit P22-3 beseitigt, Beobachtung läuft; eine zweite, deterministische Ursache desselben Symptoms (rohes `<`) ist mit v1.49.5 behoben; fehlende Achsenpfeile in Abb. 1.8/1.9 mit v1.50.2 behoben |
 | [P25 — Restpunkte der Design-Angleichung](backlog/P25-design-angleichung-restpunkte.md) | 1/4 | nach v1.45.0–v1.48.0: Stern-Kollision `motivation`/`wichtig` (E1), Web-Entsprechung für `\point` (F3), Icon-Größe und Schatten als benannte Divergenzen; `lernziel` ist seit v1.49.0 in Gebrauch |
 | [P19 — Doku-Hygiene: Restbefunde aus dem Review nach P18](backlog/P19-doku-hygiene.md) | 5/7 | P19-1..4 erledigt (`gcN` als abgelöst markiert, eine Quelle je Tatsache, Verifikations-O(n)-Muster aufgelöst, Drift-Wächter `doku_drift_check.py`); offen nur noch P19-5 Beobachtungsposten (`src/CLAUDE.md`-Größe, `CHANGES`-Rolle — triggert bei >20 KB) |
+| [P-Aspekt-Bus — Abb. 1.2 Strichmännchen als Mitfahrer](backlog/PA-aspekt-bus-strichmaennchen.md) | 0/3 | **niedrige Priorität** (Nutzervorgabe 2026-10-14) — Ausbau der Busfahrt-Figur (Kap. 1.1) |
 
 ### Erledigt
 
