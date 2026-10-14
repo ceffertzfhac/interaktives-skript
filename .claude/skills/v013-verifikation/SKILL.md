@@ -209,6 +209,26 @@ folgt, `\(k<0\)` ist also heute harmlos und morgen eine Falle.
 
 Selbsttest wie bei 4b (Exit-Code 2), **Exit-Code 1** bei jedem Fund.
 
+## Stufe 4e — Setz-Wettläufe unter Last (echter Browser)
+
+```bash
+node .claude/skills/v013-verifikation/scripts/formel_stress.mjs            # ~6 min
+node .claude/skills/v013-verifikation/scripts/formel_stress.mjs --modus=nachher --laeufe=30
+```
+
+4d besucht jede Seite brav nacheinander und trifft darum die **Timing**-Fehler
+nicht, um die es in P5 ging. 4e wiederholt den ungünstigsten Ablauf: CDN
+künstlich verzögert, Start auf zufälliger Seite, 40 Seitenwechsel im Abstand
+0–60 ms — während MathJax noch lädt (`vorher`) bzw. danach, sodass sich die
+Setz-Läufe der Seiten überlappen (`nachher`). Geprüft gegen eine langsame
+Referenz: sichtbare Seite ohne rohen TeX, keine „gesetzt"-markierte Seite mit
+rohem TeX, **dieselben Gleichungsnummern** wie in der Referenz (fängt einen
+verdorbenen `eq_run_index`), keine Konsolenmeldungen. Nur durchgeblätterte
+Seiten bleiben ungesetzt — gewollt, sie werden beim nächsten Besuch gesetzt.
+Fällig nach jeder Änderung an `core.js::typeset_*`, `chapters.js::typesetAfterLoad`,
+der MathJax-Konfiguration in `index.html` oder am Seitenwechsel (`pages.js`).
+Selbsttest (Exit-Code 2), **Exit-Code 1** bei jedem Befund.
+
 ## Stufe 5 — Nur im Browser
 
 Diese Punkte kann **kein** Harness abdecken; sie müssen von einem Menschen
