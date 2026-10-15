@@ -65,7 +65,7 @@ Status: `offen` · `entschieden: bewusst` (bleibt dauerhaft, mit Begründung) ·
 
 #### P21-A1 · Reihenfolge: Abb. 1.5–1.7 ans Ende der Beispielbox
 
-- **Status:** **entschieden 2026-08-28: nachziehen** (folgt der Grundsatzregel
+- **Status:** **erledigt 2026-09-14** druckseitig (Commit-Reihe `6c3b90f`…`541c997`, s. P21-2; Status nachgetragen 2026-10-15) · *vorher:* **entschieden 2026-08-28: nachziehen** (folgt der Grundsatzregel
   aus A3 — der Zusatz der interaktiven Fassung wird ins Druckskript übernommen;
   bei abweichendem Wunsch hier überschreiben). Umsetzung offen → P21-2.
   *2026-08-28* · HTML: `chapters/ch_01_01_kinematik.html`,
@@ -84,7 +84,7 @@ Status: `offen` · `entschieden: bewusst` (bleibt dauerhaft, mit Begründung) ·
 
 #### P21-A2 · Neuer überleitender Absatz nach Abb. 1.4
 
-- **Status:** **entschieden 2026-08-28: nachziehen** (Grundsatzregel, s. A3) ·
+- **Status:** **erledigt 2026-09-14** druckseitig (Commit-Reihe `6c3b90f`…`541c997`, s. P21-2; Status nachgetragen 2026-10-15) · *vorher:* **entschieden 2026-08-28: nachziehen** (Grundsatzregel, s. A3) ·
   *2026-08-28* · gehört sachlich zu A1
 - **Abweichung:** das WIP hat nach der ersten Wurf-Abbildung einen Absatz, den
   v0.13 nicht hat.
@@ -111,7 +111,7 @@ von dem, was die interaktive Figur zusätzlich sagt, gehört ins Druckskript?** 
 und beides sollte gemeinsam entschieden werden, weil dieselbe Frage bei jeder
 weiteren interaktiven Figur wiederkommt. Der frühere A5 ist jetzt A4.*
 
-- **Status:** **entschieden 2026-08-28: BEIDES nachziehen** (Nutzerentscheidung) —
+- **Status:** **erledigt 2026-09-14** druckseitig (Commit-Reihe `6c3b90f`…`541c997`, s. P21-2; Status nachgetragen 2026-10-15) · *vorher:* **entschieden 2026-08-28: BEIDES nachziehen** (Nutzerentscheidung) —
   (a) der erklärende Koordinatensystem-Satz kommt in die vier gedruckten
   Unterschriften, (b) die drei umgerechneten Gleichungen kommen **unnummeriert**
   zu den Abbildungen. Begründung der Wahl: Papier und Bildschirm sollen dasselbe
@@ -175,7 +175,7 @@ Voreinstellung angelegt.
 
 #### P21-A5 · Bildunterschrift Abb. 1.8 (Feder-Masse-Pendel)
 
-- **Status:** **entschieden 2026-08-28: nachziehen** (Grundsatzregel aus A3) ·
+- **Status:** **erledigt 2026-09-14** druckseitig (Commit-Reihe `6c3b90f`…`541c997`, s. P21-2; Status nachgetragen 2026-10-15) · *vorher:* **entschieden 2026-08-28: nachziehen** (Grundsatzregel aus A3) ·
   *2026-08-28* · HTML: `chapters/ch_01_01_kinematik.html`, Beispielbox
   „Feder-Masse-Pendel"
 - **Abweichung:** die Unterschrift der **interaktiven** Abb. 1.8 beginnt — wie
@@ -202,7 +202,7 @@ Voreinstellung angelegt.
 
 *(vormals A5, dann A4; A3 und A4 wurden zusammengefasst, danach kam A5 dazu.)*
 
-- **Status:** **entschieden 2026-08-28: nachziehen** — hier ist es kein Zusatz,
+- **Status:** **erledigt 2026-09-14** druckseitig (Commit-Reihe `6c3b90f`…`541c997`, s. P21-2; Status nachgetragen 2026-10-15) · *vorher:* **entschieden 2026-08-28: nachziehen** — hier ist es kein Zusatz,
   sondern ein Quellfehler; die Korrektur im Master bringt beide Fassungen ohne
   weiteres Zutun zur Deckung. Umsetzung offen → P21-2. ·
   *2026-07 entstanden, 2026-08-28 nachgetragen* · HTML:
@@ -219,7 +219,7 @@ Voreinstellung angelegt.
 
 #### P21-A7 · „Beispiel" ist in zwei Kastentypen geteilt (Rechenbeispiel, D5)
 
-- **Status:** **offen — zuerst upstream prüfen** (die Zuordnung wurde *nicht*
+- **Status:** **erledigt 2026-09-14** druckseitig (Rechenbeispiel-Kasten, 64/28, s. P21-2; Status nachgetragen 2026-10-15) · *vorher:* **offen — zuerst upstream prüfen** (die Zuordnung wurde *nicht*
   hier getroffen, s. u.; gut möglich, dass die Druckseite schon weiter ist als
   der Checkout vom 2026-07-26) · *entstanden 2026-09-03 (`cee6cf1`, v1.47.0),
   hier nachgetragen 2026-09-10* · HTML: **9 Fragmente**, 28 Kästen
