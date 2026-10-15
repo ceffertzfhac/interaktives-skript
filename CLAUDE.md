@@ -115,7 +115,11 @@ python3 -m http.server 8000
   gemacht hat: der Eintrag nennt Zieldatei, Stelle und den einzusetzenden Text
   wörtlich. Ohne diesen Eintrag ist die Änderung **nicht fertig**.
   Wohin was gehört (Fragmentkopf / P21 / Commit) und was *keine* Abweichung in
-  diesem Sinn ist: `InteraktivesSkript_WIP/chapters/CLAUDE.md`. Fehler der
+  diesem Sinn ist (u. a. die Ausnahme für Kleinfiguren mit statischem
+  Äquivalent): `InteraktivesSkript_WIP/chapters/CLAUDE.md`. **Neue
+  Abbildungen** (ohne Druck-Gegenstück) werden im Register
+  `backlog/P29-abbildungsluecken.md` nachgehalten, bis sie in beiden
+  Fassungen stehen. Fehler der
   Vorlage selbst laufen weiter über `QUELLEN_FEHLER.md`.
 - **Sprache:** Inhalte und Code-Kommentare sind auf Deutsch; beim Bearbeiten von
   Prosa oder Kommentaren die umgebende Sprache übernehmen.

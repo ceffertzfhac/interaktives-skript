@@ -52,6 +52,8 @@ Anweisung + Skripte; die Begründung steht jeweils im verlinkten Runbook.
 | Skill | Wofür | Skripte |
 |---|---|---|
 | `interaktive-aspekt-figur` | Aspekt-Figur bauen/erweitern | `figur_screenshot.mjs` (Sicht-Prüfung, Ink-Box), `figur_smoke.mjs`, `dom_vertrag.mjs`, `cvd_check.mjs` (Brettel + ΔE76), `caption_farbwort_check.mjs` |
+| `interaktive-kleinfigur` | kleinere Abbildung als Animation/Simulation, nur im Skript (Basis `src/figures/klein/`), inkl. statischer Abbildung fürs Druckskript, wenn es keine gibt | `kleinfigur.mjs` (Test im Browser, Export SVG/PDF/PNG) |
+| `abbildungsluecken` | Stellen finden, an denen eine Abbildung fehlt; Vorschlag + Weiterleitung an den umsetzenden Skill; Nachhalten im Register P29 bis Druck und WIP synchron sind | `kandidaten.py` (Kandidatenliste je Fragment) |
 | `v013-kapitel-migration` | Abschnitt aus v0.13 nach HTML | `formel_zeilenabstand.py` |
 | `v013-abbildungen` | Abbildungen übernehmen, PDF/TikZ→PNG, Breiten | `bilder_pruefen.py`, `breiten_uebernehmen.py` |
 | `v013-verifikation` | migriertes Kapitel prüfen | `dom_harness.mjs`, `mathjax_pruefen.cjs`, `referenznummern.py` |

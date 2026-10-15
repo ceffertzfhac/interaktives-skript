@@ -18,3 +18,6 @@ Input/
 # Design-Prototyp: Referenz-Schnappschuss der Gestaltung, soll aktuell nicht
 # oeffentlich sein. Bleibt lokal erhalten, ist aber kein Repo-Inhalt.
 InteraktivesSkript_DesignPrototype/
+
+# Python-Bytecode (Skill-Skripte)
+__pycache__/
