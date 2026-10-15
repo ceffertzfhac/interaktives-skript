@@ -250,9 +250,18 @@ pro Figur anhand Runbook-Vorlagenhierarchie [[feedback-vorlagen-hierarchie]].*
   Geprüft: Smoke, Marker-Prefix, Breiten (38–47 % / 59–62 %), CVD, Farbworte,
   DOM-Harness, Druck (QR, Abb. 1.20–1.31 lückenlos, 947 Gleichungen), Physik
   von Hand (a = 0,392 m/s², F_S = 48,97 N), Sicht hell/dunkel/Lupe.
+  **Teil 2 erledigt 2026-10-15 (v1.60.0)**: Motor `src/figures/umlenkrollen/`
+  (erster Statik-Motor, aus `3massen_umlenkrollen`) und Abb. 1.25 interaktiv:
+  Gewichts-/Seilkräfte + Zerlegung an m₂, Regler m₁/m₂/m₃, Start symmetrisch
+  1,5/2,0/1,5 kg, Analyse mit Werten und Formeln (→ P21-A15/P21-8, nachziehen).
+  Kraftfarben = Abb. 1.24 (gleiche Tokens `--at-fg/--at-fs`). Geprüft: Smoke,
+  Marker-Prefix, Breiten (97/98/86 %), CVD (`cvd_check` grün), DOM-Harness
+  vorher/nachher identisch, Physik von Hand (α = 41,8°, ΣF = 0), Browser-Raster
+  100 Massenkombinationen ohne Überlappung/Überstand, Warnung bei fehlendem
+  Gleichgewicht, Lupe. **Sicht (hell/dunkel) durch den Nutzer offen.**
   **Offen:** `atwood_energy` für das Beispiel in 1.3 (wäre eine NEUE Abbildung
   → verschiebt die Nummern, wenn nicht auch im Druck; Nutzer: „später, eigener
-  Schritt") und `3massen_umlenkrollen` (Abb. 1.25).
+  Schritt").
 - [ ] **P12-E3** 1.5.13 Rollbewegung: `rolling_bodies` (in ch_02 nachrüsten). *(M)*
 - [ ] **P12-E4** 1.7: `stoss`. *(M)*
 - [ ] **P12-E5** 2.3: `lorentz_force`. *(M)*
