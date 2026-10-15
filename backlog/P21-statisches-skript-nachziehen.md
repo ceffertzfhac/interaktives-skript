@@ -637,6 +637,72 @@ Voreinstellung angelegt.
    gibt es interaktive Figuren im interaktiven Skript (\url{https://ceffertzfhac.github.io/interaktives-skript/}, Abschnitt~1.4) und eine sehr ausführliche ,,Interaktive Animation'' im ILIAS
    ```
 
+
+#### P21-A17 · Freigegebene Tippfehler der Vorlage (QUELLEN_FEHLER, Typ T)
+
+- **Status:** **entschieden 2026-10-15: nachziehen** (Nutzerfreigabe „Tippfehler
+  frei, Sprache einzeln"). Im WIP korrigiert in v1.61.2. Umsetzung im Druck
+  offen → P21-10. Die Sprach-/Ausdrucksfälle (Typ S) sind **nicht** enthalten —
+  sie werden einzeln entschieden.
+- **Was zu tun ist:** in der genannten Quelldatei an der Stelle (wörtlicher
+  Kontext aus `InteraktivesSkript_WIP/QUELLEN_FEHLER.md`, dort mit dem falschen
+  Wort **fett**) die richtige Form einsetzen. Mehrfachvorkommen sind vermerkt;
+  „Defintion des Ampere" (Kapitel 0) steht zweimal, auch im ersten Satz unter
+  `\subsubsection*{Die Defintion von Ampere}`. Nach dem Ersetzen einmal
+  `grep` auf jedes falsche Wort: es darf in den `.tex`-Dateien nicht mehr
+  vorkommen.
+- **Nummern:** **keine.**
+
+| Register | Quelldatei | Stelle (falsches Wort fett) | richtig |
+|---|---|---|---|
+| 0 Nr. 1 | `Input/v0.13/pskript_grundlagen_gmni_v2.tex` | „in unserem **Bespiel** also" | Beispiel |
+| 0 Nr. 2 | `Input/v0.13/pskript_grundlagen_gmni_v2.tex` | `\subsubsection*{Die **Defintion** von Ampere}` | Definition |
+| 0 Nr. 3 | `Input/v0.13/pskript_grundlagen_gmni_v2.tex` | „Wir **wefrden** uns die **Defintion** des Ampere" | werden / Definition |
+| 0 Nr. 4 | `Input/v0.13/pskript_grundlagen_gmni_v2.tex` | Formel-Label: `\text{**Volumenmassedichte**}` | Volumenmassendichte |
+| 0 Nr. 5 | `Input/v0.13/pskript_grundlagen_gmni_v2.tex` | „Während die **Volumenmassedichte** eine universelle …" | Volumenmassendichte |
+| 0 Nr. 6 | `Input/v0.13/pskript_grundlagen_gmni_v2.tex` | `\subsection*{Das **Gleichzeitszeichen** mit Ausrufezeichen}` | Gleichheitszeichen |
+| 0 Nr. 8 | `Input/v0.13/pskript_grundlagen_gmni_v2.tex` | „\item **Trignonometrische** Funktionen und ihre Eigenschaften" | Trigonometrische |
+| 1.1 Nr. 1 | `pskript_mech_kinematik_gmni_v4.tex` | „Nullpunkt auf dem **Erboden**" | Erdboden |
+| 1.1 Nr. 2 | `pskript_mech_kinematik_gmni_v4.tex` | „ein Kind auf einer **schräubenförmigen** Rutsche" | schraubenförmigen |
+| 1.1 Nr. 3 | `pskript_mech_kinematik_gmni_v4.tex` | „(gepunktete Linie), die **offensichtilch** positiv ist" | offensichtlich |
+| 1.2 Nr. 4 | `pskript_mech_dyn_kraft_impuls_gmni_v3.tex` | Fließtext **und** Bildunterschrift (`fig_zwei_umlenkrollen`): „… mit zwei gleichen **Maßen** außen und einer größeren Masse in der Mitte" | „… zwei gleichen **Massen** außen …" |
+| 1.4 Nr. 1 | `pskript_mech_kin_dreh_und_kreis_v1.tex` | „einsetzen und die **draus** resultierenden …" | daraus |
+| 1.5 Nr. 2 | `pskript_mech_dyn_drehung_und_rotation_v1.tex` | „und **numerieren** diese Würfel" | nummerieren |
+| 1.5 Nr. 5 | `pskript_mech_dyn_drehung_und_rotation_v1.tex` | „auch ohne **detailierte** Berechnung" | detaillierte |
+| 1.6 Nr. 1 | `pskript_mech_bezugsysteme_und_scheinkraefte.tex` | „Ein **weiters** Bezugsystem bewegt sich …" | weiteres |
+| 1.6 Nr. 2 | `pskript_mech_bezugsysteme_und_scheinkraefte.tex` | Beispiel-Titel „**Druchfluss**messer auf Basis …" | Durchflussmesser |
+| 1.7 Nr. 1 | `pskript_mech_dyn_stoesse.tex` | „da jedoch keine **äußerden** Kräfte wirken" | äußeren |
+| 1.7 Nr. 2 | `pskript_mech_dyn_stoesse.tex` | „zur **Verfüggung** stehenden Mittel" | Verfügung |
+| 1.7 Nr. 3 | `pskript_mech_dyn_stoesse.tex` | „mit … Geschwindigkeit frontal **aufeinadner**" | aufeinander |
+| 1.8 Nr. 1 | `pskript_mech_gravitation_v1.tex` | „**Draus** ergibt sich …" | Daraus |
+| 2.0 Nr. 1 | `pskript_em_einleitung_und_motivation.tex` | „in Fahr- und Flugzeugen, in **Robotoren**" | Robotern |
+| 2.0 Nr. 2 | `pskript_em_einleitung_und_motivation.tex` | „der Elektrostatik, der **Elekrodynamik**" | Elektrodynamik |
+| 2.2 Nr. 1 | `pskript_em_elektrostatik.tex` | „also eine **insgesammt** große Ladungsmenge" | insgesamt |
+| 2.2 Nr. 2 | `pskript_em_elektrostatik.tex` | „Objekte wir zum **Bespiel** Blätter" | Beispiel |
+| 2.2 Nr. 3 | `pskript_em_elektrostatik.tex` | Beispiel-Titel „**Überlagung** von Feldern" | Überlagerung |
+| 2.2 Nr. 5 | `pskript_em_elektrostatik.tex` | „Ladung bei der **Bewegun** von A nach B" | Bewegung |
+| 2.2 Nr. 6 | `pskript_em_elektrostatik.tex` | „$\pm\sigma$ im **Berag** gleich" | Betrag |
+| 2.3 Nr. 1 | `pskript_em_elektrodynamik_und_magnetismus.tex` | „der Platten des **Kondesators**, so **herscht** zwischen …" | Kondensators / herrscht |
+| 2.3 Nr. 2 | `pskript_em_elektrodynamik_und_magnetismus.tex` | „da man heute **weiss**, dass …" | weiß |
+| 2.3 Nr. 3 | `pskript_em_elektrodynamik_und_magnetismus.tex` | „… installation **beützt** wird" | benützt |
+| 2.3 Nr. 4 | `pskript_em_elektrodynamik_und_magnetismus.tex` | „auf den ersten Blick der **Intiution**" | Intuition |
+| 2.3 Nr. 5 | `pskript_em_elektrodynamik_und_magnetismus.tex` | „**Defintion**" | Definition |
+| 2.3 Nr. 6 | `pskript_em_elektrodynamik_und_magnetismus.tex` | „**Wäherend** die Kraft immer …" | Während |
+| 2.3 Nr. 7 | `pskript_em_elektrodynamik_und_magnetismus.tex` | „im Raum ab, der **betrachet** wird" | betrachtet |
+| 2.3 Nr. 8 | `pskript_em_elektrodynamik_und_magnetismus.tex` | „Die **magentische Indukltion** ist zylindersymmetrisch" | magnetische / Induktion |
+| 2.3 Nr. 9 | `pskript_em_elektrodynamik_und_magnetismus.tex` | „das Sie vielleicht schon **kennnen**" | kennen |
+| 2.3 Nr. 10 | `pskript_em_elektrodynamik_und_magnetismus.tex` | „ein **einzeles** Atom" | einzelnes |
+| 3.0 Nr. 1 | `pskript_sw_einleitung_und_motivation.tex` | „dass das **Feder Masse**-Pendel eine periodische Bewegung ausführt" | Feder-Masse-Pendel |
+| 3.0 Nr. 2 | `pskript_sw_einleitung_und_motivation.tex` | „im freien Fall die Masse **die Masse** von einer …" | (einmal „die Masse") |
+| 3.0 Nr. 3 | `pskript_sw_einleitung_und_motivation.tex` | „von einer **Strart**höhe bis zum Boden fällt" | Starthöhe |
+| 3.0 Nr. 5 | `pskript_sw_einleitung_und_motivation.tex` | „bei der **c**harakterisierung von Materialien" | Charakterisierung |
+| 3.1 Nr. 1 | `pskript_sw_schwingungen.tex` | „Gilt oben **dargesellte** Proportionalität" | dargestellte |
+| 3.1 Nr. 2 | `pskript_sw_schwingungen.tex` | „unter **Anwednung** des zweiten Newtonschen Gesetzes" | Anwendung |
+| 3.1 Nr. 3 | `pskript_sw_schwingungen.tex` | „müssen wir uns **zunäcsht** klar machen" | zunächst |
+| 3.1 Nr. 4 | `pskript_sw_schwingungen.tex` | „Die Auslenkung des **Fadenpedels** aus seiner Ruhelage" | Fadenpendels |
+| 3.2 Nr. 1 | `pskript_sw_wellen.tex` | „wird dieser **Abschitt** zunächst ausgelassen" | Abschnitt |
+| Anhang Nr. 3 | `pskript_anhang_loesungsstrategie_v1.tex` | „sollten Sie sich darüber **gedanken** machen" | Gedanken |
+
 ---
 
 ### Medienbedingte Unterschiede (dokumentiert, nichts nachzuziehen)
@@ -804,6 +870,10 @@ des Fragments.
   und Zieldatei: Register **P21-A15**. Nummernneutral (alles unnummeriert).
   Nach dem Neubau prüfen: Beispielbox „Zwei Umlenkrollen und drei Massen"
   endet mit den vier Formeln, die Gleichungsnummern 1.2.x sind unverändert.
+
+- [ ] **P21-10 Freigegebene Tippfehler (47 Einträge) im Druckskript korrigieren** —
+  **eingetragen 2026-10-15** (Nutzerfreigabe). Liste mit Datei, Stelle und
+  richtiger Form: Register **P21-A17**. Nummernneutral.
 
 - [ ] **P21-9 ILIAS-Verweise: interaktives Skript und ILIAS nennen** —
   **eingetragen 2026-10-15** (Nutzerentscheidung „beide nennen"). Sechs
