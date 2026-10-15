@@ -113,7 +113,10 @@ def check_chapter_keys_subset() -> None:
     if unknown:
         fail("Check 2 (data-aspekt ⊆ ASPEKT_FACTORIES): chapters referenzieren "
              "unbekannte Fabriken: %s" % sorted(unknown))
-    extras = fac - chap
+    # 'klein' ist die gemeinsame Fabrik ALLER Kleinfiguren (figures/klein/,
+    # Skill interaktive-kleinfigur) — sie steht bereit, auch solange noch
+    # keine Kleinfigur im Kapitel steht.
+    extras = fac - chap - {'klein'}
     if extras:
         fail("Check 2: ASPEKT_FACTORIES ohne data-aspekt-Vorkommen in chapters "
              "(Fabrik ohne Figur?): %s" % sorted(extras))

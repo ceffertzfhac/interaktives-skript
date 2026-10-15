@@ -58,6 +58,17 @@ ein LaTeX-Konstrukt ohne HTML-Entsprechung (`\bbspe`-Plural → einzelne Boxen,
 disambiguiertes Doppel-Label. Im Zweifel eintragen: ein überflüssiger Eintrag
 kostet eine Zeile, ein fehlender kostet die Synchronität.
 
+**Ausnahme Kleinfiguren** (Nutzervorgabe 2026-10-15, Skill
+`interaktive-kleinfigur`): baut eine Kleinfigur (`src/figures/klein/`) eine
+Abbildung um, die es **im Druck schon gibt**, wird ihre Angleichung **nicht**
+dokumentiert — Regler, Animation, Formeln im Panel, Bedienhinweise und
+erklärende Sätze der interaktiven Unterschrift brauchen keinen P21-Eintrag
+(die Grundsatzregel „didaktischer Zusatz" unten gilt für sie nicht). Gibt es
+**kein** statisches Äquivalent, ist es umgekehrt: dann muss eine statische
+Abbildung erzeugt werden (WIP `.nur-druck` + PDF + P21-Eintrag mit dem
+LaTeX-Block, Status „entschieden: nachziehen") — Ablauf im Skill, Schritt 5.
+Fließtext-Änderungen bleiben in beiden Fällen P21-pflichtig.
+
 **Drei Stellen, jedes Mal:**
 1. **Kopfkommentar des Fragments** — *was* geändert wurde und warum (steht beim
    Inhalt, wird beim Lesen der Datei gefunden).
