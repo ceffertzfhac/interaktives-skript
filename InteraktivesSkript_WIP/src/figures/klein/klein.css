@@ -1,0 +1,61 @@
+/* klein/klein.css — EIN Stylesheet fuer ALLE Kleinfiguren (Skill
+   interaktive-kleinfigur, s. klein/basis.js). Ergaenzung zu aspekt_kreisbahn.css
+   (Panel-/Overlay-Optik) und aspekt_grundbegriffe.css (.vis-control-row).
+   Eine neue Kleinfigur braucht hier nichts: Farben kommen als Inline-Stil
+   var(--kb-…) aus der Figur, Layout und Ablaufleiste stehen einmal hier.
+   Gescopt auf data-motor="klein" (Fallstrick #27: jede Figurenfamilie bringt
+   ihren Layout-Block selbst mit, sonst stapelt sie in jedem Modus). */
+
+/* ── Beschriftung in der Szene (Formelsatz per setTexLabel) ─────────────── */
+.aspekt-figur[data-motor="klein"] .kl-label-g { stroke: none; font-family: var(--kb-font); }
+.aspekt-figur[data-motor="klein"] .kl-label { font-size: calc(13px * var(--kb-text-scale) * var(--kb-fs)); }
+.aspekt-figur[data-motor="klein"] .kl-hinweis {
+    font-size: calc(11px * var(--kb-text-scale)); color: var(--kb-text3); margin-top: 6px; line-height: 1.5;
+}
+
+/* ── Layout: eine Szene, einspaltig (wie Abb. 1.15 / 1.25) ──────────────── */
+.aspekt-figur[data-motor="klein"] .aspekt-main {
+    position: relative; display: flex; flex-direction: column; align-items: stretch; min-width: 0;
+}
+.aspekt-figur[data-motor="klein"] .aspekt-main-content {
+    position: relative; display: flex; flex-direction: column; align-items: stretch; min-width: 0;
+}
+.aspekt-figur[data-motor="klein"] .aspekt-main-content .aspekt-scene { position: relative; padding: 8px; min-width: 0; }
+.aspekt-figur[data-motor="klein"] .aspekt-svg {
+    display: block; width: 100%; height: auto; max-width: none; max-height: 56vh; margin: 0 auto;
+}
+:root[data-width-mode="schmal"] .aspekt-figur:not(.aspekt-im-overlay)[data-motor="klein"] .aspekt-svg { max-height: 42vh; }
+:root[data-width-mode="breit"] .aspekt-figur:not(.aspekt-im-overlay)[data-motor="klein"] .aspekt-svg { max-height: 62vh; }
+.aspekt-figur.aspekt-im-overlay[data-motor="klein"] .aspekt-svg { max-height: 72vh; }
+
+/* ── Ablaufleiste + Tempo-Pillen + Knoepfe (1:1 aus aspekt_atwood.css) ───── */
+.aspekt-figur[data-motor="klein"] .aspekt-runbar {
+    position: sticky; top: 0; z-index: 7;
+    display: flex; align-items: center; justify-content: flex-start; gap: 8px;
+    padding: 8px; background: var(--kb-surface); border-bottom: none; box-shadow: none;
+}
+.aspekt-figur[data-motor="klein"] .kl-zeit {
+    font-family: var(--kb-font-mono); font-size: calc(12px * var(--kb-text-scale));
+    color: var(--kb-text2); white-space: nowrap;
+}
+.aspekt-figur[data-motor="klein"] .aspekt-btn-row { display: flex; gap: 6px; }
+.aspekt-figur[data-motor="klein"] .aspekt-btn.aspekt-btn-icon {
+    flex: 0 0 auto; width: 28px; height: 28px; padding: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid var(--kb-border2); border-radius: 6px;
+    background: var(--kb-surface); color: var(--kb-text2); cursor: pointer;
+}
+.aspekt-figur[data-motor="klein"] .aspekt-btn.aspekt-btn-icon:hover { color: var(--kb-accent); border-color: var(--kb-accent); }
+.aspekt-figur[data-motor="klein"] .aspekt-btn.aspekt-btn-icon svg { width: 15px; height: 15px; display: block; }
+.aspekt-figur[data-motor="klein"] .speed-pills { display: flex; gap: 5px; margin-top: 8px; }
+.aspekt-figur[data-motor="klein"] .speed-pill {
+    flex: 1; padding: 5px 0; border: 1px solid var(--kb-border2); border-radius: 20px;
+    background: var(--kb-surface); text-align: center; font-size: calc(11.5px * var(--kb-text-scale, 1));
+    color: var(--kb-text2); cursor: pointer; transition: all .15s;
+    position: relative; -webkit-user-select: none; user-select: none;
+}
+.aspekt-figur[data-motor="klein"] .speed-pill input { position: absolute; opacity: 0; inset: 0; pointer-events: none; }
+.aspekt-figur[data-motor="klein"] .speed-pill.active {
+    background: color-mix(in srgb, var(--kb-accent) 12%, transparent);
+    border-color: var(--kb-accent); color: var(--kb-accent); font-weight: 700;
+}

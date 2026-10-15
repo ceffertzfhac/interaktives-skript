@@ -70,12 +70,16 @@ import { buildSchraegerWurfFig } from './figures/aspekt_schraeger_wurf.js';
 import { buildAbleitungFig } from './figures/aspekt_ableitung.js';
 import { buildAtwoodFig } from './figures/aspekt_atwood.js';
 import { buildUmlenkrollenFig } from './figures/aspekt_umlenkrollen.js';
+// Kleinfiguren (Skill interaktive-kleinfigur): EINE Fabrik fuer alle, die
+// Figur waehlt data-klein; Register in figures/klein/index.js. Bewusst ohne
+// Eintrag in ASPEKT_SIM_URLS — Kleinfiguren leben nur im Skript.
+import { buildKleinFig } from './figures/klein/index.js';
 
 // Aspekt-Figuren: jede .aspekt-figur wird ueber data-aspekt einer Factory
 // zugeordnet, die ihre EIGENE Motor-Instanz (Prefix + storeInstance) baut
 // (s. kreisbewegung/runtime.js) -> beliebig viele Figuren, auch auf derselben
 // Seite, sind vollstaendig unabhaengig. Eager-Bau aller Figuren beim Init.
-const ASPEKT_FACTORIES = { 'kreisbahn': buildKreisbahnFig, 'weg-zeit': buildWegZeitFig, 'weg-zeit-kinematik': buildWegZeitFig, 'winkel-zeit': buildWinkelZeitFig, 'vxvy-zeit': buildVxVyZeitFig, 'axay-zeit': buildAxAyZeitFig, 'betragv-zeit': buildBetragVZeitFig, 'betrag-a-zeit': buildBetragAZeitFig, 'omega-zeit': buildOmegaZeitFig, 'periodendauer': buildPeriodendauerFig, 'axay-winkelbeschl': buildAxAyWinkelbeschlFig, 'arat-winkelbeschl': buildAratWinkelbeschlFig, 'alpha-omega': buildAlphaOmegaFig, 'omega-vektor': buildOmegaVektorFig, 'zentripetalkreuz': buildZentripetalkreuzFig, 'grundbegriffe': buildGrundbegriffeFig, 'bus_weg_zeit': buildBusWegZeitFig, 'federpendel': buildFederpendelFig, 'federpendel-kinematik': buildFederpendelFig, 'freier-fall': buildFreierFallFig, 'senkrechter-wurf': buildFreierFallFig, 'schraeger-wurf': buildSchraegerWurfFig, 'schraeger-wurf-bahn': buildSchraegerWurfFig, 'schraeger-wurf-vektor': buildSchraegerWurfFig, 'schraeger-wurf-geschw': buildSchraegerWurfFig, 'ableitung': buildAbleitungFig, 'atwood': buildAtwoodFig, 'umlenkrollen': buildUmlenkrollenFig };
+const ASPEKT_FACTORIES = { 'kreisbahn': buildKreisbahnFig, 'weg-zeit': buildWegZeitFig, 'weg-zeit-kinematik': buildWegZeitFig, 'winkel-zeit': buildWinkelZeitFig, 'vxvy-zeit': buildVxVyZeitFig, 'axay-zeit': buildAxAyZeitFig, 'betragv-zeit': buildBetragVZeitFig, 'betrag-a-zeit': buildBetragAZeitFig, 'omega-zeit': buildOmegaZeitFig, 'periodendauer': buildPeriodendauerFig, 'axay-winkelbeschl': buildAxAyWinkelbeschlFig, 'arat-winkelbeschl': buildAratWinkelbeschlFig, 'alpha-omega': buildAlphaOmegaFig, 'omega-vektor': buildOmegaVektorFig, 'zentripetalkreuz': buildZentripetalkreuzFig, 'grundbegriffe': buildGrundbegriffeFig, 'bus_weg_zeit': buildBusWegZeitFig, 'federpendel': buildFederpendelFig, 'federpendel-kinematik': buildFederpendelFig, 'freier-fall': buildFreierFallFig, 'senkrechter-wurf': buildFreierFallFig, 'schraeger-wurf': buildSchraegerWurfFig, 'schraeger-wurf-bahn': buildSchraegerWurfFig, 'schraeger-wurf-vektor': buildSchraegerWurfFig, 'schraeger-wurf-geschw': buildSchraegerWurfFig, 'ableitung': buildAbleitungFig, 'atwood': buildAtwoodFig, 'umlenkrollen': buildUmlenkrollenFig, 'klein': buildKleinFig };
 
 // Stand-alone-Simulationen je Aspekt-Figur (P7-Rest, Nutzervorgabe 2026-07-30).
 // Die Sims leben unter SIM_BASE (die Index-Datei dort listet alle 16); eine
