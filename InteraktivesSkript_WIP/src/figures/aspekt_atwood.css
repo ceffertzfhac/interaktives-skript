@@ -144,8 +144,12 @@
    Abb. 1.2 muss KEINE Pixel-Sync laufen — dort korrespondieren Straßenband und
    Ordinate in derselben Skala, hier hat die Szene ihre eigene Hoehenskala
    (Lineal) und das Diagramm seine eigene Achse. */
+/* 45 % statt 38 %: mit 38 % stand die Szene rund ein Viertel niedriger als
+   das Diagramm daneben (321 gegen 420 px in „normal", Nutzerhinweis
+   2026-10-15). Beide sind breitengetrieben, also sind sie gleich hoch, wenn
+   Breite_Szene·520/424 = Breite_Diagramm·500/480, d. h. bei etwa 46 : 54 — 45 %, weil die Paddings die Szene etwas mehr kosten. */
 .aspekt-figur[data-motor="atwood"] .aspekt-main .aspekt-scene {
-    flex: 0 0 38%; padding: 0 0 8px 8px; min-width: 0;
+    flex: 0 0 45%; padding: 0 0 8px 8px; min-width: 0;
 }
 .aspekt-figur[data-motor="atwood"] .aspekt-main .aspekt-svg {
     display: block; width: 100%; height: auto; max-width: none; max-height: 56vh;
@@ -170,7 +174,7 @@
     flex: 0 0 auto; padding: 0 8px 8px;
 }
 :root[data-width-mode="schmal"] .aspekt-figur:not(.aspekt-im-overlay)[data-motor="atwood"] .aspekt-svg {
-    width: auto; height: min(38vh, 340px); max-width: 100%; margin: 0 auto;
+    width: auto; height: min(40vh, 380px); max-width: 100%; margin: 0 auto;   /* = Diagrammhoehe darunter */
 }
 /* Gestapelt wird das Diagramm ueber die HOEHE bemessen (wie die Szene darueber)
    und mittig gesetzt: mit width:100% + max-height bliebe links und rechts
@@ -185,9 +189,10 @@
 /* Overlay (Lupe): Zeile (Szene | Diagramm), an Viewport-Hoehe gedeckelt. */
 .aspekt-figur.aspekt-im-overlay[data-motor="atwood"] .aspekt-main { flex-direction: column; }
 .aspekt-figur.aspekt-im-overlay[data-motor="atwood"] .aspekt-main-content { flex-direction: row; }
-/* Lupe: Szene 40 % statt 30 % (freier_fall) — die Atwood-Szene traegt Massen-
-   Labels und Kraftpfeile, die bei 30 % kaum lesbar waren (Screenshot). */
-.aspekt-figur.aspekt-im-overlay[data-motor="atwood"] .aspekt-main-content .aspekt-scene { flex: 0 0 40%; padding: 12px; }
+/* Lupe: Szene 45 % statt 30 % (freier_fall) — die Atwood-Szene traegt Massen-
+   Labels und Kraftpfeile, die bei 30 % kaum lesbar waren (Screenshot); 45 %
+   wie inline, damit Szene und Diagramm gleich hoch stehen. */
+.aspekt-figur.aspekt-im-overlay[data-motor="atwood"] .aspekt-main-content .aspekt-scene { flex: 0 0 45%; padding: 12px; }
 .aspekt-figur.aspekt-im-overlay[data-motor="atwood"] .aspekt-main-content .aspekt-graph { flex: 1 1 auto; padding: 0 12px 12px; }
 .aspekt-figur.aspekt-im-overlay[data-motor="atwood"] .aspekt-svg {
     width: 100%; height: auto; max-width: none; max-height: 64vh;
