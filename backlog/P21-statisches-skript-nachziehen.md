@@ -538,6 +538,57 @@ Voreinstellung angelegt.
 - **Nummern:** **keine.** Statische Abbildung bleibt (`.nur-druck`),
   `dom_harness.mjs` zeigt unverändert 88 Abbildungen.
 
+#### P21-A15 · Abb. 1.25 (zwei Umlenkrollen, drei Massen): Gleichgewichtsformeln
+
+- **Status:** **entschieden: nachziehen** (Grundsatzregel A3(b): zusätzliche
+  Gleichungen unnummeriert ins Druckskript). Entstanden 2026-10-15 beim Bau der
+  interaktiven Figur `#aspekt-umlenkrollen` (P12-E2, v1.60.0), HTML:
+  `chapters/ch_01_02_dynamik_impuls_kraft.html`, Beispielbox „Zwei Umlenkrollen
+  und drei Massen". Umsetzung offen → P21-8.
+- **Zieldatei:** `Input/v0.13/pskript_mech_dyn_kraft_impuls_gmni_v3.tex`,
+  Beispielbox `\bbsp{Zwei Umlenkrollen und drei Massen}`, die `figure` mit
+  `\label{fig_zwei_umlenkrollen}`.
+- **Was anders ist:** das Analyse-Panel der interaktiven Figur trägt einen
+  Formelblock, den der Druck nicht hat: Kräftegleichgewicht an \(m_2\), die
+  Beträge der drei Kräfte, die Seilwinkel aus dem Cosinus-Satz und die
+  Bedingung, unter der es überhaupt ein Gleichgewicht gibt. Der Beispieltext
+  sagt das nur in Worten („in einem bestimmten Bereich", „nur die
+  \(y\)-Komponente … kompensieren").
+- **Einzusetzen:** direkt **nach** `\end{figure}` dieser Abbildung, **vor**
+  `\ebsp`:
+
+  ```latex
+  Ist $m_2$ in Ruhe, so ist nach dem ersten Newton'schen Gesetz die Summe aller
+  Kräfte auf $m_2$ null:
+  \[
+    \vec F_{S,\mathrm{li}}+\vec F_{S,\mathrm{re}}+\vec F_{G,2}=\vec 0 ,
+  \]
+  mit den Beträgen (masseloses Seil, reibungsfreie Rollen)
+  \[
+    F_{S,\mathrm{li}}=F_{S,1}=m_1 g, \qquad F_{S,\mathrm{re}}=F_{S,3}=m_3 g, \qquad F_{G,2}=m_2 g .
+  \]
+  Die drei Kräfte bilden ein geschlossenes Kräftedreieck. Für die Winkel
+  $\gamma_1$ und $\gamma_3$ der Seile gegen die Senkrechte liefert der
+  Cosinus-Satz
+  \[
+    \cos\gamma_1=\frac{F_{S,1}^2+F_{G,2}^2-F_{S,3}^2}{2\,F_{S,1}F_{G,2}}, \qquad
+    \cos\gamma_3=\frac{F_{S,3}^2+F_{G,2}^2-F_{S,1}^2}{2\,F_{S,3}F_{G,2}} ,
+  \]
+  der Winkel gegen die Horizontale ist $\alpha=90^\circ-\gamma$. Ein
+  Gleichgewicht gibt es nur, wenn sich das Dreieck schließen lässt:
+  \[
+    F_{S,1}+F_{S,3}>F_{G,2}>\left|F_{S,1}-F_{S,3}\right| .
+  \]
+  ```
+- **Bildunterschrift — nicht nachziehen** (Sonderregel): die interaktive
+  Unterschrift ist der v0.13-Text unverändert plus Bedienhinweise („Die Regler
+  … ändern die drei Massen, \(m_2\) nimmt jeweils die neue Gleichgewichtslage
+  ein. Die Schalter blenden … ein. Gibt es zu den gewählten Massen kein
+  Gleichgewicht, bleibt die Szene leer, und ein Hinweis nennt den Grund.") —
+  auf Papier ohne Gegenstand.
+- **Nummern:** **keine.** Alle vier Formeln unnummeriert; die statische
+  Abbildung bleibt (`.nur-druck`), `dom_harness.mjs` vorher/nachher identisch.
+
 ---
 
 ### Medienbedingte Unterschiede (dokumentiert, nichts nachzuziehen)
@@ -698,5 +749,11 @@ des Fragments.
   **Nichts nachzuziehen** (Sonderregel Bildunterschriften): Regler-Hinweise
   entfallen im Druck, und das v(t)-Diagramm hat die gedruckte Abb. 1.24 nicht —
   der Satz dazu hätte dort keinen Gegenstand. Daher direkt abgehakt.
+
+- [ ] **P21-8 Abb. 1.25 (Umlenkrollen) — Gleichgewichtsformeln nachziehen** —
+  **eingetragen 2026-10-15** (P12-E2, `#aspekt-umlenkrollen`). Wortlaut, Stelle
+  und Zieldatei: Register **P21-A15**. Nummernneutral (alles unnummeriert).
+  Nach dem Neubau prüfen: Beispielbox „Zwei Umlenkrollen und drei Massen"
+  endet mit den vier Formeln, die Gleichungsnummern 1.2.x sind unverändert.
 
 ---

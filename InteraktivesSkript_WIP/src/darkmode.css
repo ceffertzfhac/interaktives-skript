@@ -336,6 +336,15 @@ input[type="range"]::-moz-range-track {
     --at-fs: #52d68a;
     --at-fr: #f09a40;
 }
+/* Umlenkrollen-Figur (Abb. 1.25, s. aspekt_umlenkrollen.css): Gewichts- und
+   Seilkraft teilt sie mit Abb. 1.24 (dieselben --at-fg/--at-fs), dazu die
+   beiden Komponentenfarben, 1:1 aus dem Dunkel-Set der Stand-alone-Sim. */
+.aspekt-figur[data-motor="umlenkrollen"] {
+    --at-fg: #b47dff;
+    --at-fs: #52d68a;
+    --ur-ch: #e0783b;
+    --ur-cv: #8fd0f5;
+}
 /* Farb-Palette der Ableitungs-Figur (Abb. 1.15, --ab-*, s.
    aspekt_ableitung.css): eigene Tokenfamilie, daher eigener Dunkel-Zweig.
    Werte 1:1 aus dem Dunkel-Set der Stand-alone-Sim; es ist dieselbe

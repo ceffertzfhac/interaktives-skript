@@ -21,7 +21,8 @@
    im Darkmode darkmode.css.
 
    Jeder Block setzt WERT- UND ALIAS-Token (20 --kb-*, dazu 5 --gk-* fuer die
-   Kapitel-1.1-Figur, --k11-kurve und 5 --at-* fuer die Atwood-Figur in 1.2;
+   Kapitel-1.1-Figur, --k11-kurve und 5 --at-* fuer die Atwood-Figur in 1.2,
+   2 --ur-* fuer die Umlenkrollen-Figur, die F_G/F_S mit Atwood teilt;
    die --at-* liegen auf .aspekt-figur[data-motor="atwood"] mit (0,2,0) und
    werden hier ebenso ueberstimmt): weil darkmode.css die
    Alias-Token direkt setzt, müsste sonst im Dark+CVD-Fall der Darkmode-Alias-
@@ -92,6 +93,9 @@
     --at-fg: #CC79A7;
     --at-fs: #009E73;
     --at-fr: #E69F00;
+    /* Kapitel 1.2, Umlenkrollen (Abb. 1.25): x-/y-Komponente; F_G/F_S = --at-fg/--at-fs */
+    --ur-ch: #D55E00;
+    --ur-cv: #56B4E9;
 }
 
 /* ── Deuteranopia (Rot-Grün) — Dunkel ───────────────────────────────────── */
@@ -135,6 +139,9 @@
     --at-fg: #CC79A7;
     --at-fs: #009E73;
     --at-fr: #F0E442;
+    /* Kapitel 1.2, Umlenkrollen (Abb. 1.25): x-/y-Komponente; F_G/F_S = --at-fg/--at-fs */
+    --ur-ch: #D55E00;
+    --ur-cv: #56B4E9;
 }
 
 /* ── Tritanopia (Blau-Gelb) — Hell ──────────────────────────────────────── */
@@ -182,6 +189,9 @@
     --at-fg: #B84DBF;
     --at-fs: #5fb88a;
     --at-fr: #3a3a3a;
+    /* Kapitel 1.2, Umlenkrollen (Abb. 1.25): x-/y-Komponente; F_G/F_S = --at-fg/--at-fs */
+    --ur-ch: #c0392b;
+    --ur-cv: #0e6b52;
 }
 
 /* ── Tritanopia (Blau-Gelb) — Dunkel ────────────────────────────────────── */
@@ -226,4 +236,7 @@
     --at-fg: #B84DBF;
     --at-fs: #7fd4b0;
     --at-fr: #d0d0d0;
+    /* Kapitel 1.2, Umlenkrollen (Abb. 1.25): x-/y-Komponente; F_G/F_S = --at-fg/--at-fs */
+    --ur-ch: #e05a4a;
+    --ur-cv: #2f9c78;
 }

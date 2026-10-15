@@ -1,0 +1,142 @@
+/* aspekt_umlenkrollen.css — Optik der Aspekt-Figur(en) des umlenkrollen-Motors
+   (Abb. 1.25 Zwei Umlenkrollen und drei Massen, Kap. 1.2.7; BACKLOG P12-E2).
+   Ergaenzung zu aspekt_kreisbahn.css (gemeinsame Panel-/Overlay-Regeln) und
+   aspekt_grundbegriffe.css (.vis-control-row). Hier: Farb-Tokens, Szenen-
+   Klassen des Motors und der Layout-Block (nur Szene, wie Abb. 1.15),
+   gescopt auf data-motor="umlenkrollen".
+   IDs sind pro Instanz prefixt (ur0_, …) -> Suffix-Selektoren [id$="…"].
+
+   PALETTE — die statische Abb. 1.25 (bilder/kraftverteilung.png) ist nur
+   rot/blau gezeichnet und gibt keine Kraftfarbe vor, die sich zuordnen
+   liesse. Die Sim faerbt Gewichts- und Seilkraft aus ihrem Design-System
+   (Blau/Orange); die Atwood-Figur Abb. 1.24 auf DERSELBEN Seite zeigt aber
+   dieselben beiden Kraefte schon in Violett/Gruen. Zwei Farben fuer eine
+   Kraft im selben Beispielkasten waeren ein Fehler — deshalb nutzt diese
+   Figur die Atwood-Tokens --at-fg/--at-fs selbst (gleiche Werte hier, Dunkel
+   im atwood-Block von darkmode.css, CVD in aspekt_paletten.css: dort liegen
+   die --at-* ohnehin auf JEDER .aspekt-figur). Neu sind nur die beiden
+   Komponentenfarben (--ur-ch/--ur-cv, Werte der Sim: Zinnoberrot und
+   Himmelblau, Okabe-Ito) und die Massen: neutral grau statt der drei
+   Sim-Farben (Ocker/Gruen/Blau) — Gruen und Blau stuenden sonst neben
+   Seilkraft und y-Komponente, und die Farbe der Masse traegt hier keine
+   Aussage (es gibt kein Diagramm, dessen Kurve sie wiederholen muesste). */
+
+/* ── Farb-Palette (Kapitel 1.2) ───────────────────────────────────────────── */
+.aspekt-figur[data-motor="umlenkrollen"] {
+    --at-fg: #7030cc;   /* Gewichtskraft (wie Abb. 1.24) */
+    --at-fs: #1a8a50;   /* Seilkraft (wie Abb. 1.24) */
+    --ur-ch: #d55e00;   /* x-Komponente (Sim --c-comp-h) */
+    --ur-cv: #56b4e9;   /* y-Komponente (Sim --c-comp-v) */
+    --ur-mass: color-mix(in srgb, var(--kb-text) 52%, var(--kb-surface));
+    --ur-fixed: color-mix(in srgb, var(--kb-text) 14%, var(--kb-surface));   /* Decke, Halterungen */
+    --ur-pulley: color-mix(in srgb, var(--kb-text) 32%, var(--kb-surface));
+}
+
+/* ── Szene ─────────────────────────────────────────────────────────────────── */
+.aspekt-figur[data-motor="umlenkrollen"] .aspekt-scene [id$="ceiling"],
+.aspekt-figur[data-motor="umlenkrollen"] .aspekt-scene [id$="pulley_mount_left"],
+.aspekt-figur[data-motor="umlenkrollen"] .aspekt-scene [id$="pulley_mount_right"] {
+    fill: var(--ur-fixed); stroke: var(--kb-border2);
+}
+.aspekt-figur[data-motor="umlenkrollen"] .aspekt-scene [id$="pulley_left"],
+.aspekt-figur[data-motor="umlenkrollen"] .aspekt-scene [id$="pulley_right"] {
+    fill: var(--ur-pulley); stroke: var(--kb-text2); stroke-width: 1.5;
+}
+.aspekt-figur[data-motor="umlenkrollen"] .aspekt-scene [id$="pulley_left_center"],
+.aspekt-figur[data-motor="umlenkrollen"] .aspekt-scene [id$="pulley_right_center"] { fill: var(--kb-text2); }
+.aspekt-figur[data-motor="umlenkrollen"] .aspekt-scene [id$="rope"] {
+    stroke: var(--kb-text); stroke-width: calc(1.5px * var(--kb-lw, 1));
+}
+.aspekt-figur[data-motor="umlenkrollen"] .aspekt-scene [id$="mass_left"],
+.aspekt-figur[data-motor="umlenkrollen"] .aspekt-scene [id$="mass_middle"],
+.aspekt-figur[data-motor="umlenkrollen"] .aspekt-scene [id$="mass_right"] {
+    fill: var(--ur-mass); stroke: var(--kb-text); stroke-width: 1;
+}
+.aspekt-figur[data-motor="umlenkrollen"] .ur-mass-label {
+    fill: var(--kb-surface); font-family: var(--kb-font);
+    font-size: calc(12px * var(--kb-text-scale) * var(--kb-fs));
+}
+
+/* Kraftpfeile: Strichstaerke setzt der Motor als Attribut (render.js PORT 5),
+   die Spitzen sind Marker in Strich-Einheiten. */
+.aspekt-figur[data-motor="umlenkrollen"] .vec-gravity { stroke: var(--at-fg); }
+.aspekt-figur[data-motor="umlenkrollen"] .vec-tension { stroke: var(--at-fs); }
+.aspekt-figur[data-motor="umlenkrollen"] .vec-comp-h  { stroke: var(--ur-ch); }
+.aspekt-figur[data-motor="umlenkrollen"] .vec-comp-v  { stroke: var(--ur-cv); }
+.aspekt-figur[data-motor="umlenkrollen"] [id$="arrowhead-gravity"] polygon { fill: var(--at-fg); }
+.aspekt-figur[data-motor="umlenkrollen"] [id$="arrowhead-tension"] polygon { fill: var(--at-fs); }
+.aspekt-figur[data-motor="umlenkrollen"] [id$="arrowhead-comp-h"] polygon  { fill: var(--ur-ch); }
+.aspekt-figur[data-motor="umlenkrollen"] [id$="arrowhead-comp-v"] polygon  { fill: var(--ur-cv); }
+.aspekt-figur[data-motor="umlenkrollen"] [id$="arrowhead-coords"] polygon  { fill: var(--kb-text2); }
+
+/* Kraft-Beschriftungen (Formelsatz per setTexLabel; die <g class="tex-label
+   …"> erbt die Klassen des Ankers, die Farbe kommt ueber fill). */
+.aspekt-figur[data-motor="umlenkrollen"] .force-label {
+    stroke: none; font-family: var(--kb-font);
+    font-size: calc(13px * var(--kb-text-scale) * var(--kb-fs));
+}
+.aspekt-figur[data-motor="umlenkrollen"] .force-label.lbl-gravity { fill: var(--at-fg); }
+.aspekt-figur[data-motor="umlenkrollen"] .force-label.lbl-tension { fill: var(--at-fs); }
+
+/* Winkel α an m₂ und Koordinatensystem */
+.aspekt-figur[data-motor="umlenkrollen"] .angle-ref {
+    stroke: var(--kb-text3); stroke-width: 1.5; stroke-dasharray: 4 4; fill: none; opacity: .6;
+}
+.aspekt-figur[data-motor="umlenkrollen"] .angle-arc { stroke: var(--kb-text2); stroke-width: 1.8; fill: none; }
+.aspekt-figur[data-motor="umlenkrollen"] .angle-label {
+    stroke: none; fill: var(--kb-text2); font-family: var(--kb-font);
+    font-size: calc(13px * var(--kb-text-scale) * var(--kb-fs));
+}
+.aspekt-figur[data-motor="umlenkrollen"] .coordinate-axis { stroke: var(--kb-text2); stroke-width: 1.5; }
+.aspekt-figur[data-motor="umlenkrollen"] .coordinate-label {
+    stroke: none; fill: var(--kb-text2); font-family: var(--kb-font);
+    font-size: calc(14px * var(--kb-text-scale) * var(--kb-fs));
+}
+
+/* ── Panels: Schalter, Legende, Hinweise ──────────────────────────────────── */
+.aspekt-figur[data-motor="umlenkrollen"] .ur-label-fg { color: var(--at-fg); }
+.aspekt-figur[data-motor="umlenkrollen"] .ur-label-fs { color: var(--at-fs); }
+.aspekt-figur[data-motor="umlenkrollen"] .legend-swatch[data-c="ur-fg"] { background: var(--at-fg); }
+.aspekt-figur[data-motor="umlenkrollen"] .legend-swatch[data-c="ur-fs"] { background: var(--at-fs); }
+.aspekt-figur[data-motor="umlenkrollen"] .legend-swatch[data-c="ur-ch"] { background: var(--ur-ch); }
+.aspekt-figur[data-motor="umlenkrollen"] .legend-swatch[data-c="ur-cv"] { background: var(--ur-cv); }
+.aspekt-figur[data-motor="umlenkrollen"] .ur-hinweis {
+    font-size: calc(11px * var(--kb-text-scale)); color: var(--kb-text3); margin-top: 6px; line-height: 1.5;
+}
+/* Warnung der Sim („Kein statisches Gleichgewicht möglich!"): Sichtbarkeit
+   schaltet der Motor (updateAnalysis), Platz bleibt reserviert. */
+.aspekt-figur[data-motor="umlenkrollen"] .ur-warnung {
+    margin-top: 8px; padding: 6px 8px; border-radius: 6px;
+    font-size: calc(12px * var(--kb-text-scale)); font-weight: 600;
+    color: var(--ur-ch); border: 1px solid var(--ur-ch);
+    background: color-mix(in srgb, var(--ur-ch) 10%, transparent);
+}
+.aspekt-figur[data-motor="umlenkrollen"] .ur-szenen-warnung {
+    position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%);
+    max-width: 80%; padding: 8px 12px; border-radius: 6px; text-align: center;
+    font-size: calc(13px * var(--kb-text-scale)); font-weight: 600;
+    color: var(--ur-ch); border: 1px solid var(--ur-ch); background: var(--kb-surface);
+}
+.aspekt-figur[data-motor="umlenkrollen"] .ur-szenen-warnung[hidden] { display: none; }
+.aspekt-figur[data-motor="umlenkrollen"] .ur-formel-note {
+    font-size: calc(11px * var(--kb-text-scale));
+    color: var(--kb-text3); line-height: 1.5; margin-top: 4px;
+}
+.aspekt-figur[data-motor="umlenkrollen"] .ur-formel-note mjx-container { display: inline !important; }
+
+/* ── Layout: EINE Szene, kein Diagramm — einspaltig wie Abb. 1.15 ─────────── */
+.aspekt-figur[data-motor="umlenkrollen"] .aspekt-main-content {
+    display: flex; flex-direction: column; align-items: stretch; min-width: 0;
+    position: relative;
+}
+.aspekt-figur[data-motor="umlenkrollen"] .aspekt-main-content .aspekt-scene {
+    position: relative; padding: 8px; min-width: 0;
+}
+.aspekt-figur[data-motor="umlenkrollen"] .aspekt-svg {
+    display: block; width: 100%; height: auto; max-width: none; max-height: 62vh;
+    margin: 0 auto;
+}
+:root[data-width-mode="schmal"] .aspekt-figur:not(.aspekt-im-overlay)[data-motor="umlenkrollen"] .aspekt-svg {
+    max-height: 46vh;
+}
+.aspekt-figur.aspekt-im-overlay[data-motor="umlenkrollen"] .aspekt-svg { max-height: 72vh; }

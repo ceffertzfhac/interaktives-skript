@@ -5,6 +5,12 @@
      die statische Abbildung bleibt als .nur-druck-Gegenstueck daneben. Ihre
      interaktive Unterschrift erweitert die Quelle nur um Bedien- und
      Diagrammhinweise (v(t) gibt es im Druck nicht) -> P21-7, nichts nachzuziehen.
+     Zweite Aspekt-Figur: Abb. 1.25 Zwei Umlenkrollen und drei Massen
+     (#aspekt-umlenkrollen, Motor src/figures/umlenkrollen/, P12-E2, v1.60.0),
+     ebenfalls mit .nur-druck-Gegenstueck. Unterschrift = v0.13-Text + Bedien-
+     hinweise (nichts nachzuziehen); der Formelblock im Analyse-Panel
+     (Kraeftegleichgewicht, Cosinus-Satz, Dreiecksungleichung) steht im Druck
+     nicht -> P21-A15, entschieden: nachziehen (unnummeriert).
      Abbildungen Abb. 1.21-1.30, Gleichungen 1.2.1-1.2.107, Beispiele 1.2.1-1.2.11,
      eine Zusammenfassung (1.2). KEIN data-figure-/zusammenfassung-offset am h2:
      1.2 folgt luekenlos auf das migrierte 1.1 (Abb. 1.1-1.20, Zusammenfassung 1.1),
@@ -491,7 +497,9 @@
 
     <div class="beispiel" data-title="Zwei Umlenkrollen und drei Massen">
         <p>Eine interessante Situation entsteht, wenn man zwei Umlenkrollen und drei Massen miteinander verbindet, siehe <a class="xref" data-ref-fig="fig-kraftverteilung"></a>. Hierbei sind die Massen \(m_1\) und \(m_3\) außen an den Seilen befestigt, die Masse \(m_2\) hängt in der Mitte zwischen den beiden Umlenkrollen. Wird das Verhältnis der Massen in einem bestimmten Bereich gewählt, so sind alle drei Massen in Ruhe. Im Bild gezeigt ist die Situation mit zwei gleichen Maßen außen und einer größeren Masse in der Mitte. Die Gewichtskraft der mittleren Masse wird durch zwei Seilkräfte kompensiert. Im gezeigten Bild ist die Seilkraft auf der linken Seite des Aufbaus und auf der rechten Seite des Aufbaus gleich groß, da die Massen \(m_1\) und \(m_3\) gleich groß sind. Die Seilkraft auf der linken Seite des Aufbaus ist genauso groß wie die Gewichtskraft der Masse \(m_1\), die Seilkraft auf der rechten Seite des Aufbaus ist genauso groß wie die Gewichtskraft der Masse \(m_3\). Da die Seile in der Mitte von der Masse \(m_2\) schräg zu den Umlenkrollen verlaufen, kann nur die \(y\)-Komponente der Seilkraft die Gewichtskraft der Masse \(m_2\) kompensieren.</p>
-        <figure class="abbildung" id="fig-kraftverteilung">
+        <div class="aspekt-figur nur-bildschirm" id="aspekt-umlenkrollen" data-aspekt="umlenkrollen" data-motor="umlenkrollen" data-title="Zwei Umlenkrollen und drei Massen: Kräftegleichgewicht (interaktiv)" data-figref="fig-kraftverteilung" data-caption="Zwei Umlenkrollen und drei Massen: Drei Massen \(m_1\), \(m_2\) und \(m_3\) sind über zwei Umlenkrollen miteinander verbunden. Wird das Verhältnis der Massen in einem bestimmten Bereich gewählt, so sind alle drei Massen in Ruhe. Im Bild gezeigt ist die Situation mit zwei gleichen Maßen außen und einer größeren Masse in der Mitte. Siehe dazu auch die passende Interaktive Simulation im ILIAS Lernraum unter „Zusatzmaterialien&quot; – „Interaktive Simulationen&quot;. Interaktiv: Die Regler \(m_1\), \(m_2\) und \(m_3\) ändern die drei Massen, \(m_2\) nimmt jeweils die neue Gleichgewichtslage ein. Die Schalter blenden die Gewichtskräfte, die Seilkräfte und die Zerlegung der beiden Seilkräfte an \(m_2\) in \(x\)- und \(y\)-Komponenten ein. Gibt es zu den gewählten Massen kein Gleichgewicht, bleibt die Szene leer, und ein Hinweis nennt den Grund."></div>
+
+        <figure class="abbildung nur-druck" id="fig-kraftverteilung">
             <img class="grafik" style="width:80%" src="bilder/kraftverteilung.png" alt="">
             <figcaption>Zwei Umlenkrollen und drei Massen: Drei Massen \(m_1\), \(m_2\) und \(m_3\) sind über zwei Umlenkrollen miteinander verbunden. Wird das Verhältnis der Massen in einem bestimmten Bereich gewählt, so sind alle drei Massen in Ruhe. Im Bild gezeigt ist die Situation mit zwei gleichen Maßen außen und einer größeren Masse in der Mitte. Siehe dazu auch die passende Interaktive Simulation im ILIAS Lernraum unter „Zusatzmaterialien" – „Interaktive Simulationen".</figcaption>
         </figure>
