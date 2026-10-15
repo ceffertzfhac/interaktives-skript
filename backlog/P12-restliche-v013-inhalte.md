@@ -258,7 +258,11 @@ pro Figur anhand Runbook-Vorlagenhierarchie [[feedback-vorlagen-hierarchie]].*
   Marker-Prefix, Breiten (97/98/86 %), CVD (`cvd_check` grün), DOM-Harness
   vorher/nachher identisch, Physik von Hand (α = 41,8°, ΣF = 0), Browser-Raster
   100 Massenkombinationen ohne Überlappung/Überstand, Warnung bei fehlendem
-  Gleichgewicht, Lupe. **Sicht (hell/dunkel) durch den Nutzer offen.**
+  Gleichgewicht, Lupe. Sicht per Screenshot (hell/dunkel/Lupe, v1.60.1):
+  haarfeine Pfeile behoben (globale `line { stroke-width: 1px }` schlug das
+  Attribut), Standardhöhe 500 → 390. **Rest:** im asymmetrischen Fall kann
+  ein α-Label auf einer Pfeilspitze sitzen (Kollisionsauflösung der Sim kennt
+  nur Labels und Massen, keine Pfeile) — optisch, offen.
   **Offen:** `atwood_energy` für das Beispiel in 1.3 (wäre eine NEUE Abbildung
   → verschiebt die Nummern, wenn nicht auch im Druck; Nutzer: „später, eigener
   Schritt").

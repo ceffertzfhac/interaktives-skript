@@ -12,7 +12,8 @@
 //  2. VIEW_*: die Standardansicht ist ein Ausschnitt der Sim-Buehne (900×500).
 //     Die Sim laesst links und rechts der Rollen je ~200 px leer stehen; in
 //     der Lesespalte kostet das die halbe Figurenbreite. Der Ausschnitt reicht
-//     so weit, dass die Startkonfiguration samt Beschriftung hineinpasst —
+//     (Breite UND Hoehe) so weit, dass die Startkonfiguration samt
+//     Beschriftung hineinpasst —
 //     was darueber hinausragt, holt fitViewBox() wie in der Sim durch
 //     Herauszoomen herein.
 
@@ -40,7 +41,7 @@ export const ROPE_LEN_CM = 50
 // PORT 2: Standardansicht (viewBox), y oben bei 0 verankert wie in der Sim.
 export const VIEW_X = 110
 export const VIEW_W = 680
-export const VIEW_H = SVG_H
+export const VIEW_H = 390   // Sim: 500 — unter der Startkonfiguration blieb ein Viertel leer
 
 // ── Auto-Zoom (viewBox paßt sich an, sobald Inhalt den Rand erreicht) ─────────
 export const AUTOZOOM_MARGIN = 16      // Rand-Puffer in SVG-Einheiten

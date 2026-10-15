@@ -24,8 +24,9 @@
 //     Analyse-Panel.
 //  5. Strichstaerke der Vektoren und Abstaende der Beschriftung x1,5 — die
 //     Aspekt-Figuren zeichnen Kernsim und Schrift 1,5-fach (--kb-lw/--kb-fs,
-//     aspekt_kreisbahn.css); mit den Sim-Werten standen die 1,5-fach grossen
-//     Formeln auf den Pfeilen.
+//     aspekt_kreisbahn.css); mit den Sim-Abstaenden standen die grossen
+//     Formeln auf den Pfeilen. Die Strichstaerke steht als INLINE-Stil, s.
+//     createForceVector().
 //  6. Kein Hintergrundraster (Sim-Schalter, in der Figur nicht vorhanden).
 //  7. Auto-Zoom aus der ui.js der Sim als fitViewBox(): springt statt zu
 //     tweenen (die Figur zeichnet bei jedem Reglerschritt neu, ein Tween liefe
@@ -118,9 +119,13 @@ function createForceVector(x1, y1, x2, y2, type, dashed = false) {
   if (!end) { line.setAttribute('x2', x2); line.setAttribute('y2', y2); line.setAttribute('display', 'none') }
   else { line.setAttribute('x2', end.x2); line.setAttribute('y2', end.y2) }
   line.setAttribute('class', `vec ${VEC_CLASS[type]}`)
-  line.setAttribute('stroke-width', sw)
+  // Inline-Stil statt Attribut: styles.css setzt global line { stroke-width:
+  // 1px } und schlaegt damit jedes Praesentationsattribut — die Pfeile waren
+  // haarfein, und weil der Marker in Strich-Einheiten skaliert, war die
+  // Spitze 5 px lang, der Schaft aber um 5·sw gekuerzt (Luecke vor der Spitze).
+  line.style.strokeWidth = String(sw)
   line.setAttribute('marker-end', markerUrl(type))   // PORT 2
-  if (dashed) line.setAttribute('stroke-dasharray', `${5 * 1.5} ${5 * 1.5}`)
+  if (dashed) line.setAttribute('stroke-dasharray', '8 6')
   return line
 }
 
