@@ -374,11 +374,8 @@ Voreinstellung angelegt.
   zusammengenommen ergeben sie eine.}
   ```
 
-  **Vor dem Einsetzen einmal hinsehen:** ob die gedruckte Abbildung wirklich
-  $x(t)$ oben und $y(t)$ unten zeigt, ist an der Bilddatei
-  (`kreisbewegung_1.png`) zu prüfen — der Teilsatz „oben $x(t)$, unten $y(t)$"
-  beschreibt die interaktive Figur und wird nur übernommen, wenn die statische
-  dieselbe Reihenfolge hat; sonst entfällt er oder wird gedreht.
+  **Geprüft 2026-10-15** (Bild mit Nutzerfreigabe angesehen): `kreisbewegung_1.png`
+  zeigt oben $x(t)$, unten $y(t)$ — der Teilsatz wird unverändert übernommen.
 
 - **Was NICHT nachgezogen wird** (Sonderregel Bildunterschriften): der Satz
   „Interaktiv: der Zeit-Regler …" samt Regler-Hinweisen. Auf Papier gibt es
@@ -451,6 +448,8 @@ Voreinstellung angelegt.
    veröffentlicht ist. Das ist dieselbe Frage für **jede** Stelle, an der v0.13
    auf ILIAS-Animationen verweist — sie sollte einmal grundsätzlich entschieden
    werden, nicht pro Abbildung.
+   **Entschieden 2026-10-15 (Nutzer): beide nennen** — interaktives Skript und
+   ILIAS. Umsetzung für alle sechs Stellen gemeinsam in **P21-A16**.
 - **Was NICHT nachgezogen wird:** die Regler-Hinweise und die Aufforderung
   „Ziehen Sie \(\Delta t\) gegen null" — auf Papier gibt es nichts zu ziehen.
 - **Nummern:** **keine.** Statische Abbildung bleibt an Ort und Stelle
@@ -588,6 +587,55 @@ Voreinstellung angelegt.
   auf Papier ohne Gegenstand.
 - **Nummern:** **keine.** Alle vier Formeln unnummeriert; die statische
   Abbildung bleibt (`.nur-druck`), `dom_harness.mjs` vorher/nachher identisch.
+
+#### P21-A16 · ILIAS-Verweise: interaktives Skript und ILIAS nennen
+
+- **Status:** **entschieden 2026-10-15: nachziehen** (Nutzerentscheidung
+  „beide nennen"). Umsetzung offen → P21-9. Im WIP umgesetzt am selben Tag
+  (v1.61.1).
+- **Was anders ist:** v0.13 verweist an sechs Stellen nur auf Animationen im
+  ILIAS-Lernraum (vier davon mit dem Tippfehler „Zusatzmaterialieren",
+  `QUELLEN_FEHLER.md`). Jetzt nennen beide Fassungen zuerst das interaktive
+  Skript, dann ILIAS. **Medienbedingter Unterschied:** das Druckskript nennt
+  Adresse und Abschnitt; das WIP sagt in Fließtext und Fußnoten „in diesem
+  Skript direkt im Text", in den `.nur-druck`-Unterschriften nennt es wie der
+  Druck Adresse und Abschnitt. Die ILIAS-Pfade bleiben, wie sie sind (nur der
+  Tippfehler fällt). Das Vorwort (`pskript_preface_v1_gmni.tex`, zwei
+  ILIAS-Sätze zu Videos und Animationen allgemein) ist nicht betroffen — im WIP
+  noch nicht migriert (P12-D1); bei der Migration dieselbe Regel anwenden.
+- **Nach dem Neubau prüfen:** `\url` steht hier in Fußnoten innerhalb von
+  Kastentiteln und in `\caption` (bewegliche Argumente). Die Adresse enthält
+  kein `#`, `%` oder `~` und geht deshalb in der Regel durch; meldet LaTeX
+  einen Fehler, `\protect\url{…}` verwenden.
+- **Nummern:** **keine.**
+
+1. `pskript_mech_kinematik_gmni_v4.tex`, `\brbspe{Freier Fall und senkrechter Wurf\footnote{…}}` — Fußnote ersetzen durch:
+   ```latex
+   \footnote{Interaktive Figuren zum freien Fall und senkrechten Wurf finden Sie im interaktiven Skript (\url{https://ceffertzfhac.github.io/interaktives-skript/}, Abschnitt~1.1.7), eine ausführliche Animation außerdem im ILIAS Lernraum unter \emph{Zusatzmaterialien - Interaktive Animationen zur Physik am FB 8}.}
+   ```
+2. dieselbe Datei, `\bbsp{Feder-Masse-Pendel\footnote{…}}` (vor `\label{bbsp_feder_masse_pendel}`) — Fußnote ersetzen durch:
+   ```latex
+   \footnote{Eine interaktive Figur hierzu finden Sie im interaktiven Skript (\url{https://ceffertzfhac.github.io/interaktives-skript/}, Abschnitt~1.1.7), eine ausführliche Animation außerdem im ILIAS Lernraum unter \emph{Zusatzmaterialien - Interaktive Animationen zur Physik am FB 8}.}
+   ```
+3. dieselbe Datei, `\bbspe{Schräger Wurf und Kreisbewegung\footnote{…}}` — Fußnote ersetzen durch:
+   ```latex
+   \footnote{Interaktive Figuren hierzu finden Sie im interaktiven Skript (\url{https://ceffertzfhac.github.io/interaktives-skript/}, Abschnitt~1.1.7), ausführliche Animationen außerdem im ILIAS Lernraum unter \emph{Zusatzmaterialien - Interaktive Animationen zur Physik am FB 8}.}
+   ```
+4. dieselbe Datei, `\caption` vor `\label{fig:geschwindigmomentandurchschnitt}` — den letzten Satz
+   `Eine interaktive Animation hierzu finden Sie im ILIAS Lernraum unter \emph{Zusatzmaterialieren - Interaktive Animationen zur Physik am FB 8}` ersetzen durch:
+   ```latex
+   Eine interaktive Fassung finden Sie im interaktiven Skript (\url{https://ceffertzfhac.github.io/interaktives-skript/}, Abschnitt~1.1.10), eine ausführliche Animation außerdem im ILIAS Lernraum unter \emph{Zusatzmaterialien - Interaktive Animationen zur Physik am FB 8}.
+   ```
+5. `pskript_mech_dyn_kraft_impuls_gmni_v3.tex`, `\caption` vor `\label{fig_zwei_umlenkrollen}` — den letzten Satz
+   `Siehe dazu auch die passende Interaktive Simulation im ILIAS Lernraum unter \glqq Zusatzmaterialien\grqq~ - \glqq Interaktive Simulationen\grqq.` ersetzen durch:
+   ```latex
+   Eine interaktive Fassung finden Sie im interaktiven Skript (\url{https://ceffertzfhac.github.io/interaktives-skript/}, Abschnitt~1.2.7), eine ausführliche Simulation außerdem im ILIAS Lernraum unter \glqq Zusatzmaterialien\grqq~ - \glqq Interaktive Simulationen\grqq.
+   ```
+6. `pskript_mech_kin_dreh_und_kreis_v1.tex`, erster Absatz („Damit Sie die folgenden Ausführungen gut nachvollziehen können, …") —
+   `gibt es eine sehr ausführliche ,,Interaktive Animation'' im ILIAS` ersetzen durch:
+   ```latex
+   gibt es interaktive Figuren im interaktiven Skript (\url{https://ceffertzfhac.github.io/interaktives-skript/}, Abschnitt~1.4) und eine sehr ausführliche ,,Interaktive Animation'' im ILIAS
+   ```
 
 ---
 
@@ -732,7 +780,8 @@ des Fragments.
   - **Ersetzen:** `\small\textcolor{skizzegrau}{$\to$ Kap.~\ref{chap_mechanik} bzw. Kap.~\ref{chap_schwingungen}}`
     **durch** `\small\textcolor{skizzegrau}{$\to$ Kap.~\ref{chap_mechanik} bzw. Abschn.\,\ref{sec_sw_schwingungen}}`
     (Schreibweise wie die übrigen Abschnittsverweise der Bäume).
-  - **Alternative**, falls „Kap. 3" gemeint war: `\label{chap_schwingungen}` aus
+  - **Entschieden 2026-10-15 (Nutzer): Abschnitt 3.1** — die Alternative unten entfällt.
+  - *(verworfen)* **Alternative**, falls „Kap. 3" gemeint war: `\label{chap_schwingungen}` aus
     `pskript_sw_schwingungen.tex` entfernen und hinter `\chapter{Schwingungen und Wellen}`
     im Master setzen — dann im WIP den Link auf `p-3-0` mit `data-ref-form="kap"` umstellen.
   - Nummernneutral. Nach dem Neubau prüfen: Baum A.1 zeigt „→ Kap. 1 bzw. Abschn. 3.1".
@@ -755,5 +804,11 @@ des Fragments.
   und Zieldatei: Register **P21-A15**. Nummernneutral (alles unnummeriert).
   Nach dem Neubau prüfen: Beispielbox „Zwei Umlenkrollen und drei Massen"
   endet mit den vier Formeln, die Gleichungsnummern 1.2.x sind unverändert.
+
+- [ ] **P21-9 ILIAS-Verweise: interaktives Skript und ILIAS nennen** —
+  **eingetragen 2026-10-15** (Nutzerentscheidung „beide nennen"). Sechs
+  Stellen in drei Dateien, Wortlaut im Register **P21-A16**. Nummernneutral.
+  Nach dem Neubau prüfen: Log ohne Fehler an den sechs `\url`, Fußnoten und
+  Unterschriften wie angegeben.
 
 ---
