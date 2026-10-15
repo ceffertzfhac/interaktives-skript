@@ -346,7 +346,7 @@ Voreinstellung angelegt.
 
 #### P21-A9 · Erklärender Zusatz in der Unterschrift von Abb. 1.10
 
-- **Status:** **offen — entstanden 2026-09-14** beim Bau der interaktiven Figur
+- **Status:** **erledigt 2026-10-15** druckseitig (`da24e5f`) · *vorher:* **offen — entstanden 2026-09-14** beim Bau der interaktiven Figur
   zu Abb. 1.10 (P17-2, WIP `b14f750`, v1.50.0). Entscheidung steht schon fest:
   **nachziehen** (Grundsatzregel „didaktischer Zusatz", P21-1).
 - **Zieldatei:** `Input/v0.13/pskript_mech_kinematik_gmni_v4.tex`, Abschnitt 1.1.
@@ -387,7 +387,7 @@ Voreinstellung angelegt.
 
 #### P21-A10 · Erklärender Zusatz in der Unterschrift von Abb. 1.14
 
-- **Status:** **offen — entstanden 2026-09-14** beim Bau der interaktiven Figur
+- **Status:** **erledigt 2026-10-15** druckseitig (`da24e5f`) · *vorher:* **offen — entstanden 2026-09-14** beim Bau der interaktiven Figur
   zu Abb. 1.14 (P16-7, WIP `033f2d3`, v1.52.0). Entscheidung steht fest:
   **nachziehen** (Grundsatzregel „didaktischer Zusatz").
 - **Zieldatei:** `Input/v0.13/pskript_mech_kinematik_gmni_v4.tex`.
@@ -420,7 +420,7 @@ Voreinstellung angelegt.
 
 #### P21-A11 · Unterschrift von Abb. 1.15: ILIAS-Verweis und Zuspitzung
 
-- **Status:** **offen — entstanden 2026-09-14** beim Bau der interaktiven Figur
+- **Status:** **erledigt 2026-10-15** druckseitig (`da24e5f`; ILIAS-Satz in `5aa9885`, Tippfehler in `bf2de76`) · *vorher:* **offen — entstanden 2026-09-14** beim Bau der interaktiven Figur
   zu Abb. 1.15 (P17-1, WIP `263c105`, v1.53.0). Zwei Punkte, einer davon
   **entscheidungsbedürftig**.
 - **Zieldatei:** `Input/v0.13/pskript_mech_kinematik_gmni_v4.tex`, die `figure`
@@ -457,7 +457,7 @@ Voreinstellung angelegt.
 
 #### P21-A12 · Unterschrift von Abb. 1.19: Pfeil-Satz und korrigierte Formel
 
-- **Status:** **entschieden: bewusst — nichts nachzuziehen** (bis auf den
+- **Status:** **erledigt 2026-10-15** druckseitig (Quellfehler in `bf2de76`) · *vorher:* **entschieden: bewusst — nichts nachzuziehen** (bis auf den
   Quellfehler, s. u.). Entstanden 2026-09-26 beim Bau der interaktiven Figur
   zu Abb. 1.19 (P16-5, WIP `c15b70a`, v1.54.0).
 - **Zieldatei:** `Input/v0.13/pskript_mech_kinematik_gmni_v4.tex`, die
@@ -485,7 +485,7 @@ Voreinstellung angelegt.
 
 #### P21-A13 · Unterschrift von Abb. 1.18: ein Bild statt zwei
 
-- **Status:** **entschieden: bewusst — nichts nachzuziehen** (bis auf die
+- **Status:** **erledigt 2026-10-15** druckseitig (Quellfehler in `bf2de76` und `c24854d`) · *vorher:* **entschieden: bewusst — nichts nachzuziehen** (bis auf die
   Quellfehler, s. u.). Entstanden 2026-09-26 beim Bau der interaktiven Figur
   zu Abb. 1.18 (P16-8, WIP `54b374a`, v1.55.0).
 - **Zieldatei:** `Input/v0.13/pskript_mech_kinematik_gmni_v4.tex`, die
@@ -516,7 +516,7 @@ Voreinstellung angelegt.
 
 #### P21-A14 · Unterschrift von Abb. 1.20: Komponentenpfeile
 
-- **Status:** **entschieden: bewusst — nichts nachzuziehen** (bis auf den
+- **Status:** **erledigt 2026-10-15** druckseitig (Quellfehler in `bf2de76`) · *vorher:* **entschieden: bewusst — nichts nachzuziehen** (bis auf den
   Quellfehler, s. u.). Entstanden 2026-09-26 beim Bau der interaktiven Figur
   zu Abb. 1.20 (P16-9, WIP `939d2f7`, v1.56.0).
 - **Zieldatei:** `Input/v0.13/pskript_mech_kinematik_gmni_v4.tex`, die
@@ -539,7 +539,7 @@ Voreinstellung angelegt.
 
 #### P21-A15 · Abb. 1.25 (zwei Umlenkrollen, drei Massen): Gleichgewichtsformeln
 
-- **Status:** **entschieden: nachziehen** (Grundsatzregel A3(b): zusätzliche
+- **Status:** **erledigt 2026-10-15** druckseitig (`da24e5f`) · *vorher:* **entschieden: nachziehen** (Grundsatzregel A3(b): zusätzliche
   Gleichungen unnummeriert ins Druckskript). Entstanden 2026-10-15 beim Bau der
   interaktiven Figur `#aspekt-umlenkrollen` (P12-E2, v1.60.0), HTML:
   `chapters/ch_01_02_dynamik_impuls_kraft.html`, Beispielbox „Zwei Umlenkrollen
@@ -590,7 +590,7 @@ Voreinstellung angelegt.
 
 #### P21-A16 · ILIAS-Verweise: interaktives Skript und ILIAS nennen
 
-- **Status:** **entschieden 2026-10-15: nachziehen** (Nutzerentscheidung
+- **Status:** **erledigt 2026-10-15** druckseitig (`5aa9885`) · *vorher:* **entschieden 2026-10-15: nachziehen** (Nutzerentscheidung
   „beide nennen"). Umsetzung offen → P21-9. Im WIP umgesetzt am selben Tag
   (v1.61.1).
 - **Was anders ist:** v0.13 verweist an sechs Stellen nur auf Animationen im
@@ -640,7 +640,7 @@ Voreinstellung angelegt.
 
 #### P21-A17 · Freigegebene Tippfehler der Vorlage (QUELLEN_FEHLER, Typ T)
 
-- **Status:** **entschieden 2026-10-15: nachziehen** (Nutzerfreigabe „Tippfehler
+- **Status:** **erledigt 2026-10-15** druckseitig (`bf2de76`, dazu 14 im WIP früher korrigierte Fälle) · *vorher:* **entschieden 2026-10-15: nachziehen** (Nutzerfreigabe „Tippfehler
   frei, Sprache einzeln"). Im WIP korrigiert in v1.61.2. Umsetzung im Druck
   offen → P21-10. Die Sprach-/Ausdrucksfälle (Typ S) sind **nicht** enthalten —
   sie werden einzeln entschieden.
@@ -706,7 +706,7 @@ Voreinstellung angelegt.
 
 #### P21-A18 · Freigegebene Sprachfälle der Vorlage (QUELLEN_FEHLER, Typ S)
 
-- **Status:** **entschieden 2026-10-15: nachziehen** — 16 der 17 Sprach- und
+- **Status:** **erledigt 2026-10-15** druckseitig (`ebbada7`) · *vorher:* **entschieden 2026-10-15: nachziehen** — 16 der 17 Sprach- und
   Ausdrucksfälle vom Nutzer einzeln freigegeben, im WIP korrigiert in v1.61.3.
   Umsetzung im Druck offen → P21-11. **Nicht** freigegeben und deshalb in
   beiden Fassungen unverändert: 3.1 Nr. 5 (Satzbau „Es handelt sich also, das
@@ -873,7 +873,7 @@ des Fragments.
   Buchstaben-Präfix filtern. Sieben Abschnitte darin sind mit rotem
   „[TODO …]" markiert — noch nicht ausformuliert, mit dem Autor zu klären.
 
-- [ ] **P21-6 Anhang A, Baum A.1: „Kap. 3.1" → „Abschn. 3.1"** — **eingetragen
+- [x] **P21-6 Anhang A, Baum A.1: „Kap. 3.1" → „Abschn. 3.1"** — **eingetragen **Erledigt 2026-10-15** (`da24e5f`).
   2026-10-14** bei der Übernahme von Anhang A ins WIP (P26-4); Quellfehler
   Anhang A Nr. 5 in `InteraktivesSkript_WIP/QUELLEN_FEHLER.md`.
   - **Zieldatei:** `Input/v0.13/pskript_anhang_loesungsstrategie_v1.tex`
@@ -900,21 +900,32 @@ des Fragments.
   entfallen im Druck, und das v(t)-Diagramm hat die gedruckte Abb. 1.24 nicht —
   der Satz dazu hätte dort keinen Gegenstand. Daher direkt abgehakt.
 
-- [ ] **P21-8 Abb. 1.25 (Umlenkrollen) — Gleichgewichtsformeln nachziehen** —
+- [x] **P21-8 Abb. 1.25 (Umlenkrollen) — Gleichgewichtsformeln nachziehen** —
   **eingetragen 2026-10-15** (P12-E2, `#aspekt-umlenkrollen`). Wortlaut, Stelle
   und Zieldatei: Register **P21-A15**. Nummernneutral (alles unnummeriert).
   Nach dem Neubau prüfen: Beispielbox „Zwei Umlenkrollen und drei Massen"
   endet mit den vier Formeln, die Gleichungsnummern 1.2.x sind unverändert.
 
-- [ ] **P21-11 Freigegebene Sprachfälle (16 Einträge) im Druckskript korrigieren** —
+- [x] **P21-11 Freigegebene Sprachfälle (16 Einträge) im Druckskript korrigieren** —
   **eingetragen 2026-10-15** (Nutzerfreigabe je Fall). Liste: Register
   **P21-A18**. Nummernneutral.
+- [x] **P21-12 Angleichung 2026-10-15 im LaTeX-Repo** — **erledigt**, Weg A
+  (Nutzerfreigabe, aufgebaut auf `e764b98`): `da24e5f` (A9–A11, A15, P21-6),
+  `5aa9885` (A16), `bf2de76` (A17 + 14 im WIP früher korrigierte Fälle + die
+  Quellfehler aus A12/A13), `ebbada7` (A18), `377c7a9` (Neubau), `c24854d`
+  (Nachtrag „von der Wahl", Neubau). Alle Textkorrekturen in `CORRECTIONS.md`
+  des Quell-Repos. **Gegenprüfung** gegen den Bau von `e764b98`: alle 252
+  `\label` mit derselben Nummer, 939 Gleichungsnummern, 90
+  Abbildungsunterschriften, 148 Kästen — nummernneutral; 451 statt 449 Seiten,
+  0 Fehler, keine undefinierten Verweise, zusätzlich nur zwei harmlose
+  Float-Meldungen. Im WIP die statischen Unterschriften von Abb. 1.18–1.20
+  angeglichen (v1.61.4). **Nicht gepusht** (Quell-Repo `ahead 7`).
 
-- [ ] **P21-10 Freigegebene Tippfehler (47 Einträge) im Druckskript korrigieren** —
+- [x] **P21-10 Freigegebene Tippfehler (47 Einträge) im Druckskript korrigieren** —
   **eingetragen 2026-10-15** (Nutzerfreigabe). Liste mit Datei, Stelle und
   richtiger Form: Register **P21-A17**. Nummernneutral.
 
-- [ ] **P21-9 ILIAS-Verweise: interaktives Skript und ILIAS nennen** —
+- [x] **P21-9 ILIAS-Verweise: interaktives Skript und ILIAS nennen** —
   **eingetragen 2026-10-15** (Nutzerentscheidung „beide nennen"). Sechs
   Stellen in drei Dateien, Wortlaut im Register **P21-A16**. Nummernneutral.
   Nach dem Neubau prüfen: Log ohne Fehler an den sechs `\url`, Fußnoten und

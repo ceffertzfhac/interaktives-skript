@@ -32,7 +32,7 @@ gegen eine veraltete Vorlage, ohne es zu merken.
 |---|---|---|
 | WIP **inhaltlich nachgezogen bis** | `1c64edd` | 14.09.2026 |
 | WIP **vollständig verifiziert gegen** | `1c64edd` | 14.09.2026 |
-| Quelle **aktuell** | `1c64edd` | 14.09.2026 |
+| Quelle **aktuell** | `c24854d` | 15.10.2026 |
 
 ```
 ANKER_VERIFIZIERT=1c64edd
@@ -59,6 +59,15 @@ nachgezogen wurde:
 | `6c3b90f`…`541c997`, `bdb4229` | AP1–AP6 und zwei Quellfehler | **kein WIP-Anteil** — das WIP ist dort die Quelle (P21) |
 | `e5afc53` | fünf fehlende Bilder ins Quell-Repo | **kein WIP-Anteil** — alle vier Abbildungen liegen im WIP bereits, das Logo hat es eigenständig (`d2db3fb`) |
 | `65c798d`, `8b1ac66`, `830dcf9` | Neubauten des PDF | kein Inhalt — aber neue Verifikationsgrundlage (421 Seiten) |
+
+Dritte Runde (15.10.2026, Gegenrichtung WIP → Druck, **lokal, noch nicht
+gepusht**): `da24e5f`, `5aa9885`, `bf2de76`, `ebbada7`, `377c7a9`, `c24854d`
+ziehen P21-A9…A18 und P21-6 druckseitig nach (Einzelheiten: P21-12). **Kein
+WIP-Anteil** — das WIP ist dort die Quelle. Die Anker oben bleiben deshalb
+stehen, bis P26-5 (Kastenstandard aus `e764b98`) entschieden ist; danach beide
+auf den dann aktuellen Stand setzen. Bis dahin meldet
+`.claude/skills/_lib/quelle_pruefen.sh` die Commits seit `1c64edd` als „nicht
+nachgezogen“ — inhaltlich sind sie es.
 
 Der Arbeitsvorrat dieser Richtung steht in
 `backlog/P26-quelle-nach-wip-nachziehen.md`.
