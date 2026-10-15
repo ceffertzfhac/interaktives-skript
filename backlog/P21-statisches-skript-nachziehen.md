@@ -703,6 +703,41 @@ Voreinstellung angelegt.
 | 3.2 Nr. 1 | `pskript_sw_wellen.tex` | „wird dieser **Abschitt** zunächst ausgelassen" | Abschnitt |
 | Anhang Nr. 3 | `pskript_anhang_loesungsstrategie_v1.tex` | „sollten Sie sich darüber **gedanken** machen" | Gedanken |
 
+
+#### P21-A18 · Freigegebene Sprachfälle der Vorlage (QUELLEN_FEHLER, Typ S)
+
+- **Status:** **entschieden 2026-10-15: nachziehen** — 16 der 17 Sprach- und
+  Ausdrucksfälle vom Nutzer einzeln freigegeben, im WIP korrigiert in v1.61.3.
+  Umsetzung im Druck offen → P21-11. **Nicht** freigegeben und deshalb in
+  beiden Fassungen unverändert: 3.1 Nr. 5 (Satzbau „Es handelt sich also, das
+  sieht man …, um eine Rückstellkraft").
+- **Was zu tun ist:** wie bei A17 — an der Stelle die rechte Spalte einsetzen.
+  Die beiden Unterschriften in 1.2 (Kiste auf schiefer Ebene) heißen danach
+  „Abbildung zum Rechenbeispiel: …" und „Abbildung zur Lösung des
+  Rechenbeispiels: …", wie in 1.3 schon (Quell-Commit `2e6b8b7`).
+  Kapitel 0 Nr. 7: im `.tex` steht `,,f(x) sei gleich'' b''` — richtig ist
+  `,,f(x) sei gleich b''`.
+- **Nummern:** **keine.**
+
+| Register | Quelldatei | Stelle | richtig |
+|---|---|---|---|
+| 0 Nr. 7 | `Input/v0.13/pskript_grundlagen_gmni_v2.tex` | „… liest sich als `,,f(x) sei gleich'' b''`." | „f(x) sei gleich b" |
+| 1.2 Nr. 1 | `pskript_mech_dyn_kraft_impuls_gmni_v3.tex` | „Das **heisst**, dass das Seil …" | heißt |
+| 1.2 Nr. 2 | `pskript_mech_dyn_kraft_impuls_gmni_v3.tex` | Bildunterschrift „Abbildung zum **Beispiel**: Kiste auf einer schiefen Ebene mit Reibung" | „Abbildung zum **Rechenbeispiel**: …" |
+| 1.2 Nr. 3 | `pskript_mech_dyn_kraft_impuls_gmni_v3.tex` | Bildunterschrift „Abbildung **zum Lösung des Beispiels**: Kiste auf einer schiefen Ebene mit Reibung, mit eingezeichneten Kräften …" | „Abbildung **zur Lösung des Rechenbeispiels**: …" |
+| 1.3 Nr. 1 | `pskript_mech_dyn_energie_arbeit_gmni_v3.tex` | „**Konservativ heisst** so viel wie …" | heißt |
+| 1.5 Nr. 1 | `pskript_mech_dyn_drehung_und_rotation_v1.tex` | „den starren Körper **physiklaisch** beschreiben" | physikalisch |
+| 1.5 Nr. 4 | `pskript_mech_dyn_drehung_und_rotation_v1.tex` | „das Volumenintegral **heisst** unter anderem" | heißt |
+| 2.0 Nr. 3 | `pskript_em_einleitung_und_motivation.tex` | „von großer **Bedeuten**" | Bedeutung |
+| 2.2 Nr. 4 | `pskript_em_elektrostatik.tex` | „**Vektorell** gilt:" | Vektoriell |
+| 2.2 Nr. 7 | `pskript_em_elektrostatik.tex` | „… befindet, **heisst** \point{Kondensator}" | heißt |
+| 2.2 Nr. 8 | `pskript_em_elektrostatik.tex` | „anderererseits: **wieviel** Potentialdifferenz" | wie viel |
+| 3.0 Nr. 4 | `pskript_sw_einleitung_und_motivation.tex` | „ist jedoch nur **ein einzige** Beispiel" | ein einziges |
+| 3.1 Nr. 6 | `pskript_sw_schwingungen.tex` | „Es handelt sich also **bei Schwingung** des Fadenpendels" | bei der Schwingung |
+| Anhang Nr. 1 | `pskript_anhang_loesungsstrategie_v1.tex` | „wieviel signifikante Stellen" | wie viele signifikante Stellen |
+| Anhang Nr. 2 | `pskript_anhang_loesungsstrategie_v1.tex` | „ob **eine** Vektor oder ein Skalar" | ein Vektor |
+| Anhang Nr. 4 | `pskript_anhang_loesungsstrategie_v1.tex` | „muss noch \(m\cdot d^2\) **zu vorher** ermittelten Massenträgheitsmoment addiert werden" | zum vorher ermittelten |
+
 ---
 
 ### Medienbedingte Unterschiede (dokumentiert, nichts nachzuziehen)
@@ -870,6 +905,10 @@ des Fragments.
   und Zieldatei: Register **P21-A15**. Nummernneutral (alles unnummeriert).
   Nach dem Neubau prüfen: Beispielbox „Zwei Umlenkrollen und drei Massen"
   endet mit den vier Formeln, die Gleichungsnummern 1.2.x sind unverändert.
+
+- [ ] **P21-11 Freigegebene Sprachfälle (16 Einträge) im Druckskript korrigieren** —
+  **eingetragen 2026-10-15** (Nutzerfreigabe je Fall). Liste: Register
+  **P21-A18**. Nummernneutral.
 
 - [ ] **P21-10 Freigegebene Tippfehler (47 Einträge) im Druckskript korrigieren** —
   **eingetragen 2026-10-15** (Nutzerfreigabe). Liste mit Datei, Stelle und

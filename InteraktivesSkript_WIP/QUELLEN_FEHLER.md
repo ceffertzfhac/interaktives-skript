@@ -68,7 +68,7 @@ WIP: `InteraktivesSkript_WIP/chapters/ch_00_grundlagen.html`
 | 4 | T | § Dichten | Formel-Label: `\text{**Volumenmassedichte**}` | „Volumenmassedichte" („n" in „massen" fehlt) | Volumenmassendichte | korrigiert (Freigabe Tippfehler 2026-10-15, v1.61.2; Druck: P21-A17) |
 | 5 | T | § Dichten | „Während die **Volumenmassedichte** eine universelle …" | wie Nr. 4, im Fließtext | Volumenmassendichte | korrigiert (Freigabe Tippfehler 2026-10-15, v1.61.2; Druck: P21-A17) |
 | 6 | T | § Das Gleichzeitszeichen mit Ausrufezeichen | `\subsection*{Das **Gleichzeitszeichen** mit Ausrufezeichen}` | „Gleichzeitszeichen" („heit" → „zeit") | Gleichheitszeichen | korrigiert (Freigabe Tippfehler 2026-10-15, v1.61.2; Druck: P21-A17) |
-| 7 | S | § Das Gleichzeitszeichen mit Ausrufezeichen | „… liest sich als `,,f(x) sei gleich'' b''`." | Schluss-Anführungszeichen sitzt zu früh (nach „gleich"), danach ein verwaistes `b''` — die Lesart „f(x) sei gleich b" wird zerstückelt | „f(x) sei gleich b" | erhalten |
+| 7 | S | § Das Gleichzeitszeichen mit Ausrufezeichen | „… liest sich als `,,f(x) sei gleich'' b''`." | Schluss-Anführungszeichen sitzt zu früh (nach „gleich"), danach ein verwaistes `b''` — die Lesart „f(x) sei gleich b" wird zerstückelt | „f(x) sei gleich b" | korrigiert (Freigabe Sprachfälle 2026-10-15, v1.61.3; Druck: P21-A18) |
 | 8 | T | § Weitere mathematische Grundlagen | „\item **Trignonometrische** Funktionen und ihre Eigenschaften" | „Trignonometrische" (zusätzliches „n") | Trigonometrische | korrigiert (Freigabe Tippfehler 2026-10-15, v1.61.2; Druck: P21-A17) |
 
 Nr. 4/5 sind dieselbe Wurzel (Formel-Label Z. 390 + Fließtext Z. 420). Nr. 7 ist
@@ -108,9 +108,9 @@ Quelle: `pskript_mech_dyn_kraft_impuls_gmni_v3.tex` · WIP: `ch_01_02_dynamik_im
 
 | # | Art | Quelle (Abschnitt) | Stelle | Befund | Korrekt | WIP |
 |---|-----|----------------|--------|--------|---------|-----|
-| 1 | S | § Die Seilkraft | „Das **heisst**, dass das Seil …" | „ss" statt „ß" | heißt | erhalten |
-| 2 | S | § Kiste auf schiefer Ebene mit Reibung | Bildunterschrift „Abbildung zum **Beispiel**: Kiste auf einer schiefen Ebene mit Reibung" | Der Kasten ist seit der Aufteilung D5 (Quell-Commit 1aceec7) ein `\brbsp`, wird also als „Rechenbeispiel" gesetzt; das Wort in der Unterschrift hat die Quelle nur in `pskript_mech_dyn_energie_arbeit_gmni_v3.tex` nachgezogen (Commit 2e6b8b7), hier nicht. | „Abbildung zum **Rechenbeispiel**: …" | erhalten |
-| 3 | S | § Kiste auf schiefer Ebene mit Reibung | Bildunterschrift „Abbildung **zum Lösung des Beispiels**: Kiste auf einer schiefen Ebene mit Reibung, mit eingezeichneten Kräften …" | Zwei Fehler in einer Unterschrift: falscher Kasus („zum Lösung") und dasselbe nicht nachgezogene Wort wie in Nr. 2. | „Abbildung **zur Lösung des Rechenbeispiels**: …" | erhalten |
+| 1 | S | § Die Seilkraft | „Das **heisst**, dass das Seil …" | „ss" statt „ß" | heißt | korrigiert (Freigabe Sprachfälle 2026-10-15, v1.61.3; Druck: P21-A18) |
+| 2 | S | § Kiste auf schiefer Ebene mit Reibung | Bildunterschrift „Abbildung zum **Beispiel**: Kiste auf einer schiefen Ebene mit Reibung" | Der Kasten ist seit der Aufteilung D5 (Quell-Commit 1aceec7) ein `\brbsp`, wird also als „Rechenbeispiel" gesetzt; das Wort in der Unterschrift hat die Quelle nur in `pskript_mech_dyn_energie_arbeit_gmni_v3.tex` nachgezogen (Commit 2e6b8b7), hier nicht. | „Abbildung zum **Rechenbeispiel**: …" | korrigiert (Freigabe Sprachfälle 2026-10-15, v1.61.3; Druck: P21-A18) |
+| 3 | S | § Kiste auf schiefer Ebene mit Reibung | Bildunterschrift „Abbildung **zum Lösung des Beispiels**: Kiste auf einer schiefen Ebene mit Reibung, mit eingezeichneten Kräften …" | Zwei Fehler in einer Unterschrift: falscher Kasus („zum Lösung") und dasselbe nicht nachgezogene Wort wie in Nr. 2. | „Abbildung **zur Lösung des Rechenbeispiels**: …" | korrigiert (Freigabe Sprachfälle 2026-10-15, v1.61.3; Druck: P21-A18) |
 | 4 | T | § Umlenkrollen, Beispiel „Zwei Umlenkrollen und drei Massen" | Fließtext **und** Bildunterschrift (`fig_zwei_umlenkrollen`): „… mit zwei gleichen **Maßen** außen und einer größeren Masse in der Mitte" | „Maßen" statt „Massen" (beide Stellen; gefunden 2026-10-15 beim Bau der interaktiven Abb. 1.25, P12-E2 — die interaktive Unterschrift übernimmt den Fehler mit) | „… zwei gleichen **Massen** außen …" | korrigiert (Freigabe Tippfehler 2026-10-15, v1.61.2; Druck: P21-A17) |
 
 ### 1.3 Dynamik: Arbeit, Leistung, Energie
@@ -119,7 +119,7 @@ Quelle: `pskript_mech_dyn_energie_arbeit_gmni_v3.tex` · WIP: `ch_01_03_dynamik_
 
 | # | Art | Quelle (Abschnitt) | Stelle | Befund | Korrekt | WIP |
 |---|-----|----------------|--------|--------|---------|-----|
-| 1 | S | § Die potentielle Energie | „**Konservativ heisst** so viel wie …" | „ss" statt „ß" | heißt | erhalten |
+| 1 | S | § Die potentielle Energie | „**Konservativ heisst** so viel wie …" | „ss" statt „ß" | heißt | korrigiert (Freigabe Sprachfälle 2026-10-15, v1.61.3; Druck: P21-A18) |
 
 ### 1.4 Kinematik der Drehbewegung / Kreisbahnen
 
@@ -140,10 +140,10 @@ wenige blieben erhalten. Der einzige migrierte Abschnitt, der so von der
 
 | # | Art | Quelle (Abschnitt) | Stelle | Befund | Korrekt | WIP |
 |---|-----|----------------|--------|--------|---------|-----|
-| 1 | S | § Starre Körper | „den starren Körper **physiklaisch** beschreiben" | Buchstabendreher | physikalisch | erhalten |
+| 1 | S | § Starre Körper | „den starren Körper **physiklaisch** beschreiben" | Buchstabendreher | physikalisch | korrigiert (Freigabe Sprachfälle 2026-10-15, v1.61.3; Druck: P21-A18) |
 | 2 | T | § Starre Körper | „und **numerieren** diese Würfel" | alte Rechtschreibung | nummerieren | korrigiert (Freigabe Tippfehler 2026-10-15, v1.61.2; Druck: P21-A17) |
 | 3 | T/S | § Starre Körper | „die Dichte ist im **allgmeinen einen Funktoin** des Orts" | „allgmeinen" (e fehlt); „einen Funktoin" (Dreher + „einen"→„eine") | allgemeinen / eine Funktion | erhalten |
-| 4 | S | § Starre Körper | „das Volumenintegral **heisst** unter anderem" | „ss" statt „ß" | heißt | erhalten |
+| 4 | S | § Starre Körper | „das Volumenintegral **heisst** unter anderem" | „ss" statt „ß" | heißt | korrigiert (Freigabe Sprachfälle 2026-10-15, v1.61.3; Druck: P21-A18) |
 | 5 | T | § Das Massenträgheitsmoment eines starren Körpers | „auch ohne **detailierte** Berechnung" | ein „l" fehlt | detaillierte | korrigiert (Freigabe Tippfehler 2026-10-15, v1.61.2; Druck: P21-A17) |
 | 6 | T | § Drehimpuls und (Massen-)Trägheitsmoment | „zum Quadrat des **Abstandses**" | zusätzliches „s" | Abstandes | korrigiert |
 | 7 | T | § Drehmoment | „in unserer **Vorstellunng** massenlose Achse" | Doppel-„n" | Vorstellung | korrigiert |
@@ -195,7 +195,7 @@ Quelle: `pskript_em_einleitung_und_motivation.tex` · WIP: `ch_03_00_einleitung.
 |---|-----|----------------|--------|--------|---------|-----|
 | 1 | T | Datei = Abschnitt | „in Fahr- und Flugzeugen, in **Robotoren**" | „Robotoren" statt „Robotern" | Robotern | korrigiert (Freigabe Tippfehler 2026-10-15, v1.61.2; Druck: P21-A17) |
 | 2 | T | Datei = Abschnitt | „der Elektrostatik, der **Elekrodynamik**" | „t" fehlt | Elektrodynamik | korrigiert (Freigabe Tippfehler 2026-10-15, v1.61.2; Druck: P21-A17) |
-| 3 | S | Datei = Abschnitt | „von großer **Bedeuten**" | falsche Endung | Bedeutung | erhalten |
+| 3 | S | Datei = Abschnitt | „von großer **Bedeuten**" | falsche Endung | Bedeutung | korrigiert (Freigabe Sprachfälle 2026-10-15, v1.61.3; Druck: P21-A18) |
 
 ### 2.1 Grundlagen der Elektrizitätslehre
 
@@ -212,11 +212,11 @@ Quelle: `pskript_em_elektrostatik.tex` · WIP: `ch_03_02_elektrostatik.html`
 | 1 | T | § Ladungsdichten | „also eine **insgesammt** große Ladungsmenge" | Doppel-„m" | insgesamt | korrigiert (Freigabe Tippfehler 2026-10-15, v1.61.2; Druck: P21-A17) |
 | 2 | T | § Die Coulomb-Kraft | „Objekte wir zum **Bespiel** Blätter" | „i" fehlt | Beispiel | korrigiert (Freigabe Tippfehler 2026-10-15, v1.61.2; Druck: P21-A17) |
 | 3 | T | § Anmerkung | Beispiel-Titel „**Überlagung** von Feldern" | „er" fehlt | Überlagerung | korrigiert (Freigabe Tippfehler 2026-10-15, v1.61.2; Druck: P21-A17) |
-| 4 | S | § Der elektrische Dipol | „**Vektorell** gilt:" | falsche Endung | Vektoriell | erhalten |
+| 4 | S | § Der elektrische Dipol | „**Vektorell** gilt:" | falsche Endung | Vektoriell | korrigiert (Freigabe Sprachfälle 2026-10-15, v1.61.3; Druck: P21-A18) |
 | 5 | T | § Das elektrische Potential | „Ladung bei der **Bewegun** von A nach B" | „g" fehlt | Bewegung | korrigiert (Freigabe Tippfehler 2026-10-15, v1.61.2; Druck: P21-A17) |
 | 6 | T | § Das elektrische Potential | „$\pm\sigma$ im **Berag** gleich" | Dreher | Betrag | korrigiert (Freigabe Tippfehler 2026-10-15, v1.61.2; Druck: P21-A17) |
-| 7 | S | § Die Kapazität | „… befindet, **heisst** \point{Kondensator}" | „ss" statt „ß" | heißt | erhalten |
-| 8 | S | § Die Kapazität | „anderererseits: **wieviel** Potentialdifferenz" | Getrenntschreibung | wie viel | erhalten |
+| 7 | S | § Die Kapazität | „… befindet, **heisst** \point{Kondensator}" | „ss" statt „ß" | heißt | korrigiert (Freigabe Sprachfälle 2026-10-15, v1.61.3; Druck: P21-A18) |
+| 8 | S | § Die Kapazität | „anderererseits: **wieviel** Potentialdifferenz" | Getrenntschreibung | wie viel | korrigiert (Freigabe Sprachfälle 2026-10-15, v1.61.3; Druck: P21-A18) |
 | 9 | T | § Ladungsdichten | „hatten wir schon in **Abschnit** \ref{…}" | „t" fehlt — im WIP wurde das getippte Wort durch den `data-ref-sec`-Querverweis ersetzt (rendert „Abschnitt N"), der Fehler existiert dort nicht mehr | Abschnitt | korrigiert (via xref) |
 
 Anmerkung zu Nr. 8: „anderererseits" (Z. 562) trägt zusätzlich ein zu viel
@@ -255,7 +255,7 @@ Quelle: `pskript_sw_einleitung_und_motivation.tex` · WIP: `ch_04_00_einleitung.
 | 1 | T | Datei = Abschnitt | „dass das **Feder Masse**-Pendel eine periodische Bewegung ausführt" | Bindestrich fehlt | Feder-Masse-Pendel | korrigiert (Freigabe Tippfehler 2026-10-15, v1.61.2; Druck: P21-A17) |
 | 2 | T | Datei = Abschnitt | „im freien Fall die Masse **die Masse** von einer …" | Wortdopplung | (einmal „die Masse") | korrigiert (Freigabe Tippfehler 2026-10-15, v1.61.2; Druck: P21-A17) |
 | 3 | T | Datei = Abschnitt | „von einer **Strart**höhe bis zum Boden fällt" | Buchstabendreher | Starthöhe | korrigiert (Freigabe Tippfehler 2026-10-15, v1.61.2; Druck: P21-A17) |
-| 4 | S | Datei = Abschnitt | „ist jedoch nur **ein einzige** Beispiel" | falsche Flexion | ein einziges | erhalten |
+| 4 | S | Datei = Abschnitt | „ist jedoch nur **ein einzige** Beispiel" | falsche Flexion | ein einziges | korrigiert (Freigabe Sprachfälle 2026-10-15, v1.61.3; Druck: P21-A18) |
 | 5 | T | Datei = Abschnitt | „bei der **c**harakterisierung von Materialien" | Kleinschreibung (Substantiv) | Charakterisierung | korrigiert (Freigabe Tippfehler 2026-10-15, v1.61.2; Druck: P21-A17) |
 
 ---
@@ -270,8 +270,8 @@ Quelle: `pskript_sw_schwingungen.tex` · WIP: `ch_04_01_schwingungen.html`
 | 2 | T | § Harmonische Schwingungen | „unter **Anwednung** des zweiten Newtonschen Gesetzes" | n fehlt | Anwendung | korrigiert (Freigabe Tippfehler 2026-10-15, v1.61.2; Druck: P21-A17) |
 | 3 | T | § Kreisfrequenz, Frequenz und Periode | „müssen wir uns **zunäcsht** klar machen" | Buchstabendreher (cs statt n) | zunächst | korrigiert (Freigabe Tippfehler 2026-10-15, v1.61.2; Druck: P21-A17) |
 | 4 | T | § Das Fadenpendel | „Die Auslenkung des **Fadenpedels** aus seiner Ruhelage" | n fehlt | Fadenpendels | korrigiert (Freigabe Tippfehler 2026-10-15, v1.61.2; Druck: P21-A17) |
-| 5 | S | § Das Fadenpendel | „Es handelt sich also, das sieht man an den Eigenschaften …, um eine Rückstellkraft" | Satzbau (Einschub bricht „es handelt sich um") | (umformulieren) | erhalten |
-| 6 | S | § Das Fadenpendel | „Es handelt sich also **bei Schwingung** des Fadenpendels" | „der" fehlt | bei der Schwingung | erhalten |
+| 5 | S | § Das Fadenpendel | „Es handelt sich also, das sieht man an den Eigenschaften …, um eine Rückstellkraft" | Satzbau (Einschub bricht „es handelt sich um") | (umformulieren) | erhalten — bewusst (Nutzerentscheidung 2026-10-15: Satzbau bleibt, in beiden Fassungen) |
+| 6 | S | § Das Fadenpendel | „Es handelt sich also **bei Schwingung** des Fadenpendels" | „der" fehlt | bei der Schwingung | korrigiert (Freigabe Sprachfälle 2026-10-15, v1.61.3; Druck: P21-A18) |
 | 7 | F | § Horizontales Feder-Masse-System | „(siehe Abbildung \ref{fig:feder_masse_schwingung_horizontal})" | Referenz auf **nicht existente** Abbildung (es gibt nur das vertikale Feder-Masse-Pendel, Abb. 3.3); im PDF „Abbildung ??" | (Klammusdruck weglassen) | korrigiert — Klammusdruck „(siehe Abbildung …)" weggelassen, Sachtext unverändert; in ch_04_01-Kopf dokumentiert |
 | 8 | T | § Harmonische Schwingungen | „die Funktion \ref{eq:allg_loesung_harmonische_schwingung2}" | Label-Tippfehler (Unterstrich vor der 2 fehlt) → undefiniertes Label | eq:allg_loesung_harmonische_schwingung_2 | korrigiert — data-ref-eq zeigt auf die offensichtlich gemeinte Kosinus-Form (Z. 359 verwendet sie korrekt); in ch_04_01-Kopf dokumentiert |
 | 9 | S | § Anfangsbedingungen und Anfangswertprobleme | „(Gleichung \ref{…_2}) und Gleichung \ref{…})" | Klammerfehler (unebenmäßige Klammern) | (Kommasetzung) | korrigiert — xref-bedingt zu „, (3.1.16) und (3.1.15)," umgeformt (Deskriptor-Verdopplung vermieden) |
@@ -298,10 +298,10 @@ Quelle: `pskript_anhang_loesungsstrategie_v1.tex` (Stand `e764b98`) · WIP: `ch_
 
 | # | Art | Quelle (Abschnitt) | Stelle | Befund | Korrekt | WIP |
 |---|-----|----------------|--------|--------|---------|-----|
-| 1 | S | § Aufgabenstellung erfassen | „wieviel signifikante Stellen" | Getrennt- und Pluralschreibung | wie viele signifikante Stellen | erhalten |
-| 2 | S | § Aufgabenstellung erfassen | „ob **eine** Vektor oder ein Skalar" | Genus | ein Vektor | erhalten |
+| 1 | S | § Aufgabenstellung erfassen | „wieviel signifikante Stellen" | Getrennt- und Pluralschreibung | wie viele signifikante Stellen | korrigiert (Freigabe Sprachfälle 2026-10-15, v1.61.3; Druck: P21-A18) |
+| 2 | S | § Aufgabenstellung erfassen | „ob **eine** Vektor oder ein Skalar" | Genus | ein Vektor | korrigiert (Freigabe Sprachfälle 2026-10-15, v1.61.3; Druck: P21-A18) |
 | 3 | T | § Aufgabenstellung erfassen | „sollten Sie sich darüber **gedanken** machen" | Großschreibung | Gedanken | korrigiert (Freigabe Tippfehler 2026-10-15, v1.61.2; Druck: P21-A17) |
-| 4 | S | § Einordnung › Rotiert, Kasten „Vorgehen bei Drehbewegungen …" | „muss noch \(m\cdot d^2\) **zu vorher** ermittelten Massenträgheitsmoment addiert werden" | Artikel fehlt | zum vorher ermittelten | erhalten |
+| 4 | S | § Einordnung › Rotiert, Kasten „Vorgehen bei Drehbewegungen …" | „muss noch \(m\cdot d^2\) **zu vorher** ermittelten Massenträgheitsmoment addiert werden" | Artikel fehlt | zum vorher ermittelten | korrigiert (Freigabe Sprachfälle 2026-10-15, v1.61.3; Druck: P21-A18) |
 | 5 | F | § Einordnung, `fig:diagramm1`, Knoten „Mechanik" | „Kap.~\ref{chap_schwingungen}" | `\label{chap_schwingungen}` steht in `pskript_sw_schwingungen.tex`, also hinter `\section{Schwingungen}` — `\ref` liefert die **Abschnitts**nummer, im PDF steht „Kap. 3.1" | Abschn.~\ref{sec_sw_schwingungen} (Abschn. 3.1) | korrigiert — „Abschn. 3.1" auf dieselbe Zielseite; P21-6 |
 
 ---
