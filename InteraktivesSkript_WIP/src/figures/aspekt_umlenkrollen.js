@@ -18,7 +18,8 @@
 //   * Startwerte symmetrisch wie Abbildung und Text („zwei gleiche Massen
 //     aussen und eine groessere Masse in der Mitte"): m1 = m3 = 1,5 kg,
 //     m2 = 2,0 kg. Die Sim startet asymmetrisch (1,9 / 2,0 / 1,2).
-//   * Analyse: Werte UND Formeln (Kraeftegleichgewicht, Cosinus-Satz,
+//   * Analyse: Werte (inkl. der drei Gewichtskraefte, Nutzerwunsch
+//     2026-10-15) UND Formeln (Kraeftegleichgewicht, Cosinus-Satz,
 //     Dreiecksungleichung). Die Formeln hat das Druckskript nicht ->
 //     „didaktischer Zusatz", P21-Eintrag (chapters/CLAUDE.md).
 //
@@ -148,6 +149,9 @@ const PANEL_RIGHT = `
     <div class="panel-section">
       <div class="panel-label">Gleichgewichtsanalyse</div>
       <div class="analysis-grid">
+        <div class="analysis-cell key">Gewichtskraft \\(F_{G,1}\\)</div>     <div class="analysis-cell val" id="ur_gravity1_value"></div>
+        <div class="analysis-cell key">Gewichtskraft \\(F_{G,2}\\)</div>     <div class="analysis-cell val" id="ur_gravity2_value"></div>
+        <div class="analysis-cell key">Gewichtskraft \\(F_{G,3}\\)</div>     <div class="analysis-cell val" id="ur_gravity3_value"></div>
         <div class="analysis-cell key">Seilkraft links \\(F_{S,1}\\)</div>      <div class="analysis-cell val" id="ur_left_force"></div>
         <div class="analysis-cell key">Winkel links \\(\\alpha_1\\)</div>       <div class="analysis-cell val" id="ur_left_angle"></div>
         <div class="analysis-cell key">Seilkraft rechts \\(F_{S,3}\\)</div>     <div class="analysis-cell val" id="ur_right_force"></div>

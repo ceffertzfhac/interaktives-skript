@@ -64,7 +64,10 @@ export function initDOM() {
   DOM.forceVectorsGroup = q('force_vectors_group')
   DOM.angleGroup = q('angle_group')
 
-  // Analyse-Panel
+  // Analyse-Panel (gravity*: nicht in der Sim, s. render.js PORT 9)
+  DOM.gravity1Value = q('gravity1_value')
+  DOM.gravity2Value = q('gravity2_value')
+  DOM.gravity3Value = q('gravity3_value')
   DOM.leftForce = q('left_force')
   DOM.leftAngle = q('left_angle')
   DOM.rightForce = q('right_force')

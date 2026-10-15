@@ -36,9 +36,12 @@
 //     Standardansicht VIEW_* aus statt von der 900er-Buehne.
 //  8. getBBox() abgesichert: ohne Layout (jsdom-Smoke-Test, Druck-Klon)
 //     entfallen Kollisionsaufloesung und Zoom, statt die Figur abzubrechen.
+//  9. Analyse-Panel zusaetzlich mit den drei Gewichtskraeften F_G,1..3
+//     (Nutzerwunsch 2026-10-15). Sie stehen auch ohne Gleichgewicht da —
+//     gewogen wird immer; gerade dann zeigen sie, warum es keins gibt.
 
 import {
-  SVG_CENTER_X, PIXELS_PER_CM, FORCE_SCALE_FACTOR, SIZE_PER_KG,
+  G, SVG_CENTER_X, PIXELS_PER_CM, FORCE_SCALE_FACTOR, SIZE_PER_KG,
   CEILING_Y, PULLEY_Y, PULLEY_RADIUS, TRIANGLE_SIDE_LENGTH,
   VIEW_X, VIEW_W, VIEW_H, AUTOZOOM_MARGIN,
 } from './constants.js'
@@ -404,6 +407,10 @@ export function fitViewBox() {
 // (angle1/angle3 sind die Seil-Richtungen im math.-Konventionsraum ab der +x-Achse,
 // siehe physics.js). γ (zur Senkrechten) bleibt die kosinussatz-native Größe.
 export function updateAnalysis() {
+  // PORT 9
+  DOM.gravity1Value.textContent = `${fmt(store.m1 * G, 2)} N`
+  DOM.gravity2Value.textContent = `${fmt(store.m2 * G, 2)} N`
+  DOM.gravity3Value.textContent = `${fmt(store.m3 * G, 2)} N`
   const eq = store.equilibrium
   if (!eq || eq.status !== 'ok') {
     DOM.leftForce.textContent = '—'
