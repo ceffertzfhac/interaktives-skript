@@ -1,0 +1,193 @@
+/* aspekt_rollen.css — Optik der Aspekt-Figuren des rollen-Motors
+   (Abb. 1.71/1.72 Rollbewegung, Kap. 1.5.13; BACKLOG P12-E3).
+   Ergaenzung zu aspekt_kreisbahn.css (gemeinsame Panel-/Diagramm-/Overlay-
+   Regeln) und aspekt_grundbegriffe.css (.vis-control-row). Hier: Farb-Tokens,
+   Szenen-Klassen und der Layout-Block (Ablaufleiste, Knoepfe, Tempo-Pills aus
+   aspekt_atwood.css, gescopt auf data-motor="rollen").
+   IDs sind pro Instanz prefixt (rl0_, …) -> Suffix-Selektoren [id$="…"].
+
+   PALETTE — Standard folgt der statischen Abbildung (figures/CLAUDE.md):
+   die Farben der Quell-SVGs skript_rotation_rollbewegung_schritt4/5.svg.
+     Koerper  rot      #ff0000 bei 80 % Deckkraft  -> --rl-body #ff3333
+     F_G      gruen    #00ff00                     -> --rl-fg   #1f9e1f
+     F_H      magenta  #ff00ff                     -> --rl-fh   #ff00ff
+     F_R      blau     #0000ff                     -> --rl-fr   #0000ff
+     r        marine   #000080                     -> --rl-r    #000080
+     M        cyan     #00ffff                     -> --rl-m    #00a6b5
+     a        grau     #999999                     -> --rl-a    #8c8c8c
+     Ebene    grau     #808080                     -> --rl-ramp (heller, s. u.)
+   Abgedunkelt (gleiche Farbfamilie): Gruen und Cyan der Quelle haben auf
+   Weiss einen Kontrast von 1,4 bzw. 1,25 und waeren als duenne Linie und
+   Beschriftung praktisch unsichtbar (cvd_check-Schwelle 2,0). Die Ebene ist
+   heller als in der Vorlage, weil F_G und die Zerlegung auf ihr enden; der
+   Koerper ist halb durchsichtig, weil F_G, F_H (1.72), r und a auf ihm liegen.
+   Eigene Tokenfamilie --rl-* fuer Kapitel 1.5; Dunkel-Zweig in darkmode.css,
+   CVD-Zweige in aspekt_paletten.css, Spiegel in cvd_check.mjs. */
+
+/* ── Farb-Palette (--rl-*, Kapitel 1.5) ───────────────────────────────────── */
+.aspekt-figur[data-motor="rollen"] {
+    --rl-body: #ff3333;
+    --rl-fg: #1f9e1f;
+    --rl-fh: #ff00ff;
+    --rl-fr: #0000ff;
+    --rl-r:  #000080;
+    --rl-m:  #00a6b5;
+    --rl-a:  #8c8c8c;
+    --rl-ramp: color-mix(in srgb, var(--kb-text) 16%, var(--kb-surface));
+    --rl-floor: color-mix(in srgb, var(--kb-text) 7%, var(--kb-surface));
+}
+
+/* ── Szene ─────────────────────────────────────────────────────────────────── */
+.aspekt-figur[data-motor="rollen"] .rl-ramp { fill: var(--rl-ramp); stroke: var(--kb-text); stroke-width: 1.5; stroke-linejoin: round; }
+.aspekt-figur[data-motor="rollen"] .rl-floor { fill: var(--rl-floor); }
+.aspekt-figur[data-motor="rollen"] .rl-ground { stroke: var(--kb-text); stroke-width: 1.5; }
+.aspekt-figur[data-motor="rollen"] .rl-angle-arc { fill: none; stroke: var(--kb-text); stroke-width: 1.2; }
+.aspekt-figur[data-motor="rollen"] .rl-axis { stroke: var(--kb-text); stroke-width: 1.2; }
+.aspekt-figur[data-motor="rollen"] .arr-ax-poly { fill: var(--kb-text); }
+.aspekt-figur[data-motor="rollen"] .rl-axis-ring { fill: none; stroke: var(--kb-text); stroke-width: 1.2; }
+.aspekt-figur[data-motor="rollen"] .rl-axis-dot { fill: var(--kb-text); }
+.aspekt-figur[data-motor="rollen"] .rl-scene-label {
+    fill: var(--kb-text); font-family: var(--kb-font);
+    font-size: calc(14px * var(--kb-text-scale) * var(--kb-fs));
+}
+.aspekt-figur[data-motor="rollen"] .rl-body {
+    fill: var(--rl-body); fill-opacity: .6; stroke: var(--kb-text); stroke-width: 1.5;
+}
+.aspekt-figur[data-motor="rollen"] .rl-spokes line {
+    stroke: var(--kb-text); stroke-width: 1; opacity: .45;
+}
+.aspekt-figur[data-motor="rollen"] .rl-sp-dot { fill: var(--kb-surface); stroke: var(--kb-text); stroke-width: 1.2; }
+
+/* Pfeile: Strichstaerke frei, die Spitzen sind userSpaceOnUse-Marker mit
+   fester Laenge (Runbook #2). */
+.aspekt-figur[data-motor="rollen"] .rl-vec { stroke-width: 2.5; stroke-linecap: butt; }
+.aspekt-figur[data-motor="rollen"] .rl-dashed { stroke-width: 1.5; stroke-dasharray: 5 4; }
+.aspekt-figur[data-motor="rollen"] .rl-fg { stroke: var(--rl-fg); }
+.aspekt-figur[data-motor="rollen"] .rl-fh { stroke: var(--rl-fh); }
+.aspekt-figur[data-motor="rollen"] .rl-fr { stroke: var(--rl-fr); }
+.aspekt-figur[data-motor="rollen"] .rl-r  { stroke: var(--rl-r); }
+.aspekt-figur[data-motor="rollen"] .rl-a  { stroke: var(--rl-a); }
+.aspekt-figur[data-motor="rollen"] .rl-dreh { stroke: var(--kb-text); stroke-width: 1.8; }
+.aspekt-figur[data-motor="rollen"] .rl-m-ring { fill: none; stroke: var(--rl-m); stroke-width: 2.2; }
+.aspekt-figur[data-motor="rollen"] .rl-m-dot { fill: var(--rl-m); }
+.aspekt-figur[data-motor="rollen"] .arr-fg-poly { fill: var(--rl-fg); }
+.aspekt-figur[data-motor="rollen"] .arr-fh-poly { fill: var(--rl-fh); }
+.aspekt-figur[data-motor="rollen"] .arr-fr-poly { fill: var(--rl-fr); }
+.aspekt-figur[data-motor="rollen"] .arr-r-poly  { fill: var(--rl-r); }
+.aspekt-figur[data-motor="rollen"] .arr-m-poly  { fill: var(--rl-m); }
+.aspekt-figur[data-motor="rollen"] .arr-a-poly  { fill: var(--rl-a); }
+.aspekt-figur[data-motor="rollen"] .arr-dreh-poly { fill: var(--kb-text); }
+.aspekt-figur[data-motor="rollen"] .rl-vec-label {
+    font-family: var(--kb-font); font-size: calc(14px * var(--kb-text-scale) * var(--kb-fs));
+}
+.aspekt-figur[data-motor="rollen"] .rl-lbl-fg { fill: var(--rl-fg); color: var(--rl-fg); }
+.aspekt-figur[data-motor="rollen"] .rl-lbl-fh { fill: var(--rl-fh); color: var(--rl-fh); }
+.aspekt-figur[data-motor="rollen"] .rl-lbl-fr { fill: var(--rl-fr); color: var(--rl-fr); }
+.aspekt-figur[data-motor="rollen"] .rl-lbl-r  { fill: var(--rl-r);  color: var(--rl-r); }
+.aspekt-figur[data-motor="rollen"] .rl-lbl-m  { fill: var(--rl-m);  color: var(--rl-m); }
+.aspekt-figur[data-motor="rollen"] .rl-lbl-a  { fill: var(--rl-a);  color: var(--rl-a); }
+/* Schalter-Beschriftung im Panel: Text in normaler Farbe (Lesbarkeit), die
+   Farbe traegt die Legende darunter. */
+.aspekt-figur[data-motor="rollen"] .vis-control-label { color: var(--kb-text); }
+
+/* Stoppuhr */
+.aspekt-figur[data-motor="rollen"] .rl-sw-face { fill: var(--kb-surface); stroke: var(--kb-text); }
+.aspekt-figur[data-motor="rollen"] .sw-mark { stroke: var(--kb-text); fill: var(--kb-text); }
+.aspekt-figur[data-motor="rollen"] .rl-sw-main { stroke: var(--kb-text); }
+.aspekt-figur[data-motor="rollen"] .rl-sw-sub { stroke: var(--rl-body); }
+
+/* ── Diagramm ──────────────────────────────────────────────────────────────── */
+.aspekt-figur[data-motor="rollen"] .aspekt-graph .arr-axis-poly { fill: var(--kb-text); }
+.aspekt-figur[data-motor="rollen"] .rl-graph-line {
+    stroke: var(--rl-body); stroke-width: calc(2px * var(--kb-lw, 1));
+    fill: none; stroke-linejoin: round; stroke-linecap: round;
+}
+.aspekt-figur[data-motor="rollen"] .rl-graph-point { fill: var(--rl-body); stroke: var(--kb-surface); stroke-width: 2; }
+.aspekt-figur[data-motor="rollen"] .rl-hover-point { stroke: var(--rl-body); }
+
+/* ── Legende + Hinweis ─────────────────────────────────────────────────────── */
+.aspekt-figur[data-motor="rollen"] .legend-swatch[data-c="rl-body"] { background: var(--rl-body); }
+.aspekt-figur[data-motor="rollen"] .legend-swatch[data-c="rl-fg"] { background: var(--rl-fg); }
+.aspekt-figur[data-motor="rollen"] .legend-swatch[data-c="rl-fh"] { background: var(--rl-fh); }
+.aspekt-figur[data-motor="rollen"] .legend-swatch[data-c="rl-fr"] { background: var(--rl-fr); }
+.aspekt-figur[data-motor="rollen"] .legend-swatch[data-c="rl-r"]  { background: var(--rl-r); }
+.aspekt-figur[data-motor="rollen"] .legend-swatch[data-c="rl-m"]  { background: var(--rl-m); }
+.aspekt-figur[data-motor="rollen"] .legend-swatch[data-c="rl-a"]  { background: var(--rl-a); }
+.aspekt-figur[data-motor="rollen"] .rl-hinweis {
+    font-size: calc(11px * var(--kb-text-scale)); color: var(--kb-text3); margin-top: 6px;
+}
+
+/* ── Ablaufleiste + Tempo-Pills + Knoepfe (1:1 aus aspekt_atwood.css) ─────── */
+.aspekt-figur[data-motor="rollen"] .aspekt-main {
+    position: relative;
+    display: flex; flex-direction: column; align-items: stretch; min-width: 0;
+}
+.aspekt-figur[data-motor="rollen"] .aspekt-runbar {
+    position: sticky; top: 0; z-index: 7;
+    display: flex; align-items: center; justify-content: flex-start; gap: 8px;
+    padding: 8px; background: var(--kb-surface); border-bottom: none; box-shadow: none;
+}
+.aspekt-figur[data-motor="rollen"] .aspekt-ff-time {
+    font-family: var(--kb-font-mono); font-size: calc(12px * var(--kb-text-scale));
+    color: var(--kb-text2); white-space: nowrap;
+}
+.aspekt-figur[data-motor="rollen"] .aspekt-btn-row { display: flex; gap: 6px; }
+.aspekt-figur[data-motor="rollen"] .aspekt-btn.aspekt-btn-icon {
+    flex: 0 0 auto; width: 28px; height: 28px; padding: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid var(--kb-border2); border-radius: 6px;
+    background: var(--kb-surface); color: var(--kb-text2); cursor: pointer;
+}
+.aspekt-figur[data-motor="rollen"] .aspekt-btn.aspekt-btn-icon:hover {
+    color: var(--kb-accent); border-color: var(--kb-accent);
+}
+.aspekt-figur[data-motor="rollen"] .aspekt-btn.aspekt-btn-icon svg { width: 15px; height: 15px; display: block; }
+.aspekt-figur[data-motor="rollen"] .speed-pills { display: flex; gap: 5px; }
+.aspekt-figur[data-motor="rollen"] .speed-pill {
+    flex: 1; padding: 5px 0; border: 1px solid var(--kb-border2); border-radius: 20px;
+    background: var(--kb-surface); text-align: center; font-size: calc(11.5px * var(--kb-text-scale, 1));
+    color: var(--kb-text2); cursor: pointer; transition: all .15s;
+    position: relative; -webkit-user-select: none; user-select: none;
+}
+.aspekt-figur[data-motor="rollen"] .speed-pill input { position: absolute; opacity: 0; inset: 0; pointer-events: none; }
+.aspekt-figur[data-motor="rollen"] .speed-pill.active {
+    background: color-mix(in srgb, var(--kb-accent) 12%, transparent);
+    border-color: var(--kb-accent); color: var(--kb-accent); font-weight: 700;
+}
+
+/* ── Layout Szene / Diagramm ────────────────────────────────────────────────
+   Abweichung von Atwood (dort Szene | Diagramm nebeneinander): die Szene ist
+   hier querformatig (700×430) wie in der Sim, die ebenfalls Szene ueber
+   Diagramm stapelt. Nebeneinander waere der Koerper zu klein fuer die
+   Kraftpfeile. Deshalb in allen Modi gestapelt, beide breitengetrieben und an
+   der Viewport-Hoehe gedeckelt. */
+.aspekt-figur[data-motor="rollen"] .aspekt-main-content {
+    position: relative;
+    display: flex; flex-direction: column; align-items: stretch; min-width: 0;
+}
+.aspekt-figur[data-motor="rollen"] .aspekt-scene { padding: 0 8px 4px; min-width: 0; }
+.aspekt-figur[data-motor="rollen"] .aspekt-graph { padding: 0 8px 8px; min-width: 0; }
+.aspekt-figur[data-motor="rollen"] .aspekt-svg {
+    display: block; width: 100%; height: auto; max-width: none; max-height: 46vh; margin: 0 auto;
+}
+.aspekt-figur[data-motor="rollen"] .aspekt-graph-svg {
+    display: block; width: 100%; height: auto; max-width: none; max-height: 30vh; margin: 0 auto;
+}
+:root[data-width-mode="breit"] .aspekt-figur:not(.aspekt-im-overlay)[data-motor="rollen"] .aspekt-svg { max-height: 52vh; }
+:root[data-width-mode="breit"] .aspekt-figur:not(.aspekt-im-overlay)[data-motor="rollen"] .aspekt-graph-svg { max-height: 34vh; }
+
+/* Overlay (Lupe): gestapelt, an der Viewport-Hoehe gedeckelt (Runbook #5). */
+.aspekt-figur.aspekt-im-overlay[data-motor="rollen"] .aspekt-main-content .aspekt-scene { padding: 8px 12px 4px; }
+.aspekt-figur.aspekt-im-overlay[data-motor="rollen"] .aspekt-main-content .aspekt-graph { padding: 0 12px 12px; }
+.aspekt-figur.aspekt-im-overlay[data-motor="rollen"] .aspekt-svg { max-height: 50vh; }
+.aspekt-figur.aspekt-im-overlay[data-motor="rollen"] .aspekt-graph-svg { max-height: 30vh; }
+
+/* Zoom + schmal: rechte Analyse-Leiste ausblenden, linkes Panel oben. */
+:root[data-width-mode="schmal"] .aspekt-figur.aspekt-im-overlay[data-motor="rollen"] .aspekt-body { display: block; }
+:root[data-width-mode="schmal"] .aspekt-figur.aspekt-im-overlay[data-motor="rollen"] .aspekt-panel-left {
+    width: auto; border-right: none; border-bottom: 1px solid var(--kb-border);
+}
+:root[data-width-mode="schmal"] .aspekt-figur.aspekt-im-overlay[data-motor="rollen"] .aspekt-panel-right { display: none; }
+:root[data-width-mode="schmal"] .aspekt-figur.aspekt-im-overlay[data-motor="rollen"] .aspekt-runbar { padding: 6px 8px; }
+:root[data-width-mode="schmal"] .aspekt-figur.aspekt-im-overlay[data-motor="rollen"] .aspekt-svg { max-height: 34vh; }
+:root[data-width-mode="schmal"] .aspekt-figur.aspekt-im-overlay[data-motor="rollen"] .aspekt-graph-svg { max-height: 24vh; }

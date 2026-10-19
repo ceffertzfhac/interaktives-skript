@@ -345,6 +345,19 @@ input[type="range"]::-moz-range-track {
     --ur-ch: #e0783b;
     --ur-cv: #8fd0f5;
 }
+/* Rollbewegungs-Figuren (Abb. 1.71/1.72, --rl-*, s. aspekt_rollen.css):
+   dieselben Farbfamilien wie hell (Quelle: die gezeichneten Farben der
+   Abbildungs-SVGs), aufgehellt fuer den dunklen Grund; Marine (r) und Blau
+   (F_R) liegen hier als Hellblau und Lavendel auseinander. */
+.aspekt-figur[data-motor="rollen"] {
+    --rl-body: #ff5c5c;
+    --rl-fg: #4cd964;
+    --rl-fh: #ff66ff;
+    --rl-fr: #5c8dff;
+    --rl-r:  #b4b9ff;
+    --rl-m:  #33e0e0;
+    --rl-a:  #a8a8a8;
+}
 /* Farb-Palette der Ableitungs-Figur (Abb. 1.15, --ab-*, s.
    aspekt_ableitung.css): eigene Tokenfamilie, daher eigener Dunkel-Zweig.
    Werte 1:1 aus dem Dunkel-Set der Stand-alone-Sim; es ist dieselbe

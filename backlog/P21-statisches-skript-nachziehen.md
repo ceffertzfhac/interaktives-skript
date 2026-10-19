@@ -906,6 +906,22 @@ des Fragments.
   Nach dem Neubau prüfen: Beispielbox „Zwei Umlenkrollen und drei Massen"
   endet mit den vier Formeln, die Gleichungsnummern 1.2.x sind unverändert.
 
+- [x] **P21-13 Abb. 1.71 und 1.72 (Rollbewegung) — interaktive Bildunterschriften** —
+  **eingetragen 2026-10-19** (P12-E3, interaktive Figuren `#aspekt-rollen-auflage`
+  und `#aspekt-rollen-schwerpunkt` in `ch_02_dynamik_drehbewegung.html`,
+  Abschnitt 1.5.13). Beide Unterschriften übernehmen den v0.13-Text unverändert
+  und hängen denselben Teil an: „Interaktiv: Die Wiedergabe oder der
+  Zeit-Regler \(t\) lässt den Körper die schiefe Ebene hinunterrollen; im
+  Diagramm entsteht dabei die Geschwindigkeit \(v(t)\) des Schwerpunkts. Die
+  Kräfte sind maßstäblich gezeichnet. Die Schalter blenden die Kräfte, die
+  Zerlegung der Gewichtskraft, Drehmoment und Hebelarm sowie die
+  Beschleunigung ein und aus." **Nichts nachzuziehen** (Sonderregel
+  Bildunterschriften): Wiedergabe, Regler und Schalter entfallen im Druck, das
+  v(t)-Diagramm haben die gedruckten Abbildungen nicht, und „maßstäblich"
+  beschreibt nur die interaktive Zeichnung (die statischen Abbildungen sind
+  Skizzen). Kein Text, keine Formel, keine Nummer geändert. Daher direkt
+  abgehakt.
+
 - [x] **P21-11 Freigegebene Sprachfälle (16 Einträge) im Druckskript korrigieren** —
   **eingetragen 2026-10-15** (Nutzerfreigabe je Fall). Liste: Register
   **P21-A18**. Nummernneutral.

@@ -22,7 +22,8 @@
 
    Jeder Block setzt WERT- UND ALIAS-Token (20 --kb-*, dazu 5 --gk-* fuer die
    Kapitel-1.1-Figur, --k11-kurve und 5 --at-* fuer die Atwood-Figur in 1.2,
-   2 --ur-* fuer die Umlenkrollen-Figur, die F_G/F_S mit Atwood teilt;
+   2 --ur-* fuer die Umlenkrollen-Figur, die F_G/F_S mit Atwood teilt,
+   7 --rl-* fuer die Rollbewegungs-Figuren in 1.5 (data-motor="rollen", (0,2,0));
    die --at-* liegen auf .aspekt-figur[data-motor="atwood"] mit (0,2,0) und
    werden hier ebenso ueberstimmt): weil darkmode.css die
    Alias-Token direkt setzt, müsste sonst im Dark+CVD-Fall der Darkmode-Alias-
@@ -96,6 +97,15 @@
     /* Kapitel 1.2, Umlenkrollen (Abb. 1.25): x-/y-Komponente; F_G/F_S = --at-fg/--at-fs */
     --ur-ch: #D55E00;
     --ur-cv: #56B4E9;
+    /* Kapitel 1.5, Rollbewegung (Abb. 1.71/1.72, --rl-*): Koerper/v(t),
+       F_G, F_H, F_R, Hebelarm r, Drehmoment M, Beschleunigung a */
+    --rl-body: #D55E00;
+    --rl-fg: #009E73;
+    --rl-fh: #CC79A7;
+    --rl-fr: #0072B2;
+    --rl-r: #000000;
+    --rl-m: #56B4E9;
+    --rl-a: #5e5e5e;
 }
 
 /* ── Deuteranopia (Rot-Grün) — Dunkel ───────────────────────────────────── */
@@ -142,6 +152,15 @@
     /* Kapitel 1.2, Umlenkrollen (Abb. 1.25): x-/y-Komponente; F_G/F_S = --at-fg/--at-fs */
     --ur-ch: #D55E00;
     --ur-cv: #56B4E9;
+    /* Kapitel 1.5, Rollbewegung (Abb. 1.71/1.72, --rl-*): Koerper/v(t),
+       F_G, F_H, F_R, Hebelarm r, Drehmoment M, Beschleunigung a */
+    --rl-body: #D55E00;
+    --rl-fg: #009E73;
+    --rl-fh: #CC79A7;
+    --rl-fr: #56B4E9;
+    --rl-r: #d0d0d0;
+    --rl-m: #F0E442;
+    --rl-a: #6c7384;
 }
 
 /* ── Tritanopia (Blau-Gelb) — Hell ──────────────────────────────────────── */
@@ -192,6 +211,15 @@
     /* Kapitel 1.2, Umlenkrollen (Abb. 1.25): x-/y-Komponente; F_G/F_S = --at-fg/--at-fs */
     --ur-ch: #c0392b;
     --ur-cv: #0e6b52;
+    /* Kapitel 1.5, Rollbewegung (Abb. 1.71/1.72, --rl-*): Koerper/v(t),
+       F_G, F_H, F_R, Hebelarm r, Drehmoment M, Beschleunigung a */
+    --rl-body: #c0392b;
+    --rl-fg: #5fb88a;
+    --rl-fh: #B84DBF;
+    --rl-fr: #0072B2;
+    --rl-r: #3a3a3a;
+    --rl-m: #0e6b52;
+    --rl-a: #999999;
 }
 
 /* ── Tritanopia (Blau-Gelb) — Dunkel ────────────────────────────────────── */
@@ -239,4 +267,13 @@
     /* Kapitel 1.2, Umlenkrollen (Abb. 1.25): x-/y-Komponente; F_G/F_S = --at-fg/--at-fs */
     --ur-ch: #e05a4a;
     --ur-cv: #2f9c78;
+    /* Kapitel 1.5, Rollbewegung (Abb. 1.71/1.72, --rl-*): Koerper/v(t),
+       F_G, F_H, F_R, Hebelarm r, Drehmoment M, Beschleunigung a */
+    --rl-body: #e05a4a;
+    --rl-fg: #7fd4b0;
+    --rl-fh: #B84DBF;
+    --rl-fr: #3f8fd6;
+    --rl-r: #d0d0d0;
+    --rl-m: #2f9c78;
+    --rl-a: #8a93a8;
 }

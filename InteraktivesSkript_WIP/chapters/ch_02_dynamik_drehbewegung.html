@@ -1,7 +1,11 @@
 <!-- Kapitel-Fragment: v0.13 Abschnitt 1.5 "Dynamik der Drehbewegung und
      Rotation starrer Koerper", transkribiert aus
      Input/v0.13/pskript_mech_dyn_drehung_und_rotation_v1.tex.
-     Rein statisch (v0.13-Abbildungen), wie ch_01. -->
+     Interaktiv (P12-E3, Motor src/figures/rollen/): Abb. 1.71 und 1.72 in
+     1.5.13 (#aspekt-rollen-auflage, #aspekt-rollen-schwerpunkt) — die
+     statischen Abbildungen bleiben als .nur-druck daneben; die interaktive
+     Bildunterschrift haengt einen „Interaktiv:"-Teil an (P21-13, nichts
+     nachzuziehen). Alle uebrigen Abbildungen statisch. -->
 
 <!-- Startwerte der kapitelweit laufenden Zaehler (v0.13: figure ohne
      \numberwithin, zusammenfassungcounter \numberwithin{chapter}): Abschnitt
@@ -612,12 +616,16 @@
 <h3 class="inhaltsverzeichnis">1.5.13 Rollbewegung</h3>
 
 <section>
-    <figure class="abbildung" id="fig-skript-rotation-rollbewegung-schritt5">
+    <div class="aspekt-figur nur-bildschirm" id="aspekt-rollen-auflage" data-aspekt="rollen-auflage" data-motor="rollen" data-drehachse="auflage" data-title="Rollbewegung: Drehachse im Auflagepunkt (interaktiv)" data-figref="fig-skript-rotation-rollbewegung-schritt5" data-caption="Zur Ursache der Rollbewegung. Damit eine reine Rollbewegung entsteht, darf der Körper nicht die schiefe Ebene hinunterrutschen, sondern muss sich so bewegen, dass der Auflagepunkt des Körpers auf der Ebene immer (für einen sehr kurzen Moment) ruht. Dies wird durch Haftreibungskräfte zwischen Körper und Ebene ermöglicht, welche die Hangabtriebskraft am Auflagepunkt (dem Berührungspunkt zwischen rollendem Körper und der schiefen Ebene) kompensieren. Dadurch wird der Auflagepunkt zum Drehpunkt. Am Schwerpunkt des Körpers greift die Gewichtskraft an, die eine Hangabtriebskraft entlang der schiefen Ebene erzeugt. Dadurch wird ein Drehmoment um den Auflagepunkt erzeugt, das den Körper in Rotation versetzt. Die Rotation des Körpers um den Auflagepunkt führt dazu, dass der Schwerpunkt des Körpers nach unten bewegt wird. Interaktiv: Die Wiedergabe oder der Zeit-Regler \(t\) lässt den Körper die schiefe Ebene hinunterrollen; im Diagramm entsteht dabei die Geschwindigkeit \(v(t)\) des Schwerpunkts. Die Kräfte sind maßstäblich gezeichnet. Die Schalter blenden die Kräfte, die Zerlegung der Gewichtskraft, Drehmoment und Hebelarm sowie die Beschleunigung ein und aus."></div>
+
+    <figure class="abbildung nur-druck" id="fig-skript-rotation-rollbewegung-schritt5">
         <img class="grafik" style="width:70%" src="bilder/skript_rotation_rollbewegung_schritt5.png" alt="">
         <figcaption>Zur Ursache der Rollbewegung. Damit eine reine Rollbewegung entsteht, darf der Körper nicht die schiefe Ebene hinunterrutschen, sondern muss sich so bewegen, dass der Auflagepunkt des Körpers auf der Ebene immer (für einen sehr kurzen Moment) ruht. Dies wird durch Haftreibungskräfte zwischen Körper und Ebene ermöglicht, welche die Hangabtriebskraft am Auflagepunkt (dem Berührungspunkt zwischen rollendem Körper und der schiefen Ebene) kompensieren. Dadurch wird der Auflagepunkt zum Drehpunkt. Am Schwerpunkt des Körpers greift die Gewichtskraft an, die eine Hangabtriebskraft entlang der schiefen Ebene erzeugt. Dadurch wird ein Drehmoment um den Auflagepunkt erzeugt, das den Körper in Rotation versetzt. Die Rotation des Körpers um den Auflagepunkt führt dazu, dass der Schwerpunkt des Körpers nach unten bewegt wird.</figcaption>
     </figure>
 
-    <figure class="abbildung" id="fig-skript-rotation-rollbewegung-schritt4">
+    <div class="aspekt-figur nur-bildschirm" id="aspekt-rollen-schwerpunkt" data-aspekt="rollen-schwerpunkt" data-motor="rollen" data-drehachse="schwerpunkt" data-title="Rollbewegung: Drehachse im Schwerpunkt (interaktiv)" data-figref="fig-skript-rotation-rollbewegung-schritt4" data-caption="Alternative Betrachtung der Ursache der Rollbewegung. Die Gewichtskraft kann in zwei Komponenten zerlegt werden: eine Komponente senkrecht zur schiefen Ebene, die durch die Normalkraft der Ebene kompensiert wird, und eine Komponente entlang der schiefen Ebene, die sogenannte Hangabtriebskraft. Die Hangabtriebskraft greift am Schwerpunkt des Körpers an, ein Teil der Hangabtriebskraft bewirkt eine Beschleunigung des Schwerpunkts entlang der schiefen Ebene. Die am Kontaktpunkt zwischen Körper und Ebene wirkende Haftreibungskraft erzeugt bezüglich des Schwerpunkts ein Drehmoment, das den Körper in Rotation versetzt. Die Reibung führt gleichzeitig dazu, dass nicht die gesamte Hangabtriebskraft der Translation zur Verfügung steht. Die Bewegung des Körpers kann als Überlagerung von Rotation um den Schwerpunkt und Translation des Schwerpunkts aufgefasst werden. Interaktiv: Die Wiedergabe oder der Zeit-Regler \(t\) lässt den Körper die schiefe Ebene hinunterrollen; im Diagramm entsteht dabei die Geschwindigkeit \(v(t)\) des Schwerpunkts. Die Kräfte sind maßstäblich gezeichnet. Die Schalter blenden die Kräfte, die Zerlegung der Gewichtskraft, Drehmoment und Hebelarm sowie die Beschleunigung ein und aus."></div>
+
+    <figure class="abbildung nur-druck" id="fig-skript-rotation-rollbewegung-schritt4">
         <img class="grafik" style="width:70%" src="bilder/skript_rotation_rollbewegung_schritt4.png" alt="">
         <figcaption>Alternative Betrachtung der Ursache der Rollbewegung. Die Gewichtskraft kann in zwei Komponenten zerlegt werden: eine Komponente senkrecht zur schiefen Ebene, die durch die Normalkraft der Ebene kompensiert wird, und eine Komponente entlang der schiefen Ebene, die sogenannte Hangabtriebskraft. Die Hangabtriebskraft greift am Schwerpunkt des Körpers an, ein Teil der Hangabtriebskraft bewirkt eine Beschleunigung des Schwerpunkts entlang der schiefen Ebene. Die am Kontaktpunkt zwischen Körper und Ebene wirkende Haftreibungskraft erzeugt bezüglich des Schwerpunkts ein Drehmoment, das den Körper in Rotation versetzt. Die Reibung führt gleichzeitig dazu, dass nicht die gesamte Hangabtriebskraft der Translation zur Verfügung steht. Die Bewegung des Körpers kann als Überlagerung von Rotation um den Schwerpunkt und Translation des Schwerpunkts aufgefasst werden.</figcaption>
     </figure>
