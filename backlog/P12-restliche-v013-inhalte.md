@@ -266,7 +266,25 @@ pro Figur anhand Runbook-Vorlagenhierarchie [[feedback-vorlagen-hierarchie]].*
   **Offen:** `atwood_energy` für das Beispiel in 1.3 (wäre eine NEUE Abbildung
   → verschiebt die Nummern, wenn nicht auch im Druck; Nutzer: „später, eigener
   Schritt").
-- [ ] **P12-E3** 1.5.13 Rollbewegung: `rolling_bodies` (in ch_02 nachrüsten). *(M)*
+- [x] **P12-E3** 1.5.13 Rollbewegung: `rolling_bodies` (in ch_02 nachrüsten). *(M)*
+  — **erledigt 2026-10-19 (v1.62.0)**: Motor `src/figures/rollen/` (`eb466d3`)
+  und Abb. 1.71 + 1.72 interaktiv (`c0f8b6d`), eine Fabrik mit
+  `data-drehachse="auflage|schwerpunkt"`. Nutzerentscheidungen: beide
+  Abbildungen; Aspekt Kräfte F_G/F_H/F_R + Zerlegung + M/r/Drehsinn und
+  Abrollen mit v(t); **keine** Regler für Neigung und Körperform
+  (Vollzylinder, 1 kg, 20 cm, 20° fest). Kräfte maßstäblich — dadurch ist
+  F_R = F_H/3 sichtbar kürzer als in der Vorlage (s. Rückfrage unten).
+  Geprüft: Smoke, Marker-Prefix, `cvd_check` grün, DOM-Harness vorher/nachher
+  identisch, Breiten (93–98 % schmal/normal, 77/87 % breit), Geometrie je
+  fünf Zeitpunkte ohne Label-/Pfeil-Kollision und ohne Überstand, Physik
+  (a = 2,237 m/s², F_R = 1,12 N, M = 0,671 bzw. 0,224 N·m), Wiedergabe mit
+  Auto-Stopp, Schalter, Lupe, Dunkel/CVD, Sim-Link. **Nicht** gesichtet
+  (keine Bildfreigabe für eigene Screenshots).
+  **Offen/Rückfrage:** die Unterschrift von Abb. 1.71 sagt, die Haftreibung
+  „kompensiere" die Hangabtriebskraft am Auflagepunkt, und die Vorlage zeichnet
+  F_R etwa so lang wie F_H; physikalisch ist F_R = F_H·k/(1+k) (Vollzylinder:
+  ein Drittel), sonst gäbe es keine Beschleunigung — Kandidat für
+  `QUELLEN_FEHLER.md`, Entscheidung beim Nutzer.
 - [ ] **P12-E4** 1.7: `stoss`. *(M)*
 - [ ] **P12-E5** 2.3: `lorentz_force`. *(M)*
 - [x] **P12-E6** 3.1: `federpendel`. *(M)* — **erledigt 2026-08-28**

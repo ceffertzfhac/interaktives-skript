@@ -115,6 +115,7 @@ bleibt.
 | `ableitung/` | Funktionskurve mit Sekante, Tangente und Steigungsdreieck | `ab<n>_` | erster **zeitloser** Motor der Kinematik-Kapitel: kein rAF, keine Zeitreihen, kein Play/Pause — der Freiheitsgrad ist nicht die Zeit, sondern die Intervallbreite \(\Delta t\). Zeichnet aus einer analytischen Funktion **und ihrer analytischen Ableitung**; der Differenzenquotient wird nicht numerisch genähert, sondern beiden gegenübergestellt. Trägt Abb. 1.15 |
 | `atwood/` | Rolle + zwei Massen mit Kraftpfeilen + t-Diagramm(e) | `at<n>_` | erster Motor der **Dynamik**: Kräfte (Gewichts-, Seil-, resultierende Kraft) an zwei gekoppelten Körpern; rechnet die Bewegung vorab bis zum ersten Anschlag (Boden/Lochblende) durch. Trägt Abb. 1.24 |
 | `umlenkrollen/` | Decke, zwei Rollen, drei Massen mit Kraftpfeilen, Zerlegung und Winkeln | `ur<n>_` | erster **Statik**-Motor: keine Zeit, sondern das Kräftegleichgewicht an m₂ (Cosinus-Satz im Kräftedreieck), bei jedem Reglerzug neu gerechnet. Einziger Motor, der seine Beschriftung **misst** (Kollisionsauflösung + Auto-Zoom per `getBBox`) — deshalb zeichnet die Figur bei Seitenwechsel, Lupe und MathJax-Start neu. Trägt Abb. 1.25 |
+| `rollen/` | schiefe Ebene mit rollendem Körper, Kräfte, Hebelarm, Drehmoment + v(t)-Diagramm | `rl<n>_` | erster Motor der **Rotation starrer Körper**: Translation und Drehung gekoppelt (a = g sin α/(1+k)). Zeichnet **gespiegelt** zur Quell-Sim (Ebene steigt nach rechts, wie die Abbildungen) und kennt zwei Drehachsen (`store.drehachse`: Auflagepunkt / Schwerpunkt), die festlegen, wo F_H, M und der Drehsinn angreifen. Trägt Abb. 1.71 und 1.72 |
 | `bus_weg_zeit/` | Straßenszene + t-x-Diagramm, stückweise x(t) | `bw<n>_` | figur-only, keine passende Stand-alone-Sim; strukturell auf `grundbegriffe/` modelliert. `store.t` ist ein SKALARer Zeitcursor (kein tA/tB-Paar) — ein Cursor steuert Bus und Kurvenpunkt synchron |
 | `klein/` | **kein Motor**, sondern die gemeinsame Basis der Kleinfiguren: eine Szene, Regler/Schalter, optional Zeitablauf | `kl<n>_` | kleinere Abbildungen, die nur im Skript leben (keine Stand-alone-Sim, kein Sim-Link). Eine Figur = eine `def`-Datei `klein/<name>.js` + eine Zeile in `klein/index.js`; Pfeile als gezeichnete Dreiecke (keine Marker), Farben als Inline-`var(--kb-…)`. Ablauf: Skill `interaktive-kleinfigur` |
 
@@ -136,6 +137,7 @@ dieses Repos — wurde nach `kreisbewegung/lib/` mitportiert);
 CSV-Export, Akkordeon — wurde nicht gebraucht);
 `atwood` ← `Project_atwood_simulation` (ui.js, Theme, CSV-Export nicht gebraucht);
 `umlenkrollen` ← `Project_3massen_umlenkrollen_simulation` (ui.js nicht portiert, der Auto-Zoom daraus als `render.js::fitViewBox`);
+`rollen` ← `Project_rolling_bodies_simulation` (ui.js, Vergleichskörper, Energiebalken, Randpunkte P1–P4 nicht portiert);
 `bus_weg_zeit` hat keine Quell-Sim.
 
 `kreisbewegung` nutzt **nicht** `factory.js` — sein Interaktionsmodell
