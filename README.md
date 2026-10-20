@@ -24,7 +24,7 @@ mitlaufen. Entstanden für die Physik-Vorlesung im Fachbereich 8 der
 
 ## Was drin ist (Arbeitsstand)
 
-- **Vier Themenkomplexe und ein Anhang** (Stand: 18 Kapitel-Fragmente, aus dem
+- **Vorwort, vier Themenkomplexe, ein Anhang und ein Stichwortverzeichnis** (Stand: 20 Kapitel-Fragmente, aus dem
   LaTeX-Skript `v0.13` transkribiert): **TK 0** Grundlagen, **TK 1** Mechanik
   (Kinematik, Dynamik, Bezugssysteme/Scheinkräfte, Stöße, Gravitation,
   Drehbewegung/Kreisbahnen), **TK 2** Elektromagnetismus, **TK 3** Schwingungen
@@ -50,7 +50,8 @@ mitlaufen. Entstanden für die Physik-Vorlesung im Fachbereich 8 der
   Ablaufsteuerung, Analyse-Werten und Vergleichskurven; je Figur ein Link zur
   zugehörigen vollständigen Stand-alone-Simulation.
 - **Lesekomfort**: Kapitelnavigation mit Seitenfortschritt, Inhaltsverzeichnis
-  mit Suche, drei Spaltenbreiten, fünf Textgrößen, Dunkelmodus, wählbare
+  mit Suche, Stichwortverzeichnis mit allen Begriffen des Druckindex (Sprung an
+  die Fundstelle), drei Spaltenbreiten, fünf Textgrößen, Dunkelmodus, wählbare
   Farbpaletten (auch CVD).
 - **Gemeinsame Gestaltung mit dem gedruckten Skript** (seit v1.48.0): dieselben
   Schriften wie im LaTeX-Satz (TeX Gyre Pagella und Heros — die OpenType-
@@ -87,7 +88,7 @@ python3 -m http.server 8000
 |---|---|
 | `InteraktivesSkript_WIP/` | **die Site** — hier finden alle Änderungen statt |
 | `InteraktivesSkript_WIP/index.html` | Grundgerüst (Kopfleiste, Overlays, Kapitel-Platzhalter) |
-| `InteraktivesSkript_WIP/chapters/` | 17 HTML-Fragmente (TK 0–3), zur Laufzeit eingehängt |
+| `InteraktivesSkript_WIP/chapters/` | 20 HTML-Fragmente (Vorwort, TK 0–3, Anhang A, Stichwortverzeichnis), zur Laufzeit eingehängt |
 | `InteraktivesSkript_WIP/src/` | ES-Module: `main.js` + Kern, Seiten, Shell, Druck, `figures/` (12 Motoren + 35 Aspekt-Figuren) |
 | `InteraktivesSkript_WIP/bilder/` | statische Abbildungen (auch Druck-Fallback) |
 | `BACKLOG.md` | Roadmap und offene Punkte (Index; ein Item je Datei in `backlog/`) |

@@ -55,6 +55,10 @@ center.js      Auto-Zentrierung des Papierbereichs (#content) im Fenster. (A) Fe
                Ein Breiten-Modus-Wechsel ist ein expliziter Layout-Wechsel (kein "aktives
                Scrollen") und setzt die Aussetzung zurück. Kein Import — Rückführung aus
                set_width_mode läuft zyklusfrei über window.center_recenter.
+stichworte.js  init_stichwortverzeichnis() — baut nach paginate() das Register
+               (ch_Z_stichwortverzeichnis.html) aus allen [data-stichwort] der
+               Kapitel (\point/\mar der Quelle, gesetzt von stichworte.py);
+               Links sind #sw-<n>, gesprungen wird ueber den Anker-Handler in main.js
 footnotes.js   Fußnoten als aufklappbare Info-Marker: aus <span class="fussnote"> im
                Fließtext (v0.13-\footnote-Stellen) wird ein kleines (i), das den Text
                unter dem Absatz aufklappt. Umwandlung im JS statt im Kapitel-Markup,
