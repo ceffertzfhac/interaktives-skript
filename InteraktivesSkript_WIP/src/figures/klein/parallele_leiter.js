@@ -162,7 +162,7 @@ export default {
         { key: 'ladung', label: 'Ladungsträger zeigen', an: true },
     ],
     zeit: { bis: 1e6, schleife: true, auto: true, nurAnimation: true },
-    hinweis: 'Abstand und Auslenkung im selben Maßstab, die Leiterlänge nicht (\\(l = 1\\,\\mathrm{m}\\)). Die Ladungsträger wandern umso schneller, je größer der Strom.',
+    hinweis: 'Abstand und Auslenkung im selben Maßstab, die Leiterlänge nicht (\\(l = 1\\,\\mathrm{m}\\)). Die Ladungsträger wandern umso schneller, je größer der Strom (Geschwindigkeit stark übertrieben).',
     legende: [
         { farbe: 'kb-rx', text: 'Strom \\(I\\), Ladungsträger' },
         { farbe: 'kb-alpha', text: 'Lorentzkraft' },
