@@ -1872,6 +1872,10 @@ input[type="range"]::-moz-range-track {
 .toc_tk_group.toc_tk_collapsed .toc_tk_chevron { transform: rotate(-90deg); }
 .toc_tk_group.toc_tk_collapsed .toc_tk_body { display: none; }
 .toc_tk_body { padding: 6px 0 0 14px; }
+/* Einzelseite ohne Themenkomplex (Vorwort): TK-Kopfzeile ohne Nummer und
+   Chevron, navigiert direkt (ui.js::renderTocEinzelseite). */
+.toc_group.toc_einzelseite { border: none; box-shadow: none; background: none; margin-bottom: 18px; }
+.toc_group.toc_einzelseite.toc_group_current .toc_tk_title { color: var(--teal-dark); }
 #toc_content .toc_empty_state {
     text-align: center;
     padding: 40px 20px;
@@ -2533,3 +2537,12 @@ html {
     scroll-snap-align: start;
     scroll-margin-top: calc(var(--kopf-h, 64px) + var(--anker-luft, 12px));
 }
+
+/* Titelblock des Vorworts (ch_00_vorwort.html) — die Titelseite des
+   Druckskripts, rechtsbuendig und serifenlos wie dort (\begin{flushright}
+   \sffamily). */
+.titelblock { text-align: right; font-family: var(--font-ui); margin: 0.5em 0 2em; }
+.titelblock p { margin: 0 0 0.9em; }
+.titelblock-titel { font-size: 1.6em; font-weight: 700; line-height: 1.25; }
+.titelblock-art { font-size: 1.4em; font-weight: 700; }
+.titelblock-semester { font-size: 1.2em; }

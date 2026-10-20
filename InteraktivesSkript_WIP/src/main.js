@@ -424,6 +424,17 @@ function ladeblende_aus() {
     if (paper) paper.removeAttribute("aria-busy");
 }
 
+// Vorwort (ch_00_vorwort.html): \aktuellesSemester rechnet der Druck aus dem
+// Datum (ab Juli das neue Wintersemester), \today wird im WIP zur Version
+// der Kopfleiste. Beides nach loadChapters(), vor dem ersten Typeset.
+function fill_vorwort_platzhalter() {
+    const d = new Date(), j = d.getFullYear();
+    const semester = d.getMonth() + 1 > 6 ? `Wintersemester ${j}/${j + 1}` : `Wintersemester ${j - 1}/${j}`;
+    document.querySelectorAll('.aktuelles-semester').forEach(e => { e.textContent = semester; });
+    const v = document.getElementById('header_version');
+    document.querySelectorAll('.skript-version').forEach(e => { e.textContent = v ? 'Version ' + v.textContent.trim() : ''; });
+}
+
 async function init() {
     ladeblende_an();
     bind_events();
@@ -434,6 +445,7 @@ async function init() {
     // den Kapitel-DOM loslaeuft (highlight boxes, paginate, toc, shell,
     // figure panels, numbering). await, damit die Injektion steht.
     await loadChapters();
+    fill_vorwort_platzhalter();
     generate_highlight_boxes();
     safari_bug();
     // paginate() muss vor generate_toc()/init_shell() laufen: beide lesen das

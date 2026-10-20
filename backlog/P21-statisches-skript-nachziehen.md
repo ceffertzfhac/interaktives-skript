@@ -740,6 +740,34 @@ Voreinstellung angelegt.
 
 ---
 
+#### P21-A19 · Vorwort, „Abbildungen und interaktive Animationen": interaktives Skript und ILIAS nennen
+
+- **Status:** **entschieden 2026-10-20: nachziehen** (Regel aus P21-A16 „beide
+  nennen", dort ausdrücklich für die Vorwort-Migration vorgemerkt). Im WIP
+  umgesetzt mit der Migration des Vorworts (P12-D1, `ch_00_vorwort.html`).
+  Umsetzung im Druck offen → P21-14.
+- **Was anders ist:** v0.13 verweist für die Animationen nur auf ILIAS. Beide
+  Fassungen nennen jetzt zuerst das interaktive Skript, dann ILIAS.
+  **Medienbedingter Unterschied:** das WIP sagt „in diesem Skript direkt im
+  Text" und beschreibt kurz Lupe und Simulations-Link, der Druck nennt die
+  Adresse. Der erste Satz „Dieses Skript liest sich noch wie ein klassisches
+  Buch." bleibt im Druck stehen (dort richtig), im WIP entfällt er (dort
+  falsch). Der übrige Absatz bleibt in beiden Fassungen wörtlich.
+- **Nummern:** **keine** (Vorwort, `\frontmatter`).
+
+`Input/v0.13/pskript_preface_v1_gmni.tex`, Absatz unter
+`\subsubsection{Abbildungen und interaktive Animationen}` — die Sätze
+
+```latex
+Allerdings gibt es zu vielen Abbildungen, die Sie in diesem Buch finden, schon interaktive Animationen. Diese finden Sie im ILIAS Lernraum zur Physikvorlesung unter ,,Zusatzmaterialien - Interaktive Animationen''.
+```
+
+ersetzen durch:
+
+```latex
+Allerdings gibt es zu vielen Abbildungen, die Sie in diesem Buch finden, schon interaktive Animationen. Viele davon finden Sie im interaktiven Skript (\url{https://ceffertzfhac.github.io/interaktives-skript/}) direkt im Text, weitere im ILIAS Lernraum zur Physikvorlesung unter ,,Zusatzmaterialien - Interaktive Animationen''.
+```
+
 ### Medienbedingte Unterschiede (dokumentiert, nichts nachzuziehen)
 
 Vollständigkeitshalber hier gelistet, damit niemand sie für vergessene
@@ -936,6 +964,11 @@ des Fragments.
   0 Fehler, keine undefinierten Verweise, zusätzlich nur zwei harmlose
   Float-Meldungen. Im WIP die statischen Unterschriften von Abb. 1.18–1.20
   angeglichen (v1.61.4). **Nicht gepusht** (Quell-Repo `ahead 7`).
+
+- [ ] **P21-14 Vorwort: interaktives Skript und ILIAS nennen** — **eingetragen
+  2026-10-20** (P12-D1). Ein Satzpaar in `pskript_preface_v1_gmni.tex`,
+  Wortlaut im Register **P21-A19**. Nummernneutral. Nach dem Neubau prüfen:
+  `\url` im Vorwort ohne Log-Fehler.
 
 - [x] **P21-10 Freigegebene Tippfehler (47 Einträge) im Druckskript korrigieren** —
   **eingetragen 2026-10-15** (Nutzerfreigabe). Liste mit Datei, Stelle und

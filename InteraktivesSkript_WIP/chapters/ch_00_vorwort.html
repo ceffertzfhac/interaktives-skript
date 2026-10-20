@@ -1,0 +1,52 @@
+<!-- ch_00_vorwort.html — v0.13-Vorwort (Titelseite + „Zum Inhalt des Skripts",
+     „Muss ich wirklich dieses Skript lesen?", „Abbildungen und interaktive
+     Animationen", „Hinweise"), Transkription aus
+     Input/v0.13/pskript_preface_v1_gmni.tex (\frontmatter, vor Kapitel 0).
+     BACKLOG P12-D1 (+ D2: der Abschnitt „Abbildungen und interaktive
+     Animationen" IST die v0.13-Seite ii, ein eigenes Verzeichnis gibt es im
+     Druck nicht). Eingebunden ohne Themenkomplex (kein data-tk-num) -> eigene
+     Seite vor TK 0, im Inhaltsverzeichnis ohne TK-Huelle.
+
+     INHALTLICHE ABWEICHUNG (P21-A19, Status „entschieden: nachziehen" nach der
+     Regel aus P21-A16 „beide nennen"): der Absatz „Abbildungen und interaktive
+     Animationen" nennt zuerst das interaktive Skript, dann ILIAS. Im WIP
+     „in diesem Skript direkt im Text" + Lupe/Simulation (medienbedingt), im
+     Druck mit Adresse — der einzusetzende LaTeX-Text steht in P21-A19.
+
+     DARSTELLUNGSBEDINGT (kein P21-Eintrag, s. chapters/CLAUDE.md):
+     - h2 „Vorwort": im PDF hat die Titelseite keine Ueberschrift; im WIP braucht
+       die Seite eine (Seitenregister, Inhaltsverzeichnis). Feste Seiten-Id
+       p-vorwort (data-page-id), weil die Ueberschrift keine Nummer traegt.
+     - \aktuellesSemester wird wie im Druck aus dem Datum berechnet
+       (.aktuelles-semester, main.js), „Letztmalig aktualisiert am \today" wird
+       zur Versionsnummer der Kopfleiste (.skript-version) — das WIP hat kein
+       Uebersetzungsdatum.
+     - Das Logo der Titelseite steht im WIP schon in der Kopfleiste.
+     - \texttt{c.effertz@…} als mailto-Link, \underline als <u>. -->
+
+<section>
+    <h2 class="inhaltsverzeichnis" data-page-id="p-vorwort">Vorwort</h2>
+
+    <div class="titelblock">
+        <p class="titelblock-titel">PHYSIK<br>für Studierende des Maschinenbaus, der Mechatronik und des Wirtschaftsingenieurwesens</p>
+        <p class="titelblock-art">Skript</p>
+        <p class="titelblock-semester"><span class="aktuelles-semester">Wintersemester</span></p>
+        <p class="titelblock-autor">Prof. Dr. rer. nat. Christian Effertz<br>FH Aachen – Fachbereich 8</p>
+    </div>
+
+    <h4>Zum Inhalt des Skripts</h4>
+    <p>Dieses Dokument basiert auf der Physikvorlesung, wie ich sie im Wintersemester 2024/25 gehalten habe und auch im aktuellen Semester zu halten gedenke. Es soll Studierenden, die am Fachbereich 8 der FH Aachen Physik hören, als Lernhilfe dienen. Die konkreten im jeweiligen Semester in Vorlesung, Übung und Praktikum behandelten Themen können jedoch vom Inhalt dieses Skripts abweichen. Daher ist es unzulässig, vom Inhalt des Skripts auf die Themenauswahl in den Physikklausuren des Fachbereichs 8 Rückschlüsse zu ziehen. Das Skript wird im Laufe des Semesters kontinuierlich ergänzt, bitte laden Sie daher regelmäßig die neueste Version herunter.</p>
+
+    <h4>Das Skript ist doch viel zu lang, wer soll das denn alles lesen? – ODER: <u>Muss</u> ich wirklich dieses Skript lesen?</h4>
+    <p>Ganz klar: Nein! Das Skript ist sehr ausführlich gehalten, was für einige von Ihnen eventuell abschreckend wirken könnte. Dabei ist es für das Verständnis der Physikvorlesung am FB 8 sowie für das (sehr gute) Bestehen der Klausur nicht unbedingt notwendig, das Skript zu lesen. Vielen mag es genügen, die Vorlesungen zu besuchen, die Vorlesungsfolien vor- oder nachzubereiten oder die Vorlesungsaufzeichnungen, die ich als Video im ILIAS Lernraum zur Verfügung stelle, anzusehen. Andere jedoch werden es bevorzugen, bei der Vor- oder Nachbereitung statt der Vorlesungsfolien das Skript zu lesen. Wieder andere werden es als nützlich empfinden, das Skript als Nachschlagewerk zu verwenden, wenn sie in der Vorlesung oder Übung etwas nicht verstanden haben. Ob und wie Sie das Skript nutzen, bleibt ganz Ihnen überlassen. Das Skript ist also als <u>rein optionale Ergänzung und als Lernhilfe</u> gedacht, und definitiv nicht als verpflichtende Lektüre. <u>Jede*r von Ihnen lernt anders</u>, und Sie können selbst entscheiden, ob und wie Sie das Skript nutzen möchten.</p>
+
+    <h4>Abbildungen und interaktive Animationen</h4>
+    <p>Zu vielen Abbildungen dieses Skripts gibt es interaktive Animationen. Viele davon finden Sie in diesem Skript direkt im Text: Sie lassen sich dort abspielen und verändern, über die Lupe vergrößert mit Bedienfeld und Analyse öffnen, und zu den meisten führt ein Link zur ausführlichen Simulation. Weitere Animationen finden Sie im ILIAS Lernraum zur Physikvorlesung unter „Zusatzmaterialien - Interaktive Animationen“. Dort können Sie die Abbildungen in Bewegung sehen und mit ihnen interagieren. Ich empfehle Ihnen, diese Animationen zu nutzen, um ein besseres Verständnis der physikalischen Zusammenhänge zu erlangen. Ob eine Abbildung im Skript durch eine Animation ergänzt wird, wird meistens im Skript vermerkt. In Einzelfällen kann es jedoch vorkommen, dass eine (neue) Animation noch nicht im Skript vermerkt ist. Schauen Sie also gerne regelmäßig im ILIAS Lernraum vorbei, ob es neue Animationen gibt.</p>
+
+    <h4>Hinweise</h4>
+    <p>Dieses Dokument einschließlich aller seiner Teile ist urheberrechtlich geschützt. Jede Verwendung außerhalb der engen Grenzen des Urheberrechtsgesetzes ohne Zustimmung des Autors ist unzulässig. Das gilt auch für die Vervielfältigung, Übersetzung sowie die Einspeicherung und Verarbeitung in elektronischen Systemen. Das Skript ist ausschließlich zur Nutzung durch Studierende des Fachbereichs 8 der FH Aachen freigegeben, die im <span class="aktuelles-semester">Wintersemester</span> an der Physikvorlesung teilnehmen. Jegliche andere Nutzung, Vervielfältigung, Veränderung oder Verbreitung – auch in Teilen, Ausschnitten oder Fragmenten – ist untersagt.</p>
+
+    <p>Dieses Dokument befindet sich derzeit im Entwurfsstadium, d.&nbsp;h. es wird fortlaufend weiterentwickelt, erweitert und verbessert, um Ihren Bedürfnissen als Studierende bestmöglich gerecht zu werden. Daher ist dieses Dokument bei Weitem noch nicht perfekt und enthält sicherlich noch einige Fehler, sowohl sprachlicher als auch möglicherweise sachlicher Art. Sollten Sie Fehler (sowohl sachlicher Natur als auch Tippfehler oder grammatikalische Ungenauigkeiten) entdecken, freue ich mich sehr über eine Mitteilung an: <a href="mailto:c.effertz@fh-aachen.de"><code>c.effertz@fh-aachen.de</code></a>. Zukünftige Generationen von Studierenden werden es Ihnen danken!</p>
+
+    <p><strong>Stand:</strong> <span class="skript-version"></span></p>
+</section>

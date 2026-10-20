@@ -46,6 +46,9 @@ export function titelNummer(text) {
 }
 
 function slugFor(headingEl, index) {
+    // Feste Id fuer Seiten ohne Nummer (Vorwort): sonst 'p-<Index>', und jede
+    // davor eingefuegte Seite verschoebe sie (geteilte Links, gemerkte Seite).
+    if (headingEl.dataset.pageId) return headingEl.dataset.pageId;
     const n = titelNummer(headingEl.textContent);
     return n ? 'p-' + n.replace(/\./g, '-') : 'p-' + index;
 }

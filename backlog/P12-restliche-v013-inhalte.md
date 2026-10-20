@@ -228,10 +228,18 @@ ergänzen oder neue `ch_01b_*`/nach Topic splitten — vor P12-A1 entscheiden.*
 
 ### P12-D — Quasi-Content
 
-- [ ] **P12-D1 Vorwort/Preface** — (`pskript_preface_v1_gmni.tex`, 4.6 KB). Vor
-  TK 0 einbinden? *(S)*
-- [ ] **P12-D2 „Abbildungen und interaktive Animationen"-Übersicht** (S.ii) —
-  Index der Abb./Animationen. Generieren aus Figuren-Registry. *(S)*
+- [x] **P12-D1 Vorwort/Preface** — (`pskript_preface_v1_gmni.tex`, 4.6 KB). Vor
+  TK 0 einbinden? *(S)* — **erledigt 2026-10-20 (v1.64.0)**:
+  `ch_00_vorwort.html`, eigene Seite `p-vorwort` vor TK 0 ohne
+  Themenkomplex (Inhaltsverzeichnis: eigene Kopfzeile, `renderTocEinzelseite`).
+  Titelblock + vier Abschnitte wörtlich; Semester wie im Druck aus dem Datum,
+  `\today` → Versionsnummer. Absatz zu den Animationen nach der Regel „beide
+  nennen" angepasst → **P21-A19/P21-14** (Druck offen). Nummerierung geprüft:
+  DOM-Harness bis auf die neue Seite identisch.
+- [x] **P12-D2 „Abbildungen und interaktive Animationen"-Übersicht** (S.ii) —
+  Index der Abb./Animationen. Generieren aus Figuren-Registry. *(S)* —
+  **entfällt (Nutzerentscheidung 2026-10-20):** S. ii ist im Druck kein
+  Verzeichnis, sondern der gleichnamige Abschnitt des Vorworts → mit D1 erledigt.
 - [ ] **P12-D3 Stichwortverzeichnis/Index** (S.399) — `makeindex`-Output aus v0.13;
   im WIP statisch nachtippen oder generieren. *(M)*
 

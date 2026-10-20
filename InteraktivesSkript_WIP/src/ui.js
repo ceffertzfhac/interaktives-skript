@@ -138,7 +138,9 @@ export function generate_toc(){
 
     tkGroups.forEach(entry => {
         if (!entry.tk) {
-            entry.kapitel.forEach(g => renderTocKapitel(g, inner, current));
+            entry.kapitel.forEach(g => (g.subs.length
+                ? renderTocKapitel(g, inner, current)
+                : renderTocEinzelseite(g, inner, current)));
             return;
         }
         const tkEl = document.createElement("div");
@@ -221,6 +223,25 @@ function renderTocKapitel(g, container, current) {
         if (g.subs.length === 0) return; // navigiert bereits, s.o.
         groupEl.classList.toggle("toc_group_collapsed");
     });
+}
+
+// Einzelseite ohne Themenkomplex und ohne Abschnitte (Vorwort, P12-D1): eine
+// Zeile in der Optik der Themenkomplex-Koepfe, die direkt navigiert -- als
+// Kapitelkarte stuende sie mit leerem, aufgeklapptem Rumpf da. Bleibt eine
+// .toc_group, damit toc_filter() sie wie jedes Kapitel findet.
+function renderTocEinzelseite(g, container, current) {
+    const el = document.createElement("div");
+    el.className = "toc_group toc_einzelseite" + (g.chapter === current ? " toc_group_current" : "");
+    el.dataset.tocSearch = g.chapter.title.toLowerCase();
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "toc_tk_header";
+    btn.innerHTML = "<span class='toc_tk_title'>" + g.chapter.title + "</span>";
+    btn.dataset.action = "goto_page";
+    btn.dataset.arg = g.chapter.id;
+    btn.addEventListener("click", () => toc());
+    el.appendChild(btn);
+    container.appendChild(el);
 }
 
 // Position-Anzeige in der TOC-Leiste: die aktuelle Seite, keine erfundene
