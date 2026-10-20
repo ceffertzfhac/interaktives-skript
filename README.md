@@ -51,7 +51,8 @@ mitlaufen. Entstanden für die Physik-Vorlesung im Fachbereich 8 der
   Ablaufsteuerung, Analyse-Werten und Vergleichskurven; je Figur ein Link zur
   zugehörigen vollständigen Stand-alone-Simulation.
 - **Lesekomfort**: Kapitelnavigation mit Seitenfortschritt, Inhaltsverzeichnis
-  mit Suche, Stichwortverzeichnis mit allen Begriffen des Druckindex (Sprung an
+  und Volltextsuche über das ganze Skript (Lupe in der Kopfleiste, Strg+K;
+  Sprung an die Fundstelle mit markiertem Suchwort), Stichwortverzeichnis mit allen Begriffen des Druckindex (Sprung an
   die Fundstelle), drei Spaltenbreiten, fünf Textgrößen, Dunkelmodus, wählbare
   Farbpaletten (auch CVD).
 - **Gemeinsame Gestaltung mit dem gedruckten Skript** (seit v1.48.0): dieselben
