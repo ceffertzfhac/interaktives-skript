@@ -166,7 +166,11 @@ function captureEqLatex(html) {
     let m;
     while ((m = env.exec(source)) !== null) {
         const envName = m[1].replace(/\*$/, '');
-        const inner = decodeEntities(m[2].replace(/\\label\{[^}]+\}/, '')).trim();
+        // ALLE \label entfernen: eine align mit zwei Zeilen traegt zwei (z. B.
+        // eq_stoss_loesung_v1/_v2) — ein uebrig gebliebenes \label stuende in
+        // der Physik-Sektion ein zweites Mal im Dokument. Abgelegt wird die
+        // ganze Umgebung unter dem ERSTEN Label.
+        const inner = decodeEntities(m[2].replace(/\\label\{[^}]+\}/g, '')).trim();
         if (!inner) continue;
         const label = (m[2].match(/\\label\{([^}]+)\}/) || [])[1];
         if (!label) continue;
