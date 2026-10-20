@@ -104,21 +104,23 @@ function feder_zeichnen(z, x1, x2, y) {
     z.el('path', { d, style: { fill: 'none', stroke: 'var(--kb-text2)', strokeWidth: '1.6', strokeLinejoin: 'round' } });
 }
 
-// Ladungstraeger entlang eines Pfades (Punkte [x,y] in Stromrichtung);
-// gleiche Dichte, Tempo ∝ I.
-function ladungen(z, pfad, I) {
+// Ladungstraeger entlang eines Pfades (Punkte [x,y] in technischer
+// Stromrichtung); gleiche Dichte, Tempo ∝ I. elektronen: „−" und gegen die
+// technische Stromrichtung (physikalische Stromrichtung) — derselbe Strom.
+function ladungen(z, pfad, I, elektronen) {
     if (I <= 0) return;
+    if (elektronen) pfad = pfad.slice().reverse();
     const n = 11, v = 0.0035 * I;          // Pfadlaengen je Sekunde
     for (let k = 0; k < n; k++) {
         const u = ((k / n + v * z.t) % 1 + 1) % 1;
         const f = u * (pfad.length - 1), i = Math.min(Math.floor(f), pfad.length - 2), r = f - i;
         const x = pfad[i][0] + r * (pfad[i + 1][0] - pfad[i][0]);
         const y = pfad[i][1] + r * (pfad[i + 1][1] - pfad[i][1]);
-        // positive Ladung (technische Stromrichtung), leicht transparent, mit „+"
+        // Ladung leicht transparent, mit Vorzeichen „+" bzw. „−"
         z.el('circle', { cx: x, cy: y, r: 6, style: { fill: 'var(--kb-rx)', fillOpacity: '0.6', stroke: 'var(--kb-rx)', strokeWidth: '1' } });
-        const plus = { stroke: 'var(--kb-surface)', strokeWidth: '1.6', strokeLinecap: 'round' };
-        z.el('line', { x1: x - 3.2, y1: y, x2: x + 3.2, y2: y, style: plus });
-        z.el('line', { x1: x, y1: y - 3.2, x2: x, y2: y + 3.2, style: plus });
+        const strich = { stroke: 'var(--kb-surface)', strokeWidth: '1.6', strokeLinecap: 'round' };
+        z.el('line', { x1: x - 3.2, y1: y, x2: x + 3.2, y2: y, style: strich });
+        if (!elektronen) z.el('line', { x1: x, y1: y - 3.2, x2: x, y2: y + 3.2, style: strich });
     }
 }
 
@@ -160,6 +162,7 @@ export default {
     schalter: [
         { key: 'entgegen', label: 'Ströme entgegengerichtet', an: false },
         { key: 'ladung', label: 'Ladungsträger zeigen', an: true },
+        { key: 'elektronen', label: 'Elektronen statt positiver Ladungen', an: false },
     ],
     zeit: { bis: 1e6, schleife: true, auto: true, nurAnimation: true },
     hinweis: 'Abstand und Auslenkung im selben Maßstab, die Leiterlänge nicht (\\(l = 1\\,\\mathrm{m}\\)). Die Ladungsträger wandern umso schneller, je größer der Strom (Geschwindigkeit stark übertrieben).',
@@ -202,8 +205,8 @@ export default {
                 z.text(x + dx, Y0 - 18, `\\text{Leiter ${name}}`);
             }
             if (z.s.ladung) {
-                ladungen(z, [[xa, Y1 - 6], [xa, Y0 + 6]], ia);
-                ladungen(z, abst ? [[xb, Y0 + 6], [xb, Y1 - 6]] : [[xb, Y1 - 6], [xb, Y0 + 6]], ib);
+                ladungen(z, [[xa, Y1 - 6], [xa, Y0 + 6]], ia, z.s.elektronen);
+                ladungen(z, abst ? [[xb, Y0 + 6], [xb, Y1 - 6]] : [[xb, Y1 - 6], [xb, Y0 + 6]], ib, z.s.elektronen);
             }
             strompfeil(z, xa - R - 18, ia, 1, 'A', -1);
             strompfeil(z, xb + R + 18, ib, abst ? -1 : 1, 'B', 1);
@@ -253,8 +256,8 @@ export default {
                 style: { fill: 'none', stroke: 'color-mix(in srgb, var(--kb-text) 30%, var(--kb-surface))', strokeWidth: '13' } });
         }
         if (z.s.ladung) {
-            ladungen(z, pfadA, ia);
-            ladungen(z, abst ? pfadB.slice().reverse() : pfadB, ib);
+            ladungen(z, pfadA, ia, z.s.elektronen);
+            ladungen(z, abst ? pfadB.slice().reverse() : pfadB, ib, z.s.elektronen);
         }
         // weiter aussen und oben: bei Abstossung beult die Folie nach aussen
         strompfeil(z, XA - 62, ia, 1, 'A', -1, Y0 + 50);
