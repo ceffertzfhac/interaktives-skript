@@ -86,6 +86,13 @@
 .aspekt-figur[data-motor="rollen"] .rl-lbl-r  { fill: var(--rl-r);  color: var(--rl-r); }
 .aspekt-figur[data-motor="rollen"] .rl-lbl-m  { fill: var(--rl-m);  color: var(--rl-m); }
 .aspekt-figur[data-motor="rollen"] .rl-lbl-a  { fill: var(--rl-a);  color: var(--rl-a); }
+/* Halo in Flaechenfarbe: die Beschriftungen liegen auf dem Koerper, dem
+   Drehsinn-Bogen oder den gestrichelten Linien (Sichtung 2026-10-20, v. a.
+   \vec a grau auf Rot). Pfade im MathJax-SVG: 1 em = 1000 Einheiten, also
+   120 ≈ 1,7 px Rand bei 14 px. */
+.aspekt-figur[data-motor="rollen"] g.tex-label.rl-vec-label path {
+    paint-order: stroke; stroke: var(--kb-surface); stroke-width: 120px; stroke-linejoin: round;
+}
 /* Schalter-Beschriftung im Panel: Text in normaler Farbe (Lesbarkeit), die
    Farbe traegt die Legende darunter. */
 .aspekt-figur[data-motor="rollen"] .vis-control-label { color: var(--kb-text); }

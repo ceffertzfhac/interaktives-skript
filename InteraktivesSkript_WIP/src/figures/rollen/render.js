@@ -104,14 +104,15 @@ export function setupScene() {
     class: 'rl-ramp',
   }));
   g.appendChild(el('line', { x1: 0, y1: GROUND_Y, x2: f2(top.x), y2: GROUND_Y, class: 'rl-ground' }));
-  // Winkel α am Fuss (Vorlage: Bogen im Dreieck, α darin)
-  const rA = 55, al = store.alpha_rad;
+  // Winkel α am Fuss (Vorlage: Bogen im Dreieck, α darin). Radien so gross,
+  // dass das F_R-Label nicht auf α liegt, wenn der Koerper unten ankommt.
+  const rA = 100, al = store.alpha_rad;
   g.appendChild(el('path', {
     d: `M ${FOOT_X + rA} ${GROUND_Y} A ${rA} ${rA} 0 0 0 ${f2(FOOT_X + rA * Math.cos(al))} ${f2(GROUND_Y - rA * Math.sin(al))}`,
     class: 'rl-angle-arc',
   }));
   const ta = el('text', {
-    x: f2(FOOT_X + 76 * Math.cos(al / 2)), y: f2(GROUND_Y - 76 * Math.sin(al / 2)),
+    x: f2(FOOT_X + 122 * Math.cos(al / 2)), y: f2(GROUND_Y - 122 * Math.sin(al / 2)),
     class: 'rl-scene-label', 'text-anchor': 'middle', 'dominant-baseline': 'middle',
   });
   g.appendChild(ta);
@@ -230,13 +231,17 @@ export function updateScene(t) {
   // Haftreibung am Auflagepunkt hangaufwaerts
   setArrow(q('vec_fr'), cp.x, cp.y, d.up.x * FR * K, d.up.y * FR * K, onF);
   const frTip = { x: cp.x + d.up.x * FR * K, y: cp.y + d.up.y * FR * K };
-  setLabel(q('lbl_fr'), frTip.x + d.out.x * 16 + 4, frTip.y + d.out.y * 16, 'start', onF);
+  // Beschriftung hangaufwaerts hinter Koerper und Drehsinn-Bogen: direkt ueber
+  // der kurzen Spitze laege sie auf dem Kreisumriss (Sichtung 2026-10-20).
+  const frAt = Math.max(FR * K + 6, 0.75 * store.R_m * PPM);
+  setLabel(q('lbl_fr'), cp.x + d.up.x * frAt + d.out.x * 12, cp.y + d.up.y * frAt + d.out.y * 12, 'start', onF);
 
   // Hebelarm r: von der Drehachse zum Angriffspunkt der drehenden Kraft
   const rFrom = auflage ? cp : sp, rTo = auflage ? sp : cp;
   setArrow(q('vec_r'), rFrom.x, rFrom.y, rTo.x - rFrom.x, rTo.y - rFrom.y, onM);
-  const rMid = { x: (rFrom.x + rTo.x) / 2, y: (rFrom.y + rTo.y) / 2 };
-  setLabel(q('lbl_r'), rMid.x + d.up.x * 10, rMid.y + d.up.y * 10, 'start', onM);
+  // bei 72 % statt der Mitte: ausserhalb des Drehsinn-Bogens (Radius 0,55 R)
+  const rLbl = { x: rFrom.x + (rTo.x - rFrom.x) * 0.72, y: rFrom.y + (rTo.y - rFrom.y) * 0.72 };
+  setLabel(q('lbl_r'), rLbl.x + d.up.x * 9, rLbl.y + d.up.y * 9, 'start', onM);
 
   // Drehmoment ⊙ an der Drehachse + Drehsinn-Bogen (gegen den Uhrzeigersinn)
   const ring = q('m_ring'), dot = q('m_dot');
@@ -244,9 +249,12 @@ export function updateScene(t) {
     e.setAttribute('cx', f2(pv.x)); e.setAttribute('cy', f2(pv.y));
     e.setAttribute('visibility', onM ? 'visible' : 'hidden');
   });
-  if (auflage) setLabel(q('lbl_m'), pv.x + 17, pv.y + 15, 'start', onM);
-  else         setLabel(q('lbl_m'), pv.x + 13, pv.y - 15, 'start', onM);
   const rr = 0.55 * Rpx;
+  // \vec M ausserhalb des Drehsinn-Bogens: 1.71 rechts unten in der Ebene
+  // (rechts der F_⊥-Linie), 1.72 rechts oben innerhalb des Koerpers.
+  const mAng = (auflage ? -40 : 55) * Math.PI / 180, mRad = rr + 14;
+  setLabel(q('lbl_m'), pv.x + mRad * Math.cos(mAng), pv.y - mRad * Math.sin(mAng),
+           auflage ? 'start' : 'middle', onM);
   const a0 = -100 * Math.PI / 180;
   const a1 = 150 * Math.PI / 180 - ARROW_LEN / rr;   // Ende um die Spitze gekuerzt
   const P = ang => ({ x: pv.x + rr * Math.cos(ang), y: pv.y - rr * Math.sin(ang) });
@@ -312,7 +320,7 @@ export function updateGraph(time) {
   for (let yv = nMin; yv <= nMax + step * 0.01; yv = Math.round((yv + step) * 1e6) / 1e6) {
     const py = scaleY(yv);
     g.appendChild(el('line', { x1: P.left, y1: py, x2: P.left + PLOT_W, y2: py, class: 'grid-line' }));
-    const tx = el('text', { x: P.left - 5, y: py + 3.5, 'text-anchor': 'end', class: 'tick-label' });
+    const tx = el('text', { x: P.left - 8, y: py + 3.5, 'text-anchor': 'end', class: 'tick-label' });
     tx.textContent = fmt(yv, step < 1 ? (step < 0.1 ? 2 : 1) : 0);
     g.appendChild(tx);
   }
@@ -320,7 +328,9 @@ export function updateGraph(time) {
   for (let tv = 0; tv <= t_max + tStep * 0.01; tv = Math.round((tv + tStep) * 1e6) / 1e6) {
     const px = scaleT(Math.min(tv, t_max));
     g.appendChild(el('line', { x1: px, y1: P.top, x2: px, y2: H - P.bottom, class: 'grid-line' }));
-    const tx = el('text', { x: px, y: H - P.bottom + 13, 'text-anchor': 'middle', class: 'tick-label' });
+    // +16 wie die uebrigen Motoren, und die Null rechts der y-Achse: sonst
+    // stossen die beiden Nullen am Ursprung zusammen (Sichtung 2026-10-20).
+    const tx = el('text', { x: px, y: H - P.bottom + 16, 'text-anchor': tv === 0 ? 'start' : 'middle', class: 'tick-label' });
     tx.textContent = fmt(tv, tStep < 1 ? 1 : 0);
     g.appendChild(tx);
   }

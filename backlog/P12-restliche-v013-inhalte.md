@@ -291,14 +291,18 @@ pro Figur anhand Runbook-Vorlagenhierarchie [[feedback-vorlagen-hierarchie]].*
   und Legende in Ordnung; F_H am Auflagepunkt entspricht der Vorlage; der
   graue Bodenstreifen ist nötig (am Ende ragen F_G und F_⊥ hinein). Die
   Kollisionsprüfung hatte nur Label gegen Label/Pfeil gemessen, **nicht gegen
-  Körperumriss und Bögen** — daher übersehen. Offen, optisch:
-  - [ ] Label \(\vec F_R\) liegt auf dem Kreisumriss und dicht an \(\vec r\);
+  Körperumriss und Bögen** — daher übersehen. **Alle vier behoben (v1.62.2):**
+  Labels neu gesetzt (F_R hangaufwärts hinter Körper und Bogen, r bei 72 %,
+  M außerhalb des Drehsinn-Bogens), Halo in Flächenfarbe hinter allen
+  Kraft-Labels, α-Bogen größer, Null der t-Achse rechts der v-Achse; gesichtet
+  bei t = 0 / 0,5 s / Ende, hell und dunkel; Smoke, `cvd_check`, Breiten grün.
+  - [x] Label \(\vec F_R\) liegt auf dem Kreisumriss und dicht an \(\vec r\);
         der kurze F_R-Pfeil (1,12 N) verschwindet fast unter dem M-Ring.
-  - [ ] 1.71: Label \(\vec M\) liegt auf der gestrichelten F_⊥-Linie;
+  - [x] 1.71: Label \(\vec M\) liegt auf der gestrichelten F_⊥-Linie;
         1.72: \(\vec M\) auf dem Kreisumriss, \(\vec a\) grau auf Rot kaum lesbar.
-  - [ ] Am Ende (Körper am Fuß der Ebene): F_R-Label auf dem α-Bogen, Körper
+  - [x] Am Ende (Körper am Fuß der Ebene): F_R-Label auf dem α-Bogen, Körper
         dicht am x-Label des Koordinatenkreuzes.
-  - [ ] v(t)-Diagramm: die Nullen beider Achsen („0,0") überlappen am Ursprung.
+  - [x] v(t)-Diagramm: die Nullen beider Achsen („0,0") überlappen am Ursprung.
 - [ ] **P12-E4** 1.7: `stoss`. *(M)*
 - [ ] **P12-E5** 2.3: `lorentz_force`. *(M)*
 - [x] **P12-E6** 3.1: `federpendel`. *(M)* — **erledigt 2026-08-28**
