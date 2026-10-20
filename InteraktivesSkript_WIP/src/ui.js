@@ -7,6 +7,7 @@
 
 import { ge, show, hide, toggle_visibility, update_all, kopf_hoehe, ANKER_LUFT } from './core.js';
 import { getPages, showPage, getCurrentPage, titelNummer } from './pages.js';
+import { zeige_volltext, markierung_loeschen } from './suche.js';
 
 export let zoom_enabled = false;
 
@@ -79,6 +80,7 @@ export function toc(){
         clearTimeout(toc_hide_timer);
         container.classList.remove("toc_hiding");
         generate_toc(); // aktuelle Seite kann sich seit dem letzten Aufbau geaendert haben (Rail/Pagenav-Navigation)
+        markierung_loeschen();   // Suchwort-Markierung des letzten Treffers
         show("toc_container");
         document.body.classList.add("toc-open"); // blendet #header aus, s. styles.css
         toggle_body_scroll();
@@ -244,6 +246,25 @@ function renderTocEinzelseite(g, container, current) {
     container.appendChild(el);
 }
 
+// Suche oeffnen: Lupe in der Kopfleiste (data-action="suche"), Strg+K / Cmd+K
+// und „/" ausserhalb von Eingabefeldern. Das Suchfeld ist das des
+// Inhaltsverzeichnisses, es sucht in Titeln UND im Text (suche.js).
+// Strg+F bleibt bewusst die Browsersuche (findet nur auf der aktuellen Seite).
+export function suche_oeffnen() {
+    if (ge("toc_container").classList.contains("hidden")) toc();
+    const f = ge("toc_search");
+    if (f) { f.focus({ preventScroll: true }); f.select(); }
+}
+export function init_suche_tasten() {
+    document.addEventListener("keydown", e => {
+        const tippt = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
+        if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") || (e.key === "/" && !tippt)) {
+            e.preventDefault();
+            suche_oeffnen();
+        }
+    });
+}
+
 // Position-Anzeige in der TOC-Leiste: die aktuelle Seite, keine erfundene
 // "% gelesen"-Kennzahl (dafuer gibt es keine echte Fortschritts-Verfolgung,
 // s. CLAUDE.md-Entscheidung gegen erfundene Status-Icons).
@@ -284,6 +305,10 @@ export function toc_filter(query) {
         tk.style.display = shown ? "" : "none";
         if (shown && q !== "") tk.classList.remove("toc_tk_collapsed");
     });
+    // Volltext (suche.js): Treffer im Text unter den Kapiteltreffern; ein Klick
+    // schliesst das Inhaltsverzeichnis und springt an die Fundstelle.
+    if (q !== "" && zeige_volltext(inner, query, toc) > 0) anyVisible = true;
+    else if (q === "") { const v = inner.querySelector(".toc_volltext"); if (v) v.remove(); }
     let empty = inner.querySelector(".toc_empty_state");
     if (!anyVisible) {
         if (!empty) {

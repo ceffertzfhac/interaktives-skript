@@ -9,7 +9,8 @@ import { ge, interaktiv, generate_highlight_boxes, safari_bug, make_static,
          init_text_size_controls, adjust_text_size, set_width_mode,
          init_width_mode, toggle_settings, close_settings, set_palette,
          init_palette, typeset_seite, kopf_hoehe } from './core.js';
-import { generate_toc, offsetAnchor, scrollToAnchor, toc, toc_filter, kontakt, close_zoom, zoom, pause } from './ui.js';
+import { generate_toc, offsetAnchor, scrollToAnchor, toc, toc_filter, kontakt, close_zoom, zoom, pause, suche_oeffnen, init_suche_tasten } from './ui.js';
+import { init_suche } from './suche.js';
 import { init_print, check_print, from_qr, toggle_print_menu, close_print_menu, print_scope } from './print.js';
 import { paginate, showPage, getCurrentPage } from './pages.js';
 import { init_shell, toggle_drawer, close_drawer, chapter_prev, chapter_next, goto_page } from './shell.js';
@@ -366,6 +367,7 @@ function dispatch_click(e) {
         case "chapter_prev": chapter_prev(); break;
         case "chapter_next": chapter_next(); break;
         case "goto_page": goto_page(el.dataset.arg); break;
+        case "suche": suche_oeffnen(); break;
         default: break;
     }
 }
@@ -464,6 +466,10 @@ async function init() {
     init_aspekt_figuren();
     init_numbering();
     label_aspekt_figuren();   // Nummer der statischen Abb. in die interaktive Bildunterschrift
+    // Suchindex: nach Nummerierung und Bildunterschriften, VOR dem ersten
+    // MathJax-Lauf (Inline-Formeln noch als TeX-Quelle lesbar)
+    init_suche();
+    init_suche_tasten();
     // Farb-Nennungen der persistenten Palette in die (gerade gebauten) Captions
     // setzen, BEVOR MathJax typesetAfterLoad() läuft (die reinen Wort-Spans
     // fasst MathJax nicht an). init_palette() lief früher, fand noch keine

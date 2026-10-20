@@ -2562,3 +2562,19 @@ html.anker-sprung { scroll-snap-type: none; }
 @keyframes sw-aufleuchten { from { background: var(--teal-tint-2); } to { background: transparent; } }
 .sw-ziel { animation: sw-aufleuchten 2.4s ease-out; }
 @media (max-width: 700px) { .stichwortverzeichnis { column-count: 1; } }
+
+/* Volltextsuche (src/suche.js) im Inhaltsverzeichnis: Treffer unter den
+   Kapiteltreffern, Ort + Ausschnitt mit markiertem Suchwort; an der Fundstelle
+   markiert die CSS Custom Highlight API das Wort (::highlight), ersatzweise
+   blinkt der Block. */
+.toc_volltext { margin-top: 22px; }
+.toc_volltext_kopf { font-family: var(--font-ui); font-weight: 700; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); padding: 0 4px 8px; border-bottom: 1px solid var(--border); }
+.toc_volltext_treffer { display: block; padding: 9px 6px; border-bottom: 1px solid var(--border); text-decoration: none; color: var(--ink); }
+.toc_volltext_treffer:hover { background: var(--teal-tint); }
+.tv_ort { display: block; font-family: var(--font-ui); font-size: 13px; font-weight: 600; color: var(--teal-dark); }
+.tv_nr { font-family: var(--font-mono); }
+.tv_text { display: block; font-size: 14px; line-height: 1.45; color: var(--ink-2); margin-top: 2px; }
+.tv_text mark { background: var(--teal-tint-2); color: inherit; border-radius: 2px; padding: 0 1px; }
+::highlight(suchtreffer) { background: #ffe066; color: #000; }
+@keyframes such-aufleuchten { from { background: var(--teal-tint-2); } to { background: transparent; } }
+.such-ziel { animation: such-aufleuchten 2.4s ease-out; }

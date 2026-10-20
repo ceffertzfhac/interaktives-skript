@@ -55,6 +55,12 @@ center.js      Auto-Zentrierung des Papierbereichs (#content) im Fenster. (A) Fe
                Ein Breiten-Modus-Wechsel ist ein expliziter Layout-Wechsel (kein "aktives
                Scrollen") und setzt die Aussetzung zurück. Kein Import — Rückführung aus
                set_width_mode läuft zyklusfrei über window.center_recenter.
+suche.js       Volltextsuche: init_suche() indiziert nach der Nummerierung und VOR
+               dem ersten MathJax-Lauf die Textbloecke aller Seiten (Inline-TeX zu
+               Text vereinfacht); zeige_volltext() haengt die Treffer an das
+               Suchfeld des Inhaltsverzeichnisses (ui.js::toc_filter). Oeffnen per
+               Lupe/Strg+K/„/" in ui.js::suche_oeffnen; Markierung an der Fundstelle
+               ueber die CSS Custom Highlight API (kein DOM-Eingriff)
 stichworte.js  init_stichwortverzeichnis() — baut nach paginate() das Register
                (ch_Z_stichwortverzeichnis.html) aus allen [data-stichwort] der
                Kapitel (\point/\mar der Quelle, gesetzt von stichworte.py);

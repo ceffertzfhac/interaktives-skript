@@ -168,7 +168,7 @@
                  alt="Lehr- und Forschungsgebiet Physik, Fachbereich 8">
             <div id="header_brand">
                 <span id="header_eyebrow">FH Aachen · FB 8 · Physik</span>
-                <span id="span_title">Interaktives <br class="title-narrow-br">Skript <span id="header_version">v1.66.1</span><!-- Deutlich sichtbarer Hinweis, dass Umsetzung UND Inhalte Prototyp sind
+                <span id="span_title">Interaktives <br class="title-narrow-br">Skript <span id="header_version">v1.67.0</span><!-- Deutlich sichtbarer Hinweis, dass Umsetzung UND Inhalte Prototyp sind
                      (Nutzervorgabe). Details im Kontakt-Kasten und in DISCLAIMER.md. --><span id="header_prototyp" title="Prototyp: Umsetzung und Inhalte sind vorlaeufig und ungeprueft">Prototyp</span></span>
                 <span id="header_author">Prof. Dr. rer. nat. C. Effertz</span>
             </div>
@@ -216,6 +216,9 @@
                  Darkmode-Schalter. Feste Breite, damit nur die Krume schrumpft. -->
             <div id="header_controls">
                 <div id="toolbar">
+                    <button type="button" class="icon_button" data-action="suche" aria-label="Suchen" data-tip="Suchen" data-tip-desc="Durchsucht das ganze Skript (Strg+K)">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+                    </button>
                     <button type="button" class="icon_button" data-action="toggle_print_menu" aria-label="Drucken" data-tip="Drucken" data-tip-desc="Wählt den Umfang: Alles, Themenkomplex, Kapitel oder Abschnitt">
                         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 8V3h10v5M7 18H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 15h10v6H7z"/></svg>
                     </button>
@@ -321,7 +324,7 @@
                         <span class="toc_screen_eyebrow">FH Aachen · FB 8 · Physik</span>
                         <span class="toc_screen_heading">Inhaltsverzeichnis</span>
                     </div>
-                    <input type="search" id="toc_search" class="toc_search" placeholder="Kapitel oder Abschnitt suchen…" autocomplete="off" data-action="toc_search">
+                    <input type="search" id="toc_search" class="toc_search" placeholder="Im Skript suchen – Kapitel, Abschnitte und Text…" autocomplete="off" data-action="toc_search">
                     <div id="toc_position" class="toc_position"></div>
                     <button type="button" id="toc_close_btn" class="toc_close_btn" data-action="toc" aria-label="Inhaltsverzeichnis schließen" data-tip="Schließen">✕</button>
                 </div>
