@@ -23,7 +23,8 @@
    Jeder Block setzt WERT- UND ALIAS-Token (20 --kb-*, dazu 5 --gk-* fuer die
    Kapitel-1.1-Figur, --k11-kurve und 5 --at-* fuer die Atwood-Figur in 1.2,
    2 --ur-* fuer die Umlenkrollen-Figur, die F_G/F_S mit Atwood teilt,
-   7 --rl-* fuer die Rollbewegungs-Figuren in 1.5 (data-motor="rollen", (0,2,0));
+   7 --rl-* fuer die Rollbewegungs-Figuren in 1.5 (data-motor="rollen", (0,2,0)),
+   3 --st-* fuer die Stoss-Figur in 1.7 (data-motor="stoss", (0,2,0));
    die --at-* liegen auf .aspekt-figur[data-motor="atwood"] mit (0,2,0) und
    werden hier ebenso ueberstimmt): weil darkmode.css die
    Alias-Token direkt setzt, müsste sonst im Dark+CVD-Fall der Darkmode-Alias-
@@ -106,6 +107,10 @@
     --rl-r: #000000;
     --rl-m: #56B4E9;
     --rl-a: #5e5e5e;
+    /* Kapitel 1.7, Stoss (--st-*): Gleiter 1/2 = Atwood-Massen, Federenergie = F_ges */
+    --st-m1: #0072B2;
+    --st-m2: #D55E00;
+    --st-es: #E69F00;
 }
 
 /* ── Deuteranopia (Rot-Grün) — Dunkel ───────────────────────────────────── */
@@ -161,6 +166,10 @@
     --rl-r: #d0d0d0;
     --rl-m: #F0E442;
     --rl-a: #6c7384;
+    /* Kapitel 1.7, Stoss (--st-*): Gleiter 1/2 = Atwood-Massen, Federenergie = F_ges */
+    --st-m1: #56B4E9;
+    --st-m2: #D55E00;
+    --st-es: #F0E442;
 }
 
 /* ── Tritanopia (Blau-Gelb) — Hell ──────────────────────────────────────── */
@@ -220,6 +229,10 @@
     --rl-r: #3a3a3a;
     --rl-m: #0e6b52;
     --rl-a: #999999;
+    /* Kapitel 1.7, Stoss (--st-*): Gleiter 1/2 = Atwood-Massen, Federenergie = F_ges */
+    --st-m1: #0072B2;
+    --st-m2: #c0392b;
+    --st-es: #3a3a3a;
 }
 
 /* ── Tritanopia (Blau-Gelb) — Dunkel ────────────────────────────────────── */
@@ -276,4 +289,8 @@
     --rl-r: #d0d0d0;
     --rl-m: #2f9c78;
     --rl-a: #8a93a8;
+    /* Kapitel 1.7, Stoss (--st-*): Gleiter 1/2 = Atwood-Massen, Federenergie = F_ges */
+    --st-m1: #3f8fd6;
+    --st-m2: #e05a4a;
+    --st-es: #d0d0d0;
 }
