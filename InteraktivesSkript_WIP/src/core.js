@@ -277,7 +277,12 @@ export function typeset_seite(el) {
     el.dataset.typeset = "1";
     const versatz = (window.eq_page_offset || {})[el.dataset.pageId];
     window.eq_run_index = versatz || 0;
-    return MathJax.typesetPromise([el])
+    // Eine Aspekt-Figur dieser Seite, die gerade in der Lupe steht, ist aus der
+    // Seite herausgehaengt -- ohne sie bliebe das Overlay rohes LaTeX (BACKLOG
+    // P5, 2026-10-20). Ihre Formeln sind unnummeriert, der Versatz bleibt gueltig.
+    const ziele = [el, ...Array.from(document.querySelectorAll('.aspekt-im-overlay'))
+        .filter(f => f.dataset.ausSeite && f.dataset.ausSeite === el.dataset.pageId)];
+    return MathJax.typesetPromise(ziele)
         .then(() => { if (window.resolve_eq_refs) window.resolve_eq_refs(); })
         .catch(err => {
             // Beim Scheitern die Markierung zuruecknehmen, damit ein spaeterer

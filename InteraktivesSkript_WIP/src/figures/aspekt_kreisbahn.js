@@ -459,6 +459,11 @@ function openOverlay(fig) {
     wrap.style.width = Math.round(w) + 'px';
     wrap.style.maxHeight = Math.round(h) + 'px';   // Deckel; die SVG begrenzt sich selbst per vh (s. CSS)
     overlayReturn = { parent: fig.parentNode, next: fig.nextSibling };
+    // Herkunftsseite merken: ist sie noch nicht gesetzt (Lupe direkt nach dem
+    // Seitenwechsel geoeffnet), nimmt core.js::typeset_seite die Figur aus dem
+    // Overlay mit -- sonst bliebe sie dauerhaft rohes LaTeX (BACKLOG P5).
+    const seite = fig.closest('.chapter-page');
+    if (seite) fig.dataset.ausSeite = seite.dataset.pageId || '';
     fig.classList.add('aspekt-im-overlay');
     // Bedienung + Analyse sind im Fliesstext default eingeklappt (Nutzervorgabe,
     // s. main.js::init_aspekt_figuren) -- im Zoom bleibt es beim bisherigen

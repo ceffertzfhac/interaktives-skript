@@ -211,7 +211,7 @@
 
 
 ---
-- [ ] **Lupe vor dem Seiten-Typeset geöffnet → Overlay bleibt dauerhaft rohes
+- [x] **Lupe vor dem Seiten-Typeset geöffnet → Overlay bleibt dauerhaft rohes
   LaTeX.** Gefunden 2026-10-20 bei der Sichtprüfung von Abb. 1.71 (ebenso
   Abb. 1.24, also motorunabhängig): Lupe im selben Takt wie der Seitenwechsel
   geklickt → Bedienung, Analyse und Unterschrift im Overlay zeigen `\(t\)`,
@@ -221,3 +221,10 @@
   Overlay typesetten, falls es noch `\(` ohne `mjx-container` enthält (bzw.
   nach dem Seiten-Typeset nachziehen). Das Screenshot-Werkzeug
   `figur_screenshot.mjs` öffnet die Lupe seitdem erst nach dem Satz. *(S)*
+  — *Fix 2026-10-20 (v1.63.1): Ursache war, dass `openOverlay()` die Figur aus
+  der `.chapter-page` heraushängt und `core.js::typeset_seite(el)` nur die
+  Seite setzt. Die Lupe merkt sich jetzt die Herkunftsseite
+  (`data-aus-seite`), `typeset_seite` nimmt solche Overlay-Figuren mit.
+  Gemessen: Lupe im selben Takt wie der Seitenwechsel → 29/29 Formeln gesetzt
+  (vorher 0), Gleichungsnummern der Seite identisch zum Normalfall
+  (1.5.65 ff.), keine Konsolenfehler.*

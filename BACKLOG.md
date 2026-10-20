@@ -30,7 +30,6 @@ die Links hier zeigen auf den Pfad.
 | [P27 — Interaktive Figuren rasten beim Scrollen ein](backlog/P27-scroll-snap-figuren.md) | 2/1 | Scroll-Snap `proximity` an der Oberkante unter der Kopfleiste — anbieten, nicht festhalten |
 | [P28 — Formelsatz in SVG-Diagrammen](backlog/P28-formelsatz-in-diagrammen.md) | 5/1 | Recherche, Plan und Umsetzung im WIP erledigt (alle acht Motoren auf `setTexLabel`, kein `foreignObject` mehr; Abszissen-Label am Pfeilende; Restbefunde behoben, v1.57.17); offen: Design-System `## 4` (P28-5, nur auf dem Host), Sim-Repo I18 |
 | [P29 — Abbildungslücken: neue Abbildungen vorschlagen und nachhalten](backlog/P29-abbildungsluecken.md) | 1/0 | **Pflichtregister** für neue Abbildungen ohne Druck-Gegenstück (Skill `abbildungsluecken`): vom Vorschlag bis WIP **und** Druckskript; P29-1 Stoß 1.7.1 (bewusst nur interaktiv) |
-| [P5 — Bekannte Fehler (Interaktivität / Shell)](backlog/P5-bekannte-fehler.md) | 7/1 | offen: Lupe vor dem Seiten-Typeset geöffnet zeigt dauerhaft rohes LaTeX (Randfall, 2026-10-20) |
 | [P13 — Text- & Formel-Marker für Studierende](backlog/P13-marker-und-notizbuch.md) | 0/16 | 4 Farben, persistent; plus begleitendes Notizbuch (P13-N) |
 | [P16 — Wurf-/Fall-Figuren interaktiv (Kap. 1.1)](backlog/P16-wurf-fall-figuren.md) | 18/1 | alle Figuren stehen, automatisiert verifiziert (P16-10) und gesichtet (P16-11, Dezimalkomma-Fix v1.57.19); offen nur optische Geschmacksfragen (P16-12) |
 | [P17 — Weitere interaktive Figuren aus Kap. 1.1](backlog/P17-weitere-figuren-kap-1.1.md) | 4/0 | **durch**: Abb. 1.8, 1.10 und 1.15 stehen (1.15 auf dem neuen `ableitung`-Motor), Breite und Beschriftung in 1.8 korrigiert |
@@ -44,6 +43,7 @@ die Links hier zeigen auf den Pfad.
 
 | Item | Sub-Tasks | Worum es ging |
 |---|---|---|
+| [P5 — Bekannte Fehler (Interaktivität / Shell)](backlog/P5-bekannte-fehler.md) | 8/0 | zuletzt: Lupe vor dem Seiten-Typeset blieb rohes LaTeX — `typeset_seite` nimmt Overlay-Figuren der Seite mit (v1.63.1) |
 | [P15 — Weiße Hintergründe aus Nicht-Foto-Abbildungen entfernen](backlog/P15-weisse-hintergruende.md) | 7/0 | per CSS gelöst (v1.58.1): hell `multiply` mit Papier/Kasten, dunkel Fotos nicht mehr invertiert; Fotos tragen `class="grafik foto"` |
 | [P24 — Schiene „Auf dieser Seite“: Piktogramme statt langer Texte](backlog/P24-schiene-piktogramme.md) | 6/0 | Piktogramm je Typ + Nummer + Kurztitel, auf zwei Zeilen geklemmt; 182 Einträge, davon 0 mit rohem LaTeX und 0 über zwei Zeilen |
 | [P22 — Ladezeit: Bilder und MathJax beim Seitenstart](backlog/P22-ladezeit-und-assets.md) | 7/0 | 38,9 MB → 0,8–2,8 MB, drei volle Typeset-Durchgänge auf einen reduziert, dann seitenweises Setzen: Startseite fertig nach 1,0 s statt 7,7 s (lokal) |
