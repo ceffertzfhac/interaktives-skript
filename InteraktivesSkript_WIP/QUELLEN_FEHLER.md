@@ -155,6 +155,7 @@ wenige blieben erhalten. Der einzige migrierte Abschnitt, der so von der
 | 13 | T | § Rollbewegung | „**Beachsten** Sie, dass …" | zusätzliches „s" | Beachten | korrigiert; Druck korrigiert 2026-10-15 (`bf2de76`) |
 | 14 | T | § Rollbewegung | „beiden Herleitungen **nuzten** wir" | „nuzten" | nutzten | korrigiert; Druck korrigiert 2026-10-15 (`bf2de76`) |
 | 15 | T | § Rollbewegung | „nur auf die **Kompoente** der Gewichtskraft" | „n" fehlt | Komponente | korrigiert; Druck korrigiert 2026-10-15 (`bf2de76`) |
+| 16 | F | § Rollbewegung, Unterschrift `fig:skript_rotation_rollbewegung_schritt5` (Abb. 1.71) und Grafik `rollbewegung_schritt5` | „Haftreibungskräfte …, welche die Hangabtriebskraft am Auflagepunkt … **kompensieren**"; die Grafik zeichnet \(F_R\) etwa so lang wie \(F_H\) | Würde die Haftreibung \(F_H\) kompensieren, wäre die Summe der Kräfte entlang der Ebene null und der Schwerpunkt würde nicht beschleunigen. Für reines Rollen gilt \(F_R = F_H\cdot k/(1+k)\) mit \(J_S = k\,m r^2\), beim Vollzylinder also \(F_R = F_H/3\) | „…, welche am Auflagepunkt der Hangabtriebskraft **entgegenwirken** (beim Vollzylinder mit einem Drittel ihres Betrags)"; \(F_R\) in der Grafik entsprechend kürzer | erhalten (Unterschrift 1:1). Die interaktive Fassung (v1.62.0, Motor `rollen`) zeichnet \(F_R\) maßstäblich als \(F_H/3\). Befund vom Nutzer bestätigt 2026-10-20; eine Textkorrektur braucht eine eigene Freigabe |
 
 ### 1.6 Bezugsysteme und Scheinkräfte
 

@@ -283,8 +283,9 @@ pro Figur anhand Runbook-Vorlagenhierarchie [[feedback-vorlagen-hierarchie]].*
   **Offen/Rückfrage:** die Unterschrift von Abb. 1.71 sagt, die Haftreibung
   „kompensiere" die Hangabtriebskraft am Auflagepunkt, und die Vorlage zeichnet
   F_R etwa so lang wie F_H; physikalisch ist F_R = F_H·k/(1+k) (Vollzylinder:
-  ein Drittel), sonst gäbe es keine Beschleunigung — Kandidat für
-  `QUELLEN_FEHLER.md`, Entscheidung beim Nutzer.
+  ein Drittel), sonst gäbe es keine Beschleunigung — **entschieden
+  2026-10-20:** als Sachfehler in `QUELLEN_FEHLER.md` (1.5 #16) eingetragen,
+  Unterschrift bleibt 1:1 (Textkorrektur nur mit eigener Freigabe).
 - [ ] **P12-E4** 1.7: `stoss`. *(M)*
 - [ ] **P12-E5** 2.3: `lorentz_force`. *(M)*
 - [x] **P12-E6** 3.1: `federpendel`. *(M)* — **erledigt 2026-08-28**
