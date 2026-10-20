@@ -33,7 +33,7 @@ mitlaufen. Entstanden für die Physik-Vorlesung im Fachbereich 8 der
   Formeln in LaTeX-Satz (MathJax), Kästen für Lernziel, Beispiel,
   Rechenbeispiel, Wichtig, Zusammenfassung, Aufgabe und Bemerkung — wo die
   Vorlage ein Lernziel setzt, steht es am Anfang des Abschnitts.
-- **34 interaktive Aspekt-Figuren** auf elf Motoren: `kreisbewegung`
+- **35 interaktive Aspekt-Figuren** auf zwölf Motoren: `kreisbewegung`
   (2D, Abb. 1.10 und 1.38–1.51), `kreis_spiral` (ISO-3D, Abb. 1.57–1.59),
   `grundbegriffe` (2D, Abb. 1.1), `bus_weg_zeit` (Abb. 1.2),
   `federpendel` (harmonische Schwingung, Abb. 1.8 und Abschnitt 3.1.5),
@@ -42,9 +42,11 @@ mitlaufen. Entstanden für die Physik-Vorlesung im Fachbereich 8 der
   `schraeger_wurf` (Flugbahn mit den beiden Weg-Zeit-Diagrammen, Abb. 1.9, die Bahnkurve \(y(x)\), Abb. 1.14, Orts- und Geschwindigkeitsvektor mit umschaltbarem Ursprung, Abb. 1.18, und die Geschwindigkeits-Zeit-Diagramme \(v_y(t)\)/\(v_x(t)\), Abb. 1.20) und `ableitung`
   (Sekante, Tangente und der Grenzübergang, Abb. 1.15), `atwood` (Atwood'sche
   Fallmaschine mit Kraftpfeilen und v(t), Abb. 1.24), `umlenkrollen`
-  (Kräftegleichgewicht mit zwei Rollen und drei Massen, Abb. 1.25) und `rollen`
+  (Kräftegleichgewicht mit zwei Rollen und drei Massen, Abb. 1.25), `rollen`
   (Rollbewegung auf der schiefen Ebene mit Kräften, Drehmoment und v(t), Drehachse
-  im Auflagepunkt bzw. im Schwerpunkt, Abb. 1.71 und 1.72) — mit Reglern,
+  im Auflagepunkt bzw. im Schwerpunkt, Abb. 1.71 und 1.72) und `stoss`
+  (zentraler elastischer Stoß zweier Gleiter mit den Spezialfällen des Textes,
+  unnummeriert in Abschnitt 1.7.1) — mit Reglern,
   Ablaufsteuerung, Analyse-Werten und Vergleichskurven; je Figur ein Link zur
   zugehörigen vollständigen Stand-alone-Simulation.
 - **Lesekomfort**: Kapitelnavigation mit Seitenfortschritt, Inhaltsverzeichnis
@@ -86,7 +88,7 @@ python3 -m http.server 8000
 | `InteraktivesSkript_WIP/` | **die Site** — hier finden alle Änderungen statt |
 | `InteraktivesSkript_WIP/index.html` | Grundgerüst (Kopfleiste, Overlays, Kapitel-Platzhalter) |
 | `InteraktivesSkript_WIP/chapters/` | 17 HTML-Fragmente (TK 0–3), zur Laufzeit eingehängt |
-| `InteraktivesSkript_WIP/src/` | ES-Module: `main.js` + Kern, Seiten, Shell, Druck, `figures/` (6 Motoren + 23 Aspekt-Figuren) |
+| `InteraktivesSkript_WIP/src/` | ES-Module: `main.js` + Kern, Seiten, Shell, Druck, `figures/` (12 Motoren + 35 Aspekt-Figuren) |
 | `InteraktivesSkript_WIP/bilder/` | statische Abbildungen (auch Druck-Fallback) |
 | `BACKLOG.md` | Roadmap und offene Punkte (Index; ein Item je Datei in `backlog/`) |
 | `DOKUMENTATION.md` | Index aller Dokus mit „lies das, wenn …" — der Einstieg |
