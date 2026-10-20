@@ -348,7 +348,8 @@ pro Figur anhand Runbook-Vorlagenhierarchie [[feedback-vorlagen-hierarchie]].*
   Zuständen (Anziehung, Abstoßung, F ≈ 0). Fall A → keine P21-Pflicht.
   **Überarbeitet 2026-10-20 (v1.68.0) nach Nutzer-Sichtprüfung** („man sieht
   nicht wirklich, dass sich etwas anzieht"): zwei umschaltbare **Szenarien** —
-  biegsame Folien (eingespannte Saite, Linienlast am Ort, iterativ) und Leiter
+  biegsame Leiter (eingespannte Saite, Linienlast am Ort, iterativ; nicht
+  „Folie" genannt — Nutzervorgabe) und Leiter
   an Federn (quadratische Gleichgewichtsgleichung der Sim). Die Leiter bewegen
   sich bis zum Gleichgewicht; oberhalb eines kritischen Stroms schnappen sie bei
   Anziehung zusammen („Kontakt"). Strom anschaulich: positive Ladungsträger

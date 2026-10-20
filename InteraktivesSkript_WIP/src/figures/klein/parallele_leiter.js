@@ -6,8 +6,10 @@
 // stossen sich ab — und zwar SICHTBAR: die Leiter bewegen sich gegen eine
 // Rueckstellkraft, bis Gleichgewicht herrscht. Zwei Szenarien (Nutzer-
 // entscheidung 2026-10-20, „umschaltbar als Szenarien"):
-//   folie  — zwei biegsame Folienstreifen, oben und unten eingespannt (der
-//            klassische Vorlesungsversuch). Sie beulen sich in der Mitte
+//   folie  — zwei biegsame Leiter (Bänder), oben und unten eingespannt (der
+//            klassische Vorlesungsversuch mit Aluminiumbaendern). Sichtbar heisst
+//            das Szenario „Biegsame Leiter" (Nutzervorgabe: nicht „Folie" —
+//            missverstaendlich); der interne Schluessel bleibt 'folie'. Sie beulen sich in der Mitte
 //            zueinander hin bzw. voneinander weg.
 //   feder  — zwei starre Leiter, je mit einer Feder an der Aussenwand.
 // Warum keine freie Bewegung: die Kraft waechst mit 1/d, frei liefen die
@@ -144,7 +146,7 @@ export default {
     name: 'parallele_leiter',
     viewBox: [0, 0, 640, 460],
     szenarien: [
-        { wert: 'folie', label: 'Biegsame Folien' },
+        { wert: 'folie', label: 'Biegsame Leiter' },
         { wert: 'feder', label: 'Leiter an Federn' },
     ],
     szenario: 'folie',
@@ -152,7 +154,7 @@ export default {
         { key: 'ia', label: 'Strom \\(I_A\\)', min: 0, max: 80, step: 1, wert: 40, einheit: 'A', stellen: 0 },
         { key: 'ib', label: 'Strom \\(I_B\\)', min: 0, max: 80, step: 1, wert: 40, einheit: 'A', stellen: 0 },
         { key: 'd0', label: 'Abstand ohne Strom \\(d_0\\)', min: 2, max: 8, step: 0.5, wert: 4, einheit: 'cm', stellen: 1 },
-        { key: 'T', label: 'Spannkraft der Folien \\(T\\)', min: 0.1, max: 1, step: 0.05, wert: 0.3, einheit: 'N', stellen: 2, nur: 'folie' },
+        { key: 'T', label: 'Spannkraft der Leiter \\(T\\)', min: 0.1, max: 1, step: 0.05, wert: 0.3, einheit: 'N', stellen: 2, nur: 'folie' },
         { key: 'k', label: 'Federkonstante \\(k\\)', min: 1, max: 10, step: 0.5, wert: 4, einheit: 'N/m', stellen: 1, nur: 'feder' },
     ],
     schalter: [
@@ -244,7 +246,7 @@ export default {
         for (const [x, name] of [[XA, 'A'], [XB, 'B']]) {
             z.el('rect', { x: x - 16, y: Y0 - 14, width: 32, height: 14, style: metall });
             z.el('rect', { x: x - 16, y: Y1, width: 32, height: 14, style: metall });
-            z.text(x, Y0 - 30, `\\text{Folie ${name}}`);
+            z.text(x, Y0 - 30, `\\text{Leiter ${name}}`);
         }
         for (const pfad of [pfadA, pfadB]) {
             z.el('polyline', { points: pfad.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' '),
@@ -257,7 +259,7 @@ export default {
         // weiter aussen und oben: bei Abstossung beult die Folie nach aussen
         strompfeil(z, XA - 62, ia, 1, 'A', -1, Y0 + 50);
         strompfeil(z, XB + 62, ib, abst ? -1 : 1, 'B', 1, Y0 + 50);
-        if (r.kontakt) { kontakt(z, 'Kontakt: die Folien schlagen in der Mitte zusammen'); return; }
+        if (r.kontakt) { kontakt(z, 'Kontakt: die Leiter schlagen in der Mitte zusammen'); return; }
         // Linienlast als Pfeilschar (Lorentzkraft je Laenge) entlang der Folie
         for (const i of [9, 12, 15, 18, 21]) {   // mittlerer Bereich, frei von den Strompfeilen
             const lq = K_Q * Math.abs(r.q[i]) * 1000;
