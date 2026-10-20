@@ -13,10 +13,10 @@
 
 import { baueKleinfigur } from './basis.js';
 
-// import neueFigur from './neue_figur.js';
+import paralleleLeiter from './parallele_leiter.js';
 
 const FIGUREN = {
-    // 'neue_figur': neueFigur,
+    'parallele_leiter': paralleleLeiter,
 };
 
 export function buildKleinFig(fig) {

@@ -130,6 +130,8 @@ const ASPEKT_SIM_URLS = {
     'rollen-schwerpunkt': SIM_BASE + 'sim_rolling_bodies/index.html',
     // stoss-Motor -> „Elastischer Stoß“ (Kap. 1.7.1, P12-E4)
     'stoss': SIM_BASE + 'sim_stoss/index.html',
+    // Kleinfigur parallele Leiter (Abb. 2.3.2) -> „Lorentzkraft: parallele Leiter“ (P12-E5)
+    'klein:parallele_leiter': SIM_BASE + 'sim_lorentz_force/index.html',
     // ableitung-Motor: KEIN Eintrag. Die Stand-alone-Sim ist unter SIM_BASE
     // noch nicht veroeffentlicht (sie steht als Hilfs-Sim in P12-E8); ein
     // geratener Pfad waere ein toter Link. Sobald sie dort liegt, hier
@@ -145,7 +147,10 @@ function init_aspekt_figuren() {
         // Anker: runbar wenn vorhanden, sonst .aspekt-scene — wie die Lupe selbst
         // in jeder Factory eingehaengt). Externer Link in neuem Tab; nur wenn ein
         // URL-Eintrag existiert (bus_weg_zeit hat keinen).
-        const simUrl = ASPEKT_SIM_URLS[fig.dataset.aspekt];
+        // Kleinfiguren teilen sich data-aspekt="klein"; ihr Eintrag heisst
+        // 'klein:<name>' (nur, wo es eine passende veroeffentlichte Sim gibt).
+        const simUrl = ASPEKT_SIM_URLS[fig.dataset.aspekt === 'klein'
+            ? 'klein:' + fig.dataset.klein : fig.dataset.aspekt];
         if (simUrl) {
             const lupe = fig.querySelector('.aspekt-lupe');
             const anchor = (lupe && lupe.parentElement) || fig.querySelector('.aspekt-runbar') || fig;

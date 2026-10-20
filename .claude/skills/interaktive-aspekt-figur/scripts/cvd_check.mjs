@@ -61,6 +61,9 @@ const SETS = [
   // Kapitel 1.7 — Stoss (unnummeriert, s. aspekt_stoss.css): beide Gleiter
   // (= ihre v(t)-Kurven) und die Federenergie im Balken gleichzeitig sichtbar.
   { name:"1.7 Stoss",              toks:["stm1","stm2","stes"] },
+  // Kapitel 2.3 — Kleinfigur parallele Leiter (Abb. 2.4, klein/parallele_leiter.js):
+  // Strom = kb-rx, Kraft = kb-alpha, r_AB = kb-rlat, alle drei gleichzeitig.
+  { name:"2.4 parallele Leiter",   toks:["rx","alpha","rlat"] },
 ];
 
 // ── CVD-Simulation (Brettel 1997, lineares RGB, Schweregrad 1.0) ──────────
