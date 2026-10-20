@@ -59,3 +59,18 @@
     background: color-mix(in srgb, var(--kb-accent) 12%, transparent);
     border-color: var(--kb-accent); color: var(--kb-accent); font-weight: 700;
 }
+
+/* Szenario-Umschalter (def.szenarien), Optik der Tempo-Pills */
+.aspekt-figur[data-motor="klein"] .kl-szenarien { display: flex; flex-wrap: wrap; gap: 5px; }
+.aspekt-figur[data-motor="klein"] .kl-szenario {
+    flex: 1 1 auto; padding: 5px 10px; border: 1px solid var(--kb-border2); border-radius: 20px;
+    background: var(--kb-surface); color: var(--kb-text2); cursor: pointer;
+    font: inherit; font-size: calc(11.5px * var(--kb-text-scale, 1)); transition: all .15s;
+}
+.aspekt-figur[data-motor="klein"] .kl-szenario:hover { color: var(--kb-accent); border-color: var(--kb-accent); }
+.aspekt-figur[data-motor="klein"] .kl-szenario.active {
+    background: color-mix(in srgb, var(--kb-accent) 12%, transparent);
+    border-color: var(--kb-accent); color: var(--kb-accent); font-weight: 700;
+}
+.aspekt-figur[data-motor="klein"] .kl-regler[hidden],
+.aspekt-figur[data-motor="klein"] .vis-control-row[hidden] { display: none; }

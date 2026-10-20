@@ -15,6 +15,11 @@
 //   regler   [{ key, label, min, max, step, wert, einheit, stellen }]  -> z.w[key]
 //   schalter [{ key, label, an, farbe }]                              -> z.s[key]
 //   zeit     null | { bis, schleife, start, weiter }  -> Ablaufleiste, z.t
+//            + auto: laeuft von selbst, solange sichtbar (nicht bei „Bewegung
+//              reduzieren", nicht nach Pause); nurAnimation: ohne Zeitregler/
+//              Tempo (Dauerbewegung ohne Zeitachse, z. B. Ladungstraeger)
+//   szenarien [{ wert, label }], szenario  -> Umschalter oben, z.szenario;
+//            Regler/Schalter mit nur: 'wert' | ['a','b'] nur in diesem Szenario
 //   legende  [{ farbe, text }]      analyse [{ key, label }] -> z.wert(key, '…')
 //   formeln  HTML mit \[…\] (unnummeriert!)   hinweis  Satz unter den Reglern
 //   aufbau(z) einmal: Statisches nach z.statisch

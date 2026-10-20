@@ -86,25 +86,38 @@ const befund = await page.evaluate(async (id) => {
     const warte = ms => new Promise(r => setTimeout(r, ms));
     const out = { regler: 0, schalter: 0, zeit: false, ohneTex: 0, ausserhalb: [] };
     const fire = (el, ev) => el.dispatchEvent(new Event(ev));
-    for (const r of f.querySelectorAll('input[type=range][id*="_r_"]')) {
-        out.regler++;
-        const alt = r.value;
-        for (const v of [r.min, r.max, (Number(r.min) + Number(r.max)) / 2]) { r.value = v; fire(r, 'input'); }
-        r.value = alt; fire(r, 'input');
+    // Jedes Szenario (def.szenarien) einzeln durchspielen, darin die
+    // sichtbaren Regler und Schalter; ohne Szenarien genau ein Durchgang.
+    const szenarien = [...f.querySelectorAll('.kl-szenario')];
+    out.szenarien = szenarien.length;
+    for (const sz of szenarien.length ? szenarien : [null]) {
+        if (sz) sz.click();
+        for (const r of f.querySelectorAll('input[type=range][id*="_r_"]')) {
+            if (r.closest('[hidden]')) continue;
+            out.regler++;
+            const alt = r.value;
+            for (const v of [r.min, r.max, (Number(r.min) + Number(r.max)) / 2]) { r.value = v; fire(r, 'input'); }
+            r.value = alt; fire(r, 'input');
+        }
+        for (const s of f.querySelectorAll('.vis-control-row input[type=checkbox]')) {
+            if (s.closest('[hidden]')) continue;
+            out.schalter++;
+            s.checked = !s.checked; fire(s, 'change'); s.checked = !s.checked; fire(s, 'change');
+        }
     }
-    for (const s of f.querySelectorAll('.vis-control-row input[type=checkbox]')) {
-        out.schalter++;
-        s.checked = !s.checked; fire(s, 'change'); s.checked = !s.checked; fire(s, 'change');
-    }
+    if (szenarien.length) szenarien[0].click();
     const startBtn = f.querySelector('.aspekt-btn[data-act="start"]');
     if (startBtn) {
         out.zeit = true;
         const t = f.querySelector('input[type=range][id$="_t"]');
+        const dyn = f.querySelector('.kl-dyn');
+        const vorher = dyn.innerHTML;
         startBtn.click(); await warte(700);
-        out.zeitLaeuft = Number(t.value) > 0;
+        // ohne Zeitregler (zeit.nurAnimation): laeuft, wenn sich die Szene aendert
+        out.zeitLaeuft = t ? Number(t.value) > 0 : dyn.innerHTML !== vorher;
         f.querySelector('.aspekt-btn[data-act="stop"]').click();
         f.querySelector('.aspekt-btn[data-act="reset"]').click();
-        out.zeitReset = Number(t.value) === 0;
+        out.zeitReset = t ? Number(t.value) === 0 : true;
     }
     const svg = f.querySelector('svg.aspekt-svg');
     const sr = svg.getBoundingClientRect();

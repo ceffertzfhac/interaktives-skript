@@ -46,12 +46,23 @@ const esc = s => String(s).replace(/"/g, '&quot;');
 // ── Skelett-Bausteine (Klassen wie die Aspekt-Figuren -> gleiche Optik) ──────
 function panelLinks(def, p) {
     const regler = (def.regler || []).map(r => `
+    <div class="kl-regler" id="${p}rw_${r.key}">
     <div class="slider-label">${r.label}</div>
     <div class="slider-row">
       <input id="${p}r_${r.key}" type="range" min="${r.min}" max="${r.max}" step="${r.step}" value="${r.wert}">
       <span class="slider-val" id="${p}r_${r.key}_out"></span>
-    </div>`).join('');
-    const zeit = def.zeit ? `
+    </div></div>`).join('');
+    // Szenarien: Umschalter oben im Panel (Optik der Tempo-Pills)
+    const szenarien = (def.szenarien || []).length ? `
+  <div class="panel-section">
+    <div class="panel-label">Szenario</div>
+    <div class="kl-szenarien">
+      ${def.szenarien.map(sz => `<button type="button" class="kl-szenario" data-szenario="${sz.wert}">${sz.label}</button>`).join('')}
+    </div>
+  </div>` : '';
+    // zeit.nurAnimation: dauernde Bewegung ohne Bedeutung als Zeitachse
+    // (wandernde Ladungstraeger) -> kein Zeitregler, keine Tempo-Pills.
+    const zeit = def.zeit && !def.zeit.nurAnimation ? `
   <div class="panel-section">
     <div class="panel-label">Ablauf</div>
     <div class="slider-label">Zeit \\(t\\)</div>
@@ -82,6 +93,7 @@ function panelLinks(def, p) {
   </div>` : '';
     return `
 <div class="aspekt-panel aspekt-panel-left">
+  ${szenarien}
   ${(def.regler || []).length ? `<div class="panel-section"><div class="panel-label">Parameter</div>${regler}
     ${def.hinweis ? `<div class="kl-hinweis">${def.hinweis}</div>` : ''}</div>` : ''}
   ${zeit}${schalter}${legende}
@@ -211,11 +223,21 @@ export function baueKleinfigur(fig, def) {
     const schalter = (def.schalter || []).map(s => ({ ...s, input: q('s_' + s.key), row: q('rows_' + s.key) }));
     const zeitRegler = def.zeit ? q('t') : null;
     let t = def.zeit ? (def.zeit.start || 0) : 0;
+    let szenario = def.szenario || (def.szenarien && def.szenarien[0].wert) || null;
+    const szKnoepfe = wrap.querySelectorAll('.kl-szenario');
+    // Regler/Schalter mit nur: 'wert' (oder ['a','b']) zeigen sich nur im
+    // passenden Szenario.
+    const passt = e => !e.nur || [].concat(e.nur).includes(szenario);
+    function szenarioZeigen() {
+        szKnoepfe.forEach(b => b.classList.toggle('active', b.dataset.szenario === szenario));
+        for (const r of regler) q('rw_' + r.key).hidden = !passt(r);
+        for (const s of schalter) s.row.hidden = !passt(s);
+    }
 
     // Der Kontext, den die Figur sieht.
     const z = {
         svg, statisch, dyn, fmt,
-        w: {}, s: {}, t: 0, inLupe: false,
+        w: {}, s: {}, t: 0, inLupe: false, szenario: null,
         el: (tag, attrs, parent = dyn) => el(tag, attrs, parent),
         pfeil: (x1, y1, x2, y2, f, opt, parent = dyn) => pfeil(parent, x1, y1, x2, y2, f, opt),
         text: (x, y, tex, opt, parent = dyn) => text(parent, x, y, tex, opt),
@@ -229,8 +251,9 @@ export function baueKleinfigur(fig, def) {
         }
         for (const s of schalter) z.s[s.key] = s.input.checked;
         z.t = t;
+        z.szenario = szenario;
         z.inLupe = fig.classList.contains('aspekt-im-overlay');
-        if (def.zeit) {
+        if (def.zeit && !def.zeit.nurAnimation) {
             zeitRegler.value = String(t);
             q('t_out').textContent = `${fmt(t, 2)} s`;
             q('zeit').innerHTML = `<i>t</i> = ${fmt(t, 2)} s`;
@@ -241,6 +264,10 @@ export function baueKleinfigur(fig, def) {
 
     // ── Ablauf (nur mit def.zeit) ──
     let laeuft = false, raf = null, letzt = 0, tempo = 1;
+    // zeit.auto: laeuft von selbst, solange die Figur sichtbar ist (z. B.
+    // wandernde Ladungstraeger) — nicht bei „Bewegung reduzieren" und nicht
+    // mehr, nachdem jemand Pause gedrueckt hat.
+    let angehalten = false;
     function bild(ts) {
         if (!laeuft) return;
         if (!letzt) letzt = ts;
@@ -270,7 +297,7 @@ export function baueKleinfigur(fig, def) {
     // Ein Regler, der die Bewegung selbst aendert, setzt den Ablauf auf 0 und
     // haelt an (Fallstrick #20 der Aspekt-Figuren) — ausser def.zeit.weiter.
     for (const r of regler) r.input.addEventListener('input', () => {
-        if (def.zeit && !def.zeit.weiter) { stop(); t = 0; }
+        if (def.zeit && !def.zeit.weiter && !def.zeit.nurAnimation) { stop(); t = 0; }
         zeichne();
     });
     for (const s of schalter) {
@@ -279,11 +306,17 @@ export function baueKleinfigur(fig, def) {
             if (e.target !== s.input) { s.input.checked = !s.input.checked; s.input.dispatchEvent(new Event('change')); }
         });
     }
+    szKnoepfe.forEach(b => b.addEventListener('click', () => {
+        szenario = b.dataset.szenario;
+        szenarioZeigen();
+        zeichne();
+    }));
+    szenarioZeigen();
     if (def.zeit) {
-        zeitRegler.addEventListener('input', () => { stop(); t = parseFloat(zeitRegler.value); zeichne(); });
+        if (zeitRegler) zeitRegler.addEventListener('input', () => { stop(); t = parseFloat(zeitRegler.value); zeichne(); });
         wrap.querySelectorAll('.aspekt-btn[data-act]').forEach(b => b.addEventListener('click', () => {
-            if (b.dataset.act === 'start') start();
-            else if (b.dataset.act === 'stop') stop();
+            if (b.dataset.act === 'start') { angehalten = false; start(); }
+            else if (b.dataset.act === 'stop') { angehalten = true; stop(); }
             else { stop(); t = 0; zeichne(); }
         }));
         const radios = wrap.querySelectorAll(`input[name="${p}speed"]`);
@@ -297,4 +330,13 @@ export function baueKleinfigur(fig, def) {
         text: (x, y, tex, o, parent = statisch) => text(parent, x, y, tex, o) });
     zeichne();
     fig.addEventListener('aspekt-overlay-toggled', zeichne);
+
+    if (def.zeit && def.zeit.auto && typeof IntersectionObserver === 'function') {
+        const ruhig = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!ruhig) new IntersectionObserver(eintraege => {
+            const sichtbar = eintraege.some(e => e.isIntersecting);
+            if (sichtbar && !angehalten) start();
+            else if (!sichtbar) stop();
+        }, { threshold: 0.15 }).observe(fig);
+    }
 }
