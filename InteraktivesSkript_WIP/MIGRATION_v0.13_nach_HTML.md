@@ -227,11 +227,11 @@ Der Pagination-Vertrag von `pages.js` verlangt genau diese Form:
 | `\bwicht{…}` | `<div class="wichtig" …>` | 3 | |
 | `\baufg{…}` | `<div class="aufgabe" …>` | 3 | |
 | `\bzusafa{…}` | `<div class="zusammenfassung" …>` | 4 | **kapitelweit nummeriert** |
-| `\point{…}` | `<strong>…</strong>` | 19 | hervorgehobener Fachbegriff |
+| `\point{…}` | `<strong data-stichwort="…">…</strong>` | 19 | hervorgehobener Fachbegriff + Stichwort (P12-D3, `stichworte.py`) |
 | `\textbf{…}` | `<strong>…</strong>` | 83 | |
 | `\enquote{…}` | `„…"` | 6 | echte deutsche Anführungszeichen |
 | `\footnote{…}` | `<span class="fussnote">…</span>` | 9 | Rest macht `footnotes.js`, s. Abschnitt 8 |
-| `\mar{…}` | *entfällt* | 5 | Autoren-Randmarker ohne Entsprechung |
+| `\mar{…}` | `<span class="stichwort-anker" data-stichwort="…"></span>` | 5 | Randnotiz unsichtbar, nur fürs Stichwortverzeichnis (P12-D3) |
 | `\SI{1,5}{\meter}` | `\(1{,}5\,\mathrm{m}\)` | 51 | siunitx wird **manuell** aufgelöst |
 | `\si{\second^{-1}}` | `\(\mathrm{s^{-1}}\)` | 2 | |
 | `\degree` | `^\circ` | 2 | |
@@ -609,7 +609,7 @@ Alle real aufgetreten, mit Symptom und Erkennungsweg.
 
 * **Fußnoten** stehen nicht im Fließtext, sondern hinter einem (i) — bewusste
   Verbesserung fürs Lesen am Bildschirm.
-* **Autoren-Randmarker** (`\mar`) entfallen ersatzlos.
+* **Autoren-Randmarker** (`\mar`) erscheinen nicht als Randnotiz; ihr Indexeintrag bleibt als unsichtbarer `stichwort-anker` erhalten (Stichwortverzeichnis, P12-D3). Die sichtbare Web-Entsprechung ist P25-3.
 * **Kastenoptik** ist dezenter als im PDF (schwache Flächentöne statt kräftiger
   tcolorbox-Rahmen) — ausdrücklicher Wunsch.
 * **Eine stillschweigende Textkorrektur**: Fußnote 2 lautet „**Im** Kapitel zur

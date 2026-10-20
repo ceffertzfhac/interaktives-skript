@@ -74,15 +74,23 @@ und Endung stimmen, Breiten sind bekannt.
 | v0.13 | HTML |
 |---|---|
 | `\bbsp{T}` / `\bbem` / `\bwicht` / `\baufg` / `\bzusafa` | `<div class="beispiel\|bemerkung\|wichtig\|aufgabe\|zusammenfassung" data-title="T">` |
-| `\point{…}`, `\textbf{…}` | `<strong>…</strong>` |
+| `\point{…}` | `<strong>…</strong>`, das Skript unten ergänzt `data-stichwort` |
+| `\textbf{…}` | `<strong>…</strong>` |
 | `\enquote{…}` | `„…"` |
 | `\footnote{…}` | `<span class="fussnote">…</span>` (Rest macht `footnotes.js`) |
-| `\mar{…}` | entfällt |
+| `\mar{…}` | kein sichtbarer Text; das Skript unten setzt einen `stichwort-anker` |
 | `\SI{1,5}{\meter}` | `\(1{,}5\,\mathrm{m}\)` |
 | `\si{\second^{-1}}` | `\(\mathrm{s^{-1}}\)`, `\degree` → `^\circ` |
 | `\begin{tabular}` / `itemize` | `<table>` / `<ul>` |
 
 **Dezimalkomma in Mathe immer `1{,}5`**, sonst setzt TeX einen Wortabstand.
+
+**Stichwortverzeichnis:** Nach dem Übertragen
+`python3 .claude/skills/v013-kapitel-migration/scripts/stichworte.py --datei <fragment>`
+laufen lassen (erst ohne `--schreiben`). Das Skript markiert jede `\point`-
+und `\mar`-Stelle der Quelle unsichtbar im Fragment; daraus baut
+`src/stichworte.js` das Register. Ziel ist `n/n zugeordnet`, sonst die
+gemeldeten Stellen von Hand markieren.
 
 ## Schritt 5 — Formeln
 
