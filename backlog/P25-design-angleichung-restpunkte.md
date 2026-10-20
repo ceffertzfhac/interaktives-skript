@@ -74,6 +74,10 @@ Der Anknüpfungspunkt ist bekannt: `shell.js::landmarksFor` baut die Schiene
 dort eine dritte Landmarkenart. Der Indexeintrag, den `\point` im Druck
 nebenbei erzeugt, bekäme erst mit einem Begriffsregister eine Entsprechung.
 
+*Stand 2026-10-20:* das Begriffsregister gibt es jetzt (P12-D3, v1.65.0). Jede
+`\point`-/`\mar`-Stelle trägt im WIP ein unsichtbares `data-stichwort`; eine
+sichtbare Randnotiz oder Schienen-Landmarke kann direkt daran anknüpfen.
+
 ---
 
 ### P25-4 — Die Icon-Größe ist 2,375 em, kanonisch sind 1,3 em *(S, dokumentiert)*

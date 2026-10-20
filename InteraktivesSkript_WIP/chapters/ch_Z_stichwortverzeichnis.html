@@ -1,0 +1,22 @@
+<!-- ch_Z_stichwortverzeichnis.html — Stichwortverzeichnis (v0.13: \printindex,
+     letzte Seite des Druckskripts). BACKLOG P12-D3.
+
+     Der Inhalt wird NICHT hier gepflegt: src/stichworte.js baut das Register
+     zur Laufzeit aus allen data-stichwort-Markierungen der Kapitel
+     (<strong data-stichwort> = \point, <span class="stichwort-anker"> = \mar).
+     Ein neues Kapitel braucht also nur seine Markierungen (Skript
+     .claude/skills/v013-kapitel-migration/scripts/stichworte.py), keine Zeile
+     hier. Eingebunden ohne Themenkomplex (index.html) -> eigene Seite am Ende.
+
+     DARSTELLUNGSBEDINGT (kein P21-Eintrag): statt der Seitenzahlen des Drucks
+     stehen die Abschnittsnummern als Links; die Begriffe selbst sind die des
+     Druckindex, auch dort, wo der Fliesstext des WIP eine Beugungsform
+     korrigiert hat (z. B. „mathematischer Definitionsbereich"). Der eine
+     Satz zur Bedienung ueber dem Register ist ebenso medienbedingt (im Druck
+     sind es Seitenzahlen ohne Erklaerung). -->
+
+<section>
+    <h2 class="inhaltsverzeichnis" data-page-id="p-stichwortverzeichnis">Stichwortverzeichnis</h2>
+    <p>Die Zahlen hinter einem Begriff sind die Abschnitte, in denen er eingeführt oder behandelt wird; ein Klick springt an die Stelle.</p>
+    <div class="stichwortverzeichnis" id="stichwortverzeichnis"></div>
+</section>

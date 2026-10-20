@@ -71,6 +71,7 @@ import { buildAbleitungFig } from './figures/aspekt_ableitung.js';
 import { buildAtwoodFig } from './figures/aspekt_atwood.js';
 import { buildRollenFig } from './figures/aspekt_rollen.js';
 import { buildStossFig } from './figures/aspekt_stoss.js';
+import { init_stichwortverzeichnis } from './stichworte.js';
 import { buildUmlenkrollenFig } from './figures/aspekt_umlenkrollen.js';
 // Kleinfiguren (Skill interaktive-kleinfigur): EINE Fabrik fuer alle, die
 // Figur waehlt data-klein; Register in figures/klein/index.js. Bewusst ohne
@@ -451,6 +452,7 @@ async function init() {
     // paginate() muss vor generate_toc()/init_shell() laufen: beide lesen das
     // Seitenregister (h2/h3 -> .chapter-page) auf, das paginate() aufbaut.
     paginate();
+    init_stichwortverzeichnis();   // braucht das Seitenregister (Abschnittsnummern)
     generate_toc();
     init_figure_panels();
     init_footnotes();

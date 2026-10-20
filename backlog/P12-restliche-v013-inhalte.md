@@ -240,8 +240,18 @@ ergänzen oder neue `ch_01b_*`/nach Topic splitten — vor P12-A1 entscheiden.*
   Index der Abb./Animationen. Generieren aus Figuren-Registry. *(S)* —
   **entfällt (Nutzerentscheidung 2026-10-20):** S. ii ist im Druck kein
   Verzeichnis, sondern der gleichnamige Abschnitt des Vorworts → mit D1 erledigt.
-- [ ] **P12-D3 Stichwortverzeichnis/Index** (S.399) — `makeindex`-Output aus v0.13;
-  im WIP statisch nachtippen oder generieren. *(M)*
+- [x] **P12-D3 Stichwortverzeichnis/Index** (S.399) — `makeindex`-Output aus v0.13;
+  im WIP statisch nachtippen oder generieren. *(M)* — **erledigt 2026-10-20
+  (v1.65.0)**, Nutzerentscheidung „Register ohne neue Optik": alle 206
+  `\point`/`\mar`-Stellen der eingebundenen Quellen unsichtbar markiert
+  (`<strong data-stichwort>` bzw. `<span class="stichwort-anker">`, Skript
+  `.claude/skills/v013-kapitel-migration/scripts/stichworte.py`, 206/206,
+  wiederholbar). `src/stichworte.js` baut daraus zur Laufzeit die Seite
+  `p-stichwortverzeichnis` (`ch_Z_stichwortverzeichnis.html`): 197 Begriffe,
+  204 Links auf Abschnittsnummern, A–Z zweispaltig, Ziel leuchtet kurz auf.
+  Geprüft: DOM-Harness bis auf die neue Seite identisch, keine Markierung in
+  einer Überschrift, Sprünge im Browser exakt (dabei P27-Fehler gefunden und
+  behoben, `6e5b864`). P25-3 (sichtbare Randnotiz) bleibt zurückgestellt.
 
 ### P12-E — Interaktive Figuren aus `Input/Simulationen/` (gekoppelt, pro Abschnitt)
 
