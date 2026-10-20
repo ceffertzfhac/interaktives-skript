@@ -346,6 +346,15 @@ pro Figur anhand Runbook-Vorlagenhierarchie [[feedback-vorlagen-hierarchie]].*
   Geprüft: `kleinfigur.mjs` fehlerfrei, `cvd_check` (neues Set 2.4) und
   Farbwort-Check grün, DOM-Harness identisch, Breiten 79–97 %, Sicht in drei
   Zuständen (Anziehung, Abstoßung, F ≈ 0). Fall A → keine P21-Pflicht.
+  **Überarbeitet 2026-10-20 (v1.68.0) nach Nutzer-Sichtprüfung** („man sieht
+  nicht wirklich, dass sich etwas anzieht"): zwei umschaltbare **Szenarien** —
+  biegsame Folien (eingespannte Saite, Linienlast am Ort, iterativ) und Leiter
+  an Federn (quadratische Gleichgewichtsgleichung der Sim). Die Leiter bewegen
+  sich bis zum Gleichgewicht; oberhalb eines kritischen Stroms schnappen sie bei
+  Anziehung zusammen („Kontakt"). Strom anschaulich: positive Ladungsträger
+  („+", leicht transparent) wandern mit v ∝ I, Strompfeil wird mit I kräftiger;
+  Leiter dicker. Dafür die Kleinfigur-Basis erweitert (`szenarien`, `nur:`,
+  `zeit.auto`/`nurAnimation`), `kleinfigur.mjs` übt alle Szenarien.
 - [x] **P12-E6** 3.1: `federpendel`. *(M)* — **erledigt 2026-08-28**
 
   **Stufe 1 erledigt 2026-08-27 (`e31dcbd`): Motor portiert** nach
