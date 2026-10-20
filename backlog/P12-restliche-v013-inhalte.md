@@ -303,7 +303,21 @@ pro Figur anhand Runbook-Vorlagenhierarchie [[feedback-vorlagen-hierarchie]].*
   - [x] Am Ende (Körper am Fuß der Ebene): F_R-Label auf dem α-Bogen, Körper
         dicht am x-Label des Koordinatenkreuzes.
   - [x] v(t)-Diagramm: die Nullen beider Achsen („0,0") überlappen am Ursprung.
-- [ ] **P12-E4** 1.7: `stoss`. *(M)*
+- [x] **P12-E4** 1.7: `stoss`. *(M)*
+  — **erledigt 2026-10-20 (v1.63.0)**: Motor `src/figures/stoss/` (`0d94c24`)
+  und Figur `aspekt-stoss` in 1.7.1 (`0958c97`). Nutzerentscheidungen:
+  **unnummeriert, nur Bildschirm** (1.7 hat in v0.13 keine Abbildung; P29-1),
+  Ort nach den Lösungsformeln, nur v(t), Regler m₁/v₁/m₂/v₂ (Masse bis „∞“ =
+  Wand), Knöpfe ruhender Partner / Wand / gleiche Massen / Ausgangswerte,
+  k = 50 N/m fest. Physik-Sektion aus den Kapitelgleichungen (`data-eqs`;
+  dafür `captureEqLatex` repariert: zweizeilige align behielt ihr zweites
+  `\label`, `b9c688d`). Geprüft: Smoke, Marker-Prefix, `cvd_check` und
+  Farbwort-Check grün, DOM-Harness vorher/nachher identisch, Breiten 98/98/
+  87–99 %, Spezialfälle im Browser gegen die Formeln des Textes (ruhend
+  −1/3 und 2/3 m/s, gleiche Massen tauschen, Wand ṽ₁ = −v₁, „kein Stoß“-
+  Hinweis), Sicht hell/dunkel/Lupe, Sim-Link `sim_stoss` (HTTP 200).
+  **Offen (Host):** neue Tokenfamilie `--st-*` im `physik-design-system`
+  `## 4` nachtragen (iCloud, von der VM nicht erreichbar).
 - [ ] **P12-E5** 2.3: `lorentz_force`. *(M)*
 - [x] **P12-E6** 3.1: `federpendel`. *(M)* — **erledigt 2026-08-28**
 

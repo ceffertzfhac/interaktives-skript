@@ -26,6 +26,10 @@ Konsistenzprüfung: `python3 .claude/skills/abbildungsluecken/scripts/kandidaten
 angelegt) → `erledigt` (P21 druckseitig abgehakt, Haken unten gesetzt).
 Daneben `abgelehnt` (mit Grund) — bleibt stehen, damit die Stelle nicht erneut
 vorgeschlagen wird (`kandidaten.py` blendet alle geführten Stellen aus).
+Und `nur interaktiv` (Nutzerentscheidung je Figur, seit 2026-10-20): eine
+**unnummerierte** Bildschirmfigur (`nur-bildschirm`, kein `data-figref`), die
+die Abbildungszählung nicht berührt — kein P21-Eintrag, aber die Begründung
+steht unter **Druck:** und der Haken ist gesetzt.
 
 ### Eintragsformat
 
@@ -45,4 +49,19 @@ vorgeschlagen wird (`kandidaten.py` blendet alle geführten Stellen aus).
 
 ### Einträge
 
-*(noch keine)*
+#### P29-1 · 1.7.1: zentraler elastischer Stoß als interaktiver Spielplatz
+
+- **Stelle:** `ch_01_07_stoesse.html` · 1.7.1 Elastische Stöße, nach „Mit diesen
+  Formeln kann nun, bei bekannten Anfangsbedingungen, …“
+- **Status:** nur interaktiv · 2026-10-20 (`0958c97`, v1.63.0; Nutzerentscheidung
+  2026-10-20)
+- **Vorschlag:** Luftkissenbahn mit zwei Gleitern, v(t) beider Gleiter,
+  Spezialfälle des Textes per Knopf (BACKLOG P12-E4).
+- **Umsetzung:** interaktiv mit Motor → `interaktive-aspekt-figur` (Motor `stoss`)
+- **Druck:** **keine Folge.** Die Figur ist unnummeriert (kein `data-figref`)
+  und `nur-bildschirm` — die Abbildungszählung bleibt in beiden Fassungen
+  identisch, der Fließtext ist unverändert, also kein P21-Eintrag. Muster wie
+  die Federpendel-Figur in 3.1.5. Soll sie später doch ins Druckskript, wird
+  sie nummeriert (dann alle folgenden Abbildungen des Kapitels +1) und braucht
+  einen P21-Eintrag mit LaTeX-Block in `Input/v0.13/pskript_mech_dyn_stoesse.tex`.
+- [x] **Druckskript nachgezogen** → entfällt (bewusst nur interaktiv)

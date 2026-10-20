@@ -199,6 +199,13 @@ def pruefe_register():
         s = status.group(1).strip().lower() if status else ''
         if not s:
             print(f'✗ ohne Status: {kopf}'); probleme += 1; continue
+        # 'nur interaktiv': unnummerierte Bildschirmfigur ohne Druck-Gegenstueck
+        # (Nutzerentscheidung je Figur) -> kein P21, aber die Begruendung muss
+        # unter **Druck:** stehen und der Haken gesetzt sein.
+        if s.startswith('nur interaktiv'):
+            if not re.search(r'\*\*Druck:\*\*\s*\S', e) or '[x]' not in e:
+                print(f'✗ nur interaktiv ohne Begruendung oder Haken: {kopf}'); probleme += 1
+            continue
         if s.startswith(('umgesetzt', 'erledigt')) and not re.search(r'P21-(A\d+|\d+)', e):
             print(f'✗ {s} ohne P21-Verweis (Druck nicht nachgehalten): {kopf}'); probleme += 1
         if s.startswith('erledigt') and '[x]' not in e:
