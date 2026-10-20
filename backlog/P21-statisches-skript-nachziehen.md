@@ -768,6 +768,24 @@ ersetzen durch:
 Allerdings gibt es zu vielen Abbildungen, die Sie in diesem Buch finden, schon interaktive Animationen. Viele davon finden Sie im interaktiven Skript (\url{https://ceffertzfhac.github.io/interaktives-skript/}) direkt im Text, weitere im ILIAS Lernraum zur Physikvorlesung unter ,,Zusatzmaterialien - Interaktive Animationen''.
 ```
 
+#### P21-A20 · Zwei Indexbegriffe (Randnotizen) korrigiert
+
+- **Status:** **entschieden 2026-10-20: nachziehen** (Nutzerfreigabe „direkt
+  korrigieren"). Im WIP korrigiert in v1.66.1 (Stichwortverzeichnis). Umsetzung
+  im Druck offen → P21-15.
+- **Was anders ist:** zwei `\mar`-Randnotizen der Vorlage haben Fehler, die über
+  `\index` auch im Stichwortverzeichnis stehen (`QUELLEN_FEHLER.md` 1.2 Nr. 5,
+  1.6 Nr. 3). Der Fließtext ist nicht betroffen.
+- **Nummern:** **keine.**
+
+| Quelldatei | Stelle | ersetzen durch |
+|---|---|---|
+| `Input/v0.13/pskript_mech_dyn_kraft_impuls_gmni_v3.tex` | `\subsection{Das dritte Newton'sche Gesetz}\mar{Drittes Newton'sche Gesetz}` | `\mar{Drittes Newton'sches Gesetz}` |
+| `Input/v0.13/pskript_mech_bezugsysteme_und_scheinkraefte.tex` | `… oder \textbf{Scheinkraft}. \mar{Trägheitskraft/ Scheinkreaft}` | `\mar{Trägheitskraft/Scheinkraft}` |
+
+Nach dem Neubau: im Index stehen „Drittes Newton'sches Gesetz" und
+„Trägheitskraft/Scheinkraft" (makeindex läuft mit).
+
 ### Medienbedingte Unterschiede (dokumentiert, nichts nachzuziehen)
 
 Vollständigkeitshalber hier gelistet, damit niemand sie für vergessene
@@ -964,6 +982,10 @@ des Fragments.
   0 Fehler, keine undefinierten Verweise, zusätzlich nur zwei harmlose
   Float-Meldungen. Im WIP die statischen Unterschriften von Abb. 1.18–1.20
   angeglichen (v1.61.4). **Nicht gepusht** (Quell-Repo `ahead 7`).
+
+- [ ] **P21-15 Zwei Indexbegriffe korrigieren** — **eingetragen 2026-10-20**.
+  Zwei `\mar`-Argumente in zwei Dateien, Wortlaut im Register **P21-A20**.
+  Nummernneutral.
 
 - [ ] **P21-14 Vorwort: interaktives Skript und ILIAS nennen** — **eingetragen
   2026-10-20** (P12-D1). Ein Satzpaar in `pskript_preface_v1_gmni.tex`,

@@ -112,6 +112,7 @@ Quelle: `pskript_mech_dyn_kraft_impuls_gmni_v3.tex` · WIP: `ch_01_02_dynamik_im
 | 2 | S | § Kiste auf schiefer Ebene mit Reibung | Bildunterschrift „Abbildung zum **Beispiel**: Kiste auf einer schiefen Ebene mit Reibung" | Der Kasten ist seit der Aufteilung D5 (Quell-Commit 1aceec7) ein `\brbsp`, wird also als „Rechenbeispiel" gesetzt; das Wort in der Unterschrift hat die Quelle nur in `pskript_mech_dyn_energie_arbeit_gmni_v3.tex` nachgezogen (Commit 2e6b8b7), hier nicht. | „Abbildung zum **Rechenbeispiel**: …" | korrigiert (Freigabe Sprachfälle 2026-10-15, v1.61.3; Druck: P21-A18, erledigt `ebbada7`) |
 | 3 | S | § Kiste auf schiefer Ebene mit Reibung | Bildunterschrift „Abbildung **zum Lösung des Beispiels**: Kiste auf einer schiefen Ebene mit Reibung, mit eingezeichneten Kräften …" | Zwei Fehler in einer Unterschrift: falscher Kasus („zum Lösung") und dasselbe nicht nachgezogene Wort wie in Nr. 2. | „Abbildung **zur Lösung des Rechenbeispiels**: …" | korrigiert (Freigabe Sprachfälle 2026-10-15, v1.61.3; Druck: P21-A18, erledigt `ebbada7`) |
 | 4 | T | § Umlenkrollen, Beispiel „Zwei Umlenkrollen und drei Massen" | Fließtext **und** Bildunterschrift (`fig_zwei_umlenkrollen`): „… mit zwei gleichen **Maßen** außen und einer größeren Masse in der Mitte" | „Maßen" statt „Massen" (beide Stellen; gefunden 2026-10-15 beim Bau der interaktiven Abb. 1.25, P12-E2 — die interaktive Unterschrift übernimmt den Fehler mit) | „… zwei gleichen **Massen** außen …" | korrigiert (Freigabe Tippfehler 2026-10-15, v1.61.2; Druck: P21-A17, erledigt `bf2de76`) |
+| 5 | S | § Das dritte Newton'sche Gesetz, Randnotiz | `\mar{Drittes Newton'sche Gesetz}` (→ Stichwortverzeichnis) | Endung fehlt (vgl. „Erstes Newton'sches Gesetz") | Drittes Newton'sches Gesetz | korrigiert (Nutzerfreigabe 2026-10-20, v1.66.1, Stichwort im Register; Druck: P21-A20) |
 
 ### 1.3 Dynamik: Arbeit, Leistung, Energie
 
@@ -165,6 +166,7 @@ Quelle: `pskript_mech_bezugsysteme_und_scheinkraefte.tex` · WIP: `ch_01_06_bezu
 |---|-----|----------------|--------|--------|---------|-----|
 | 1 | T | § Nicht-inertiale Bezugssysteme und Scheinkräfte | „Ein **weiters** Bezugsystem bewegt sich …" | „e" fehlt (Adjektiv) | weiteres | korrigiert (Freigabe Tippfehler 2026-10-15, v1.61.2; Druck: P21-A17, erledigt `bf2de76`) |
 | 2 | T | 277–278 | Beispiel-Titel „**Druchfluss**messer auf Basis …" | Buchstabendreher | Durchflussmesser | korrigiert (2×) (Freigabe Tippfehler 2026-10-15, v1.61.2; Druck: P21-A17, erledigt `bf2de76`) |
+| 3 | T | § Nicht-inertiale Bezugssysteme und Scheinkräfte, Randnotiz | `\mar{Trägheitskraft/ Scheinkreaft}` (→ Stichwortverzeichnis) | Buchstabendreher „Scheinkreaft", Leerzeichen nach „/" | Trägheitskraft/Scheinkraft | korrigiert (Nutzerfreigabe 2026-10-20, v1.66.1, Stichwort im Register; Druck: P21-A20) |
 
 ### 1.7 Stöße
 

@@ -82,10 +82,21 @@ def woerter(s):
     return re.findall(r'[A-Za-zÄÖÜäöüß0-9]+', s.lower())
 
 
+# Freigegebene Korrekturen von Indexbegriffen der Vorlage (QUELLEN_FEHLER.md,
+# 1.2 Nr. 5 und 1.6 Nr. 3, Nutzerfreigabe 2026-10-20): das WIP traegt die
+# korrigierte Form; ohne diese Tabelle wuerde ein erneuter Lauf die Stelle als
+# unmarkiert ansehen und doppelt markieren.
+KORREKTUR = {
+    'Trägheitskraft/ Scheinkreaft': 'Trägheitskraft/Scheinkraft',
+    "Drittes Newton'sche Gesetz": "Drittes Newton'sches Gesetz",
+}
+
+
 def begriff_klar(b):
     b = b.replace('\\&', '&').replace('~', ' ').replace('\xa0', ' ')
     b = re.sub(r'\\[a-zA-Z]+\{([^}]*)\}', r'\1', b)
-    return re.sub(r'\s+', ' ', b).strip()
+    b = re.sub(r'\s+', ' ', b).strip()
+    return KORREKTUR.get(b, b)
 
 
 def quellstellen(tex):
