@@ -122,12 +122,6 @@ const info = await page.evaluate(async ({ figId, mode, sets, overlay, dark }) =>
     } else if (seite) {
         document.querySelectorAll('.chapter-page').forEach(p => { p.style.display = (p === seite ? '' : 'none'); });
     }
-    if (overlay) { const l = fig.querySelector('.aspekt-lupe'); if (l) l.click(); }
-    const ziel = document.querySelector('.aspekt-im-overlay') || fig;
-    for (const { k, v } of sets) {
-        const s = [...ziel.querySelectorAll('input[type=range]')].find(x => x.id.endsWith(k));
-        if (s) { s.value = v; s.dispatchEvent(new Event('input', { bubbles: true })); }
-    }
     return { ok: true };
 }, { figId, mode, sets, overlay, dark });
 if (info.fehlt) { fehler.push(`#${figId} nicht im DOM`); }
@@ -152,6 +146,21 @@ await page.waitForFunction(
     },
     figId, { timeout: 10000 })
     .catch(() => fehler.push('Bildunterschrift nach 10 s nicht gesetzt -- Screenshot zeigt evtl. rohes LaTeX'));
+
+// Lupe und Regler ERST NACH dem Satz: wird die Lupe vor dem Typeset der Seite
+// geoeffnet, bleibt das Overlay dauerhaft roh (Bedienung, Analyse, Unterschrift
+// zeigen "\(t\)") -- 2026-10-20 bei Abb. 1.71 und 1.24 so fotografiert,
+// sah nach einem Figur-Fehler aus (Randfall der App, s. BACKLOG P5).
+await page.evaluate(({ figId, sets, overlay }) => {
+    const fig = document.getElementById(figId);
+    if (!fig) return;
+    if (overlay) { const l = fig.querySelector('.aspekt-lupe'); if (l) l.click(); }
+    const ziel = document.querySelector('.aspekt-im-overlay') || fig;
+    for (const { k, v } of sets) {
+        const s = [...ziel.querySelectorAll('input[type=range]')].find(x => x.id.endsWith(k));
+        if (s) { s.value = v; s.dispatchEvent(new Event('input', { bubbles: true })); }
+    }
+}, { figId, sets, overlay });
 await page.waitForTimeout(400);
 
 let messung = null;

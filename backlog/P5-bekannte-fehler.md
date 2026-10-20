@@ -211,3 +211,13 @@
 
 
 ---
+- [ ] **Lupe vor dem Seiten-Typeset geöffnet → Overlay bleibt dauerhaft rohes
+  LaTeX.** Gefunden 2026-10-20 bei der Sichtprüfung von Abb. 1.71 (ebenso
+  Abb. 1.24, also motorunabhängig): Lupe im selben Takt wie der Seitenwechsel
+  geklickt → Bedienung, Analyse und Unterschrift im Overlay zeigen `\(t\)`,
+  auch 13 s später noch (0 `mjx-container`). 50 ms nach dem Seitenwechsel
+  geklickt ist alles gesetzt — von Hand kaum auslösbar, denkbar bei langsamem
+  Gerät oder MathJax-Erstladen. **Fix-Richtung:** beim Öffnen der Lupe das
+  Overlay typesetten, falls es noch `\(` ohne `mjx-container` enthält (bzw.
+  nach dem Seiten-Typeset nachziehen). Das Screenshot-Werkzeug
+  `figur_screenshot.mjs` öffnet die Lupe seitdem erst nach dem Satz. *(S)*
