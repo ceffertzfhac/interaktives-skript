@@ -46,7 +46,8 @@ mitlaufen. Entstanden für die Physik-Vorlesung im Fachbereich 8 der
   (Rollbewegung auf der schiefen Ebene mit Kräften, Drehmoment und v(t), Drehachse
   im Auflagepunkt bzw. im Schwerpunkt, Abb. 1.71 und 1.72) und `stoss`
   (zentraler elastischer Stoß zweier Gleiter mit den Spezialfällen des Textes,
-  unnummeriert in Abschnitt 1.7.1) — mit Reglern,
+  unnummeriert in Abschnitt 1.7.1) — dazu die erste **Kleinfigur** ohne eigenen
+  Motor (Kraft zwischen parallelen Leitern, Abb. 2.4) — mit Reglern,
   Ablaufsteuerung, Analyse-Werten und Vergleichskurven; je Figur ein Link zur
   zugehörigen vollständigen Stand-alone-Simulation.
 - **Lesekomfort**: Kapitelnavigation mit Seitenfortschritt, Inhaltsverzeichnis

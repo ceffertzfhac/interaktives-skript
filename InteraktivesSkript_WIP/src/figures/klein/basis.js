@@ -2,8 +2,10 @@
 // interaktive-kleinfigur).
 //
 // Eine Kleinfigur ist eine kleinere Abbildung des Skripts, als Animation oder
-// Simulation umgebaut, die NUR im Skript lebt: keine Stand-alone-Sim im Repo
-// der interaktiven Simulationen, kein Sim-Link, kein eigener Motor. Sie besteht
+// Simulation umgebaut, die NUR im Skript lebt: kein eigener Motor, in der
+// Regel auch keine Stand-alone-Sim. Gibt es eine veroeffentlichte Sim, deren
+// Physik die Figur nutzt (Abb. 2.4 <- Lorentz-Sim), setzt main.js den
+// Sim-Link ueber den Schluessel 'klein:<name>' in ASPEKT_SIM_URLS. Sie besteht
 // aus EINER Datei klein/<name>.js, die eine Beschreibung (def) exportiert —
 // Regler, Schalter, optional Zeitablauf, Legende, Analyse, Formeln und eine
 // Zeichenfunktion. Alles uebrige (Skelett, Panels, Lupe, Bildunterschrift,

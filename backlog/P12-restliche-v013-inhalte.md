@@ -336,7 +336,16 @@ pro Figur anhand Runbook-Vorlagenhierarchie [[feedback-vorlagen-hierarchie]].*
   Hinweis), Sicht hell/dunkel/Lupe, Sim-Link `sim_stoss` (HTTP 200).
   **Offen (Host):** neue Tokenfamilie `--st-*` im `physik-design-system`
   `## 4` nachtragen (iCloud, von der VM nicht erreichbar).
-- [ ] **P12-E5** 2.3: `lorentz_force`. *(M)*
+- [x] **P12-E5** 2.3: `lorentz_force`. *(M)* — **erledigt 2026-10-20
+  (v1.66.0)** als **Kleinfigur** statt Motor (Nutzerentscheidung: die
+  Abbildung interaktiv, nicht der Sim-Aufbau „Leiter an der Decke"):
+  `src/figures/klein/parallele_leiter.js`, Abb. 2.4 (`b0c9fcd`). Aufbau wie
+  die Abbildung, Schalter gleich-/entgegengerichtet, Regler I_A, I_B, d,
+  Kraftpfeile maßstäblich (Abstand bewusst nicht), Physik aus der Sim;
+  Sim-Link `sim_lorentz_force` über den neuen Schlüssel `klein:<name>`.
+  Geprüft: `kleinfigur.mjs` fehlerfrei, `cvd_check` (neues Set 2.4) und
+  Farbwort-Check grün, DOM-Harness identisch, Breiten 79–97 %, Sicht in drei
+  Zuständen (Anziehung, Abstoßung, F ≈ 0). Fall A → keine P21-Pflicht.
 - [x] **P12-E6** 3.1: `federpendel`. *(M)* — **erledigt 2026-08-28**
 
   **Stufe 1 erledigt 2026-08-27 (`e31dcbd`): Motor portiert** nach

@@ -23,6 +23,7 @@ Nur `InteraktivesSkript_WIP/` verändern; `Input/` ist lesend.
 |---|---|
 | Es gibt eine passende Stand-alone-Sim (`Input/Simulationen/Project_*`) oder einen Motor, der den Aspekt schon kann | **interaktive-aspekt-figur** (Motor wiederverwenden/feature-gaten) |
 | Einfache Skizze, wenige Parameter, keine Sim — die Figur soll nur im Skript leben | **diese Skill** |
+| Es gibt eine Sim, aber ihre Szene passt nicht zur Abbildung (z. B. Abb. 2.4: Sim „Leiter an der Decke", Abbildung zwei senkrechte Leiter) | **diese Skill** — Physik aus der Sim übernehmen, Sim-Link per `'klein:<name>'` in `main.js::ASPEKT_SIM_URLS` |
 | Nur das statische Bild fehlt/ist kaputt | **v013-abbildungen** |
 
 Faustregel Größe: eine Szene, bis etwa fünf Regler/Schalter, Zeichnung in
