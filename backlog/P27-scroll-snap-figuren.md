@@ -100,6 +100,19 @@ die Bewegung ohnehin in der Nähe endet.
 
   **Offen:** `sprung_ziele.mjs` (läuft).
 
+  **Befund 2026-10-20 (beim Stichwortverzeichnis, P12-D3):** das Einrasten
+  fing auch **Sprünge** ein. Ein Verweis, dessen Ziel bis ~400 px neben einer
+  Figur liegt, landete auf der Figur statt am Ziel — gemessen am Stichwort
+  „Bahn" (1.1.3): `scrollToAnchor` forderte 311 an, der Browser landete bei
+  493, das Ziel stand 106 px über dem Fensterrand. Betraf alle Sprungarten
+  (Querverweise, Schiene, Register). **Behoben (v1.64.1):** `scrollToAnchor`
+  setzt `html.anker-sprung` (`scroll-snap-type: none`) und nimmt sie erst bei
+  der nächsten eigenen Bedienung (Rad, Touch, Taste, Maus) zurück, nicht per
+  Zeitablauf, damit der Browser nicht nachträglich einrastet. Gegenprobe: vier
+  Register-Sprünge landen alle 76 px unter der Fensterkante (Leiste 64 +
+  Luft 12); nach dem Mausrad rastet die Figur wieder ein, mit demselben
+  Ergebnis wie ohne vorherigen Sprung.
+
   **Fallstrick beim Messen** (hat mich zuerst erwischt): die Kapitelbilder laden
   `lazy` und schieben das Layout. Wer die Zielposition VOR dem Scrollen misst
   und danach nicht neu misst, sieht „nicht eingerastet", wo in Wahrheit die

@@ -343,6 +343,9 @@ export function kontakt() {
 const ANKER_FENSTER = 2500;
 let anker_laeuft = null;     // beendet den vorigen Sprung, wenn ein neuer kommt
 
+// Eigene Bedienung, die das Einrasten (P27) nach einem Sprung wieder freigibt.
+const EINGABE = ['wheel', 'touchstart', 'keydown', 'mousedown'];
+
 export function scrollToAnchor(el) {
     if (!el) return;
     if (anker_laeuft) anker_laeuft();
@@ -351,6 +354,21 @@ export function scrollToAnchor(el) {
     // sonst springt ein Verweis an eine andere Stelle, als das Scrollen einrastet.
     const ziel = () => Math.max(0, el.getBoundingClientRect().top + window.scrollY - kopf_hoehe() - ANKER_LUFT);
 
+    // Einrasten der Figuren (P27, scroll-snap proximity) fuer den Sprung
+    // abschalten: liegt das Ziel bis ~400 px neben einer Figur, zog der Browser
+    // den Sprung sonst auf die Figur (gemessen 2026-10-20 am Stichwort „Bahn":
+    // angefordert 311, gelandet 493). Wieder an erst mit der naechsten EIGENEN
+    // Bedienung — beim blossen Wiedereinschalten koennte der Browser sofort
+    // nachrasten.
+    const wurzel = document.documentElement;
+    if (!wurzel.classList.contains('anker-sprung')) {
+        wurzel.classList.add('anker-sprung');
+        const snapAn = () => {
+            wurzel.classList.remove('anker-sprung');
+            EINGABE.forEach(t => window.removeEventListener(t, snapAn, true));
+        };
+        EINGABE.forEach(t => window.addEventListener(t, snapAn, true));
+    }
     window.scrollTo(window.scrollX, ziel());
     // Gemerkt wird die ERREICHTE Position, nicht die gewuenschte: liegt das
     // Ziel nahe am Dokumentende, kappt der Browser den Sprung.

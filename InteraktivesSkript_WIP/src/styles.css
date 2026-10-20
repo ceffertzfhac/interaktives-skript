@@ -2533,6 +2533,9 @@ input[type="range"]::-moz-range-track {
 html {
     scroll-snap-type: y proximity;
 }
+/* Waehrend eines Sprungs aus Verweis/Schiene/Register kein Einrasten
+   (ui.js::scrollToAnchor setzt die Klasse bis zur naechsten eigenen Bedienung). */
+html.anker-sprung { scroll-snap-type: none; }
 .aspekt-figur:not(.aspekt-im-overlay) {
     scroll-snap-align: start;
     scroll-margin-top: calc(var(--kopf-h, 64px) + var(--anker-luft, 12px));
