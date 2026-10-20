@@ -286,6 +286,19 @@ pro Figur anhand Runbook-Vorlagenhierarchie [[feedback-vorlagen-hierarchie]].*
   ein Drittel), sonst gäbe es keine Beschleunigung — **entschieden
   2026-10-20:** als Sachfehler in `QUELLEN_FEHLER.md` (1.5 #16) eingetragen,
   Unterschrift bleibt 1:1 (Textkorrektur nur mit eigener Freigabe).
+  **Sichtung 2026-10-20** (Screenshots hell/dunkel/Lupe, t = 0,5 s und Ende,
+  Bildfreigabe für die Session): Physik, Farben, Dunkelmodus, Lupe, Analyse
+  und Legende in Ordnung; F_H am Auflagepunkt entspricht der Vorlage; der
+  graue Bodenstreifen ist nötig (am Ende ragen F_G und F_⊥ hinein). Die
+  Kollisionsprüfung hatte nur Label gegen Label/Pfeil gemessen, **nicht gegen
+  Körperumriss und Bögen** — daher übersehen. Offen, optisch:
+  - [ ] Label \(\vec F_R\) liegt auf dem Kreisumriss und dicht an \(\vec r\);
+        der kurze F_R-Pfeil (1,12 N) verschwindet fast unter dem M-Ring.
+  - [ ] 1.71: Label \(\vec M\) liegt auf der gestrichelten F_⊥-Linie;
+        1.72: \(\vec M\) auf dem Kreisumriss, \(\vec a\) grau auf Rot kaum lesbar.
+  - [ ] Am Ende (Körper am Fuß der Ebene): F_R-Label auf dem α-Bogen, Körper
+        dicht am x-Label des Koordinatenkreuzes.
+  - [ ] v(t)-Diagramm: die Nullen beider Achsen („0,0") überlappen am Ursprung.
 - [ ] **P12-E4** 1.7: `stoss`. *(M)*
 - [ ] **P12-E5** 2.3: `lorentz_force`. *(M)*
 - [x] **P12-E6** 3.1: `federpendel`. *(M)* — **erledigt 2026-08-28**
