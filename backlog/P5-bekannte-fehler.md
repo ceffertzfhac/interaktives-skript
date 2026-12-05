@@ -1,10 +1,10 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P5 — Bekannte Fehler (Interaktivitaet / Shell)
 
-- Status: offen
+- Status: erledigt
 - Angelegt: 2026-07-22
 - Begonnen: 2026-07-23
-- Erledigt: –
+- Erledigt: 2026-12-05
 
 - [x] **Schiene „Auf dieser Seite" zeigt beim ERSTEN Laden nur den Box-Typ.** Nach dem Neuladen steht in der linken Schiene oft nur „Wichtig", „Beispiel" … ohne Titel; nach Hin-und-Herspringen dann korrekt „Beispiel: …". **Ursache:** `main.js::init()` ruft `init_shell()` (baut die Schiene, liest `.highlight_box_title`) **vor** `init_numbering()`, das die Box-Titel erst auf „Beispiel 1.4.1: Titel" setzt. **Fix-Richtung:** `init_shell()` nach `init_numbering()` aufrufen oder nach der Nummerierung einen Schienen-Refresh ausloesen. *(S)* — *Fix (quick-wins, 2026-07-23, Commit `d0c53d1`): `init_shell()` in `init()` hinter `init_numbering()`+`label_aspekt_figuren()` verschoben; `paginate()` bleibt vorher (Seitenregister). Zwischenschritte (figure panels/footnotes/aspekt) brauchen die Schiene nicht.*
 - [x] **Eine Formel im Fliesstext fehlte dauerhaft — rohes `<` in Inline-Mathe.**
@@ -233,7 +233,7 @@
   Gemessen: Lupe im selben Takt wie der Seitenwechsel → 29/29 Formeln gesetzt
   (vorher 0), Gleichungsnummern der Seite identisch zum Normalfall
   (1.5.65 ff.), keine Konsolenfehler.*
-- [ ] **P5-9 Formelverweis auf eine noch nicht gesetzte Seite springt nicht.**
+- [x] **P5-9 Formelverweis auf eine noch nicht gesetzte Seite springt nicht.**
   *Gefunden 2026-12-05 bei P12-G4.* Der Text „(1.1.58)“ steht richtig da
   (`numbering.js::resolve_eq_refs` liest `window.eq_labels`), das Ziel
   `#eq-<label>` legt MathJax aber erst beim Setzen der Zielseite an
@@ -247,4 +247,12 @@
   (ungesetzte Seiten tragen noch `\label{…}` im Text, oder eine Label→Seite-
   Tabelle beim Zählen in `renumber_equations()` ablegen), `showPage()`, nach
   `typeset_seite` scrollen. Prüfen: alle 19 im frischen Fenster. *(S)*
+  *Fix 2026-12-05 (v1.68.6):* `numbering.js` legt je Label die Seite ab
+  (`eq_labels[…].seite`), `core.js::typeset_seite` liefert bei laufendem
+  Satz dessen Promise (`el._satz`), der Anker-Handler in `main.js`
+  wechselt bei `#eq-…` ohne Element zur Zielseite und springt nach dem Satz.
+  Gemessen, jeder Verweis im frischen Fenster: 19/19 auf der Zielseite bei
+  der Formel (18 mit 12 px unter der Kopfleiste, (1.5.18) am Dokumentende so
+  weit wie möglich: `scrollY` = Maximum); keine JS-Fehler. Regression:
+  947 Gleichungsnummern, 0 roher TeX, Stufe 4e grün.
 

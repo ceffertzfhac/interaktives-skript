@@ -273,7 +273,11 @@ function typeset_alles() {
 // Label-Register leeren.
 export function typeset_seite(el) {
     if (!(window.MathJax && MathJax.typesetPromise) || !el) return Promise.resolve();
-    if (el.dataset.typeset === "1") return Promise.resolve();   // schon gesetzt
+    // Schon gesetzt ODER gerade im Satz: den laufenden Satz zurueckgeben, nicht
+    // ein sofort erfuelltes Promise -- wer nach dem Seitenwechsel auf ein
+    // Element der Seite wartet (Formelverweis, main.js, BACKLOG P5-9), kaeme
+    // sonst vor MathJax an.
+    if (el.dataset.typeset === "1") return el._satz || Promise.resolve();
     el.dataset.typeset = "1";
     const versatz = (window.eq_page_offset || {})[el.dataset.pageId];
     window.eq_run_index = versatz || 0;
@@ -282,14 +286,16 @@ export function typeset_seite(el) {
     // P5, 2026-10-20). Ihre Formeln sind unnummeriert, der Versatz bleibt gueltig.
     const ziele = [el, ...Array.from(document.querySelectorAll('.aspekt-im-overlay'))
         .filter(f => f.dataset.ausSeite && f.dataset.ausSeite === el.dataset.pageId)];
-    return MathJax.typesetPromise(ziele)
+    el._satz = MathJax.typesetPromise(ziele)
         .then(() => { if (window.resolve_eq_refs) window.resolve_eq_refs(); })
         .catch(err => {
             // Beim Scheitern die Markierung zuruecknehmen, damit ein spaeterer
             // Besuch der Seite es erneut versucht.
             el.dataset.typeset = "0";
+            el._satz = null;
             console.warn("[mathjax] Seite " + el.dataset.pageId + " konnte nicht gesetzt werden:", err);
         });
+    return el._satz;
 }
 
 export function reload_mathjax(){

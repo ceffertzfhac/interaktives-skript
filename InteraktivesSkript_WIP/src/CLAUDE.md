@@ -266,7 +266,7 @@ je Seite ab, wie viele Nummern vor ihr liegen (`window.eq_page_offset`);
 `typeset_seite()` belegt `eq_run_index` damit vor. `data-typeset="1"` am
 Seitenknoten verhindert Doppelläufe.
 
-Vier Dinge hängen daran und dürfen nicht einzeln geändert werden:
+Fünf Dinge hängen daran und dürfen nicht einzeln geändert werden:
 
 - **`typeset_seite()` darf niemals `document.state(0)` oder `texReset()`
   rufen** — beide wirken dokumentweit und würden die schon gesetzten Seiten
@@ -281,6 +281,11 @@ Vier Dinge hängen daran und dürfen nicht einzeln geändert werden:
   Verweis auf eine nie besuchte Seite fiele sonst aus.
 - **Der Druck-Tab ist ausgenommen** (`?print=true` → `reload_mathjax`): im
   Ausdruck müssen alle Seiten gesetzt sein.
+- **Formelverweise auf ungesetzte Seiten** (P5-9): `#eq-…` gibt es erst nach
+  dem Satz der Zielseite. `eq_labels[label].seite` nennt sie, der
+  Anker-Handler in `main.js` wechselt hin und wartet auf
+  `typeset_seite()` — das deshalb bei einem **laufenden** Satz dessen
+  Promise (`el._satz`) liefert, nicht ein sofort erfülltes.
 
 Gemessen (lokal, kalt, 137 Seiten): Zeit bis zur fertigen Startseite
 **7,70 s → 1,02 s**; 22 stichprobenartig angefahrene Seiten stimmen in allen

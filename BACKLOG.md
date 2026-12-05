@@ -25,7 +25,6 @@ die Links hier zeigen auf den Pfad.
 | Item | Sub-Tasks | Worum es geht |
 |---|---|---|
 | [P12 — Komplett-Integration aller noch fehlenden v0.13-Inhalte](backlog/P12-restliche-v013-inhalte.md) | 36/4 | Prosa vollständig (114/114 Unterabschnitte); Abb. 1.24 Atwood (v1.59.0), 1.25 Umlenkrollen (v1.60.0), 1.71/1.72 Rollbewegung (v1.62.0) und der Stoß in 1.7.1 (v1.63.0, unnummeriert) und Abb. 2.4 parallele Leiter (v1.66.0, Kleinfigur) interaktiv; Vorwort (v1.64.0) und Stichwortverzeichnis (v1.65.0) stehen; offen: interaktive Figuren je Abschnitt, Quasi-Content, Asset-Pipeline, Verifikation |
-| [P5 — Bekannte Fehler (Interaktivität / Shell)](backlog/P5-bekannte-fehler.md) | 8/1 | wieder offen: P5-9 Formelverweis auf eine noch nicht gesetzte Seite springt nicht (19 von 103 Verweisen, gefunden bei P12-G4) |
 | [P21 — Druckskript und interaktives Skript synchron halten](backlog/P21-statisches-skript-nachziehen.md) | 13/2 | **Pflichtregister:** jede inhaltliche Abweichung des WIP von v0.13 bekommt hier einen abhakbaren Eintrag (Regel in der Wurzel-`CLAUDE.md`); Stand 2026-10-15: **alles druckseitig nachgezogen** (Quell-Repo `da24e5f`…`c24854d`, nummernneutral gegengeprüft, gepusht 2026-12-05); P21-13 (Abb. 1.71/1.72 interaktiv) ohne Druckfolge; das Register bleibt für künftige Abweichungen; **offen: P21-14** (Vorwort, ILIAS + interaktives Skript) und **P21-15** (zwei Indexbegriffe), beide 2026-10-20 |
 | [P26 — Sync-Schuld Quelle → WIP nachziehen](backlog/P26-quelle-nach-wip-nachziehen.md) | 4/1 | **Gegenrichtung zu P21.** Runde `1c64edd`→`e764b98`: Anhang A übernommen (P26-4, v1.58.0, klickbare Entscheidungsbäume); offen nur der Kastenstandard (P26-5, Design, Host) — danach Anker setzen |
 | [P27 — Interaktive Figuren rasten beim Scrollen ein](backlog/P27-scroll-snap-figuren.md) | 2/1 | Scroll-Snap `proximity` an der Oberkante unter der Kopfleiste — anbieten, nicht festhalten |
@@ -43,6 +42,7 @@ die Links hier zeigen auf den Pfad.
 
 | Item | Sub-Tasks | Worum es ging |
 |---|---|---|
+| [P5 — Bekannte Fehler (Interaktivität / Shell)](backlog/P5-bekannte-fehler.md) | 9/0 | zuletzt: Formelverweis auf eine noch nicht gesetzte Seite sprang nicht — Handler wechselt jetzt zur Zielseite (P5-9, v1.68.6) |
 | [P15 — Weiße Hintergründe aus Nicht-Foto-Abbildungen entfernen](backlog/P15-weisse-hintergruende.md) | 7/0 | per CSS gelöst (v1.58.1): hell `multiply` mit Papier/Kasten, dunkel Fotos nicht mehr invertiert; Fotos tragen `class="grafik foto"` |
 | [P24 — Schiene „Auf dieser Seite“: Piktogramme statt langer Texte](backlog/P24-schiene-piktogramme.md) | 6/0 | Piktogramm je Typ + Nummer + Kurztitel, auf zwei Zeilen geklemmt; 182 Einträge, davon 0 mit rohem LaTeX und 0 über zwei Zeilen |
 | [P22 — Ladezeit: Bilder und MathJax beim Seitenstart](backlog/P22-ladezeit-und-assets.md) | 7/0 | 38,9 MB → 0,8–2,8 MB, drei volle Typeset-Durchgänge auf einen reduziert, dann seitenweises Setzen: Startseite fertig nach 1,0 s statt 7,7 s (lokal) |

@@ -550,6 +550,24 @@ document.addEventListener('click', (event) => {
     }
     const pageEl = (target && target.closest('.chapter-page'))
         || document.querySelector('.chapter-page[data-page-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]');
+    // Formelverweis auf eine noch nicht gesetzte Seite: #eq-… legt MathJax erst
+    // beim Setzen an (seitenweises Setzen, P22-3c), also weder Element noch
+    // Seite gefunden. Die Seite steht in window.eq_labels (aus der Quelle,
+    // numbering.js) -- hinwechseln und nach dem Satz springen. Vorher setzte
+    // der Klick nur den Hash (19 von 103 Verweisen, BACKLOG P5-9).
+    if (!target && !pageEl && id.startsWith('eq-')) {
+        const info = (window.eq_labels || {})[id.slice(3)];
+        const zielSeite = info && info.seite && document.querySelector('.chapter-page[data-page-id="' +
+            (window.CSS && CSS.escape ? CSS.escape(info.seite) : info.seite) + '"]');
+        if (!zielSeite) return;
+        event.preventDefault();
+        showPage(info.seite);
+        typeset_seite(zielSeite).then(() => {
+            const formel = document.getElementById(id);
+            if (formel) scrollToAnchor(formel);
+        });
+        return;
+    }
     if (!target && !pageEl) return;
     event.preventDefault();
     if (pageEl && pageEl.dataset.pageId) showPage(pageEl.dataset.pageId);

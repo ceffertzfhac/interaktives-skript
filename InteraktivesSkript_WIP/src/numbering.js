@@ -267,8 +267,11 @@ export function renumber_equations() {
                 // fiele damit aus. Aus der Quelle stehen ALLE Labels sofort
                 // fest. Die id ist die, die tagformat.id in index.html bildet:
                 // 'eq-' + Label (an den gerenderten Element-ids nachgemessen).
+                // `seite`: das Element #eq-… entsteht erst beim Setzen dieser
+                // Seite -- der Anker-Handler in main.js muss sie vorher kennen,
+                // um hinzuwechseln (BACKLOG P5-9).
                 const m = zeile.match(/\\label\{([^}]+)\}/);
-                if (m) etiketten[m[1]] = { tag: tag, id: 'eq-' + m[1] };
+                if (m) etiketten[m[1]] = { tag: tag, id: 'eq-' + m[1], seite: page.id };
                 return tag;
             }));
         });
