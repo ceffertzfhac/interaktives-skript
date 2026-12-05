@@ -478,10 +478,12 @@ im Skill `v013-abbildungen` festgeschrieben (Abschnitte 2 und 4).*
   0 Fehler, Endung = Format bei allen 144 Dateien (119 PNG, 9 JPG, 16 SVG).
   36 Hinweise „zu klein für Vollbreite“ (Auflösung der Quelle), 2 Warnungen
   Systemschrift → P12-F4.
-- [ ] **P12-F4** Drei verwaiste SVGs in `bilder/` entfernen: `v01-dyn.svg`,
+- [x] **P12-F4** Drei verwaiste SVGs in `bilder/` entfernen: `v01-dyn.svg`,
   `v01-statisch.svg` (Systemschrift, Warnung von `bilder_pruefen.py`),
   `rechte_faust.svg` — seit dem Split `6df2a4a` von keinem Fragment, Modul
   oder Stylesheet referenziert (grep 2026-12-05). *(S)*
+  — **erledigt 2026-12-05 (v1.68.5)**: gelöscht; `bilder_pruefen.py` danach
+  ohne Warnung.
 
 ### P12-G — Pro-Abschnitt-Verifikation & Abschluss
 
