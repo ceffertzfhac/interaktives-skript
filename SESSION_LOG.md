@@ -18,3 +18,11 @@ dass Gesprächsregeln nicht prüfbar waren.
 Mehrere Reviews pro Tag ergeben mehrere Einträge. Jeder Eintrag bleibt
 bei wenigen Zeilen.
 -->
+
+## 2026-12-05 – Projekt eingerichtet
+- Ziel: Projekt für die Session-Skills ausstatten (`/project-setup`).
+- Erledigt: `SESSION_LOG.md` angelegt; `CLAUDE.md` um Arbeitsgedächtnis, Backlogs (`BACKLOG.md`), Vault und Projektspezifische Regeln ergänzt; neuer iCloud-Vault „Interaktives Skript“ angelegt; `.gitignore` ergänzt.
+- Offen/Probleme: Entscheidung zu den Arbeitsregeln P1–P5 der Vorlage (Kollision mit Backlog-IDs P1–P5) und zu Status-/Datumsfeldern in `backlog/*.md` steht aus; `doku_drift_check.py` meldet drei vorbestehende Abweichungen (README-Zahlen, Themenkomplexe).
+- Nächster Schritt: `/session-start`.
+- Regelprüfung: entfällt (Einrichtung)
+- Stand: 9ca9d81
