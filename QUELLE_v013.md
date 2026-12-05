@@ -31,13 +31,20 @@ gegen eine veraltete Vorlage, ohne es zu merken.
 | | Commit | Datum |
 |---|---|---|
 | WIP **inhaltlich nachgezogen bis** | `1c64edd` | 14.09.2026 |
-| WIP **vollständig verifiziert gegen** | `1c64edd` | 14.09.2026 |
+| WIP **vollständig verifiziert gegen** | `c24854d` | 05.12.2026 |
 | Quelle **aktuell** | `c24854d` | 15.10.2026 |
 
 ```
-ANKER_VERIFIZIERT=1c64edd
+ANKER_VERIFIZIERT=c24854d
 ANKER_NACHGEZOGEN=1c64edd
 ```
+
+**Stand 05.12.2026:** verifiziert gegen das PDF von `c24854d` (gebaut
+15.10.2026): 947 Gleichungen je Unterabschnitt, 94 Abbildungen, Boxen und
+75 Fußnoten deckungsgleich (Messwerte: `backlog/P12-restliche-v013-inhalte.md`,
+P12-G1/G2). *Nachgezogen* bleibt bei `1c64edd`, weil die 33 Commits danach
+nicht Posten für Posten geprüft sind; nach P21 sind es die druckseitigen
+Nachzüge des WIP, die Verifikation fand keine Abweichung.
 
 **Die beiden Anker sagen Verschiedenes.** *Nachgezogen* heißt: das inhaltliche
 Delta zwischen den Ständen ist Posten für Posten ins WIP übertragen.
