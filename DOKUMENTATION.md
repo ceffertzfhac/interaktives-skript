@@ -41,7 +41,8 @@ nächstliegenden Konsumenten.
 | Datei | Inhalt | Lies das, wenn … |
 |---|---|---|
 | `BACKLOG.md` | **Index** aller Backlog-Items: Titel, Status, ein Satz je Item | eine neue Anfrage eingeordnet oder der nächste Arbeitsschritt gewählt wird |
-| `backlog/<item>.md` | ein Item je Datei: Begründung, Sub-Tasks, Entscheidungen, erledigte Historie | an einem konkreten Item gearbeitet wird — **nur die eine Datei öffnen** |
+| `backlog/<item>.md` | ein Item je Datei: Felder `Status`/`Angelegt`/`Begonnen`/`Erledigt`, Begründung, Sub-Tasks, Entscheidungen, erledigte Historie | an einem konkreten Item gearbeitet wird — **nur die eine Datei öffnen** |
+| `SESSION_LOG.md` | Arbeitsgedächtnis der Session-Skills: je Session Ziel, Erledigtes, Offenes, nächster Schritt, Regelprüfung, Stand-Hash (neuester oben) | eine Session beginnt (`/session-start`) oder endet (`/session-review`) — sonst nicht nötig |
 | `README.md` | öffentliche Projektbeschreibung + Abschnitt „Was drin ist (Arbeitsstand)" | der Arbeitsstand sich inhaltlich ändert (**Pflicht**, s. `CLAUDE.md`) |
 | `DISCLAIMER.md` | Haftungsausschluss, Prototyp-Status (auch inhaltlich) | Fragen zu Gewährleistung/Veröffentlichung aufkommen |
 
