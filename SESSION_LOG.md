@@ -19,6 +19,14 @@ Mehrere Reviews pro Tag ergeben mehrere Einträge. Jeder Eintrag bleibt
 bei wenigen Zeilen.
 -->
 
+## 2026-12-05 – Einrichtung, Oktober-Review, Pushes, Session-Start
+- Ziel: Session-Skills einrichten, lose Fäden vor dem ersten Session-Start schließen.
+- Erledigt: P12-E1 erledigt über P16, `geschwindigkeit` bewusst verworfen (`a6cf6bb`); globale Regeln G3 (`edf1dd7`) und G5 (`0e8357b`) im Repo `claude-skills` nachgeschärft.
+- Offen/Probleme: `claude-skills` 2 Commits nicht gepusht; Story-Wahl aus `/session-start` steht aus (Vorschlag P12).
+- Nächster Schritt: P12 (Komplett-Integration v0.13), nächstes offenes Item P12-E2 (Rest `atwood_energy`, laut Nutzer „später“) bzw. P12-E7/E8.
+- Regelprüfung: Verletzt G3 („… A–E oder ein anderer Pfad?“ aus Skill-Vorlage) und G5 (Fragen mit Verweiswort: „Soll Claude damit beginnen?“, „… ihn pushen?“, „… sie nach origin pushen?“) – beide nach Freigabe nachgeschärft. Alle übrigen G- und Projektregeln eingehalten; Pushes je mit ausdrücklicher Freigabe.
+- Stand: a6cf6bb
+
 ## 2026-12-05 – Pushes und P21-Vermerk (nachgeholt)
 - Ziel: lose Fäden nach dem Review schließen: Pushes und P21-Vermerk.
 - Erledigt: gepusht nach Freigabe: interaktives-skript (77 Commits bis `74e9c58`), physik-design-system (`4e2576b`), Project_Script (7 Commits `e764b98`…`c24854d`); P21-Vermerk „noch nicht gepusht“ aktualisiert (`eb11363`).
