@@ -21,3 +21,9 @@ InteraktivesSkript_DesignPrototype/
 
 # Python-Bytecode (Skill-Skripte)
 __pycache__/
+
+# Session-Skills (project-setup): macOS/Python-Standard
+.AppleDouble
+*.pyc
+.venv/
+.ipynb_checkpoints/

@@ -140,3 +140,26 @@ gezielt öffnen.
 | `BACKLOG.md` | **Index** des Arbeitsvorrats (ein Satz je Item); Details je Item in `backlog/<item>.md` |
 | `README.md` | öffentliche Projektbeschreibung + Arbeitsstand |
 | `physik-design-system` (iCloud, `…/Physik Home/physik-design-system/`) | gemeinsame Gestaltung der fünf Physik-Lehrmaterialien: `DESIGN_SYSTEM.md` (Ist je Artefakt, `## 4` ist dieses Repo), `KONVERGENZ_ENTSCHEIDUNGEN.md` (Soll). **Bei jeder design-relevanten Änderung — Farbe, Schrift, Icon, Kastenstil — `## 4` dort nachziehen.** |
+
+## Arbeitsgedächtnis
+
+- Session-Log: `SESSION_LOG.md`, neuester Eintrag oben. Das Format steht im Kopf der Datei.
+- Sessions beginnen mit `/session-start` und enden mit `/session-review`.
+
+## Backlogs
+
+<!-- Alle Backlog-Dateien dieses Projekts, je mit einem Halbsatz zum Thema. /project-setup und /grill-me tragen neue Backlogs hier ein. -->
+- `BACKLOG.md` – Index des Arbeitsvorrats (Modernisierung, v0.13-Integration, Figuren, Pflichtregister P21/P29); Details je Item in `backlog/<item>.md`
+
+## Vault
+
+<!-- Einer der Fälle: keiner · gemeinsamer Vault · eigener Vault · Projekt lebt im globalen Vault. Mehrere Einträge sind erlaubt. -->
+- Vault: `~/Library/Mobile Documents/iCloud~md~obsidian/Documents/Interaktives Skript/`
+  - Unterordner: keiner (Vault-Wurzel)
+  - Zweck: dokumentiert die Arbeit am interaktiven Skript – didaktische und gestalterische Entscheidungen samt Begründung, physikalische Erkenntnisse aus der Migration, Quellen und Literatur. Technisches (Code, Dateistruktur, Backlog) und der chronologische Session-Verlauf bleiben im Repo.
+
+In den Vault gehört: Fachliches mit Bestand über das Projekt hinaus – physikalische und didaktische Erkenntnisse, Begründungen für Entscheidungen, Literatur und Quellen. Technisches (Code, Dateistruktur) bleibt im Repo.
+
+## Projektspezifische Regeln
+
+<!-- Regeln, die nur für dieses Projekt gelten. /session-review schärft sie nach, wenn ein Verstoß auftritt, und nennt die Änderung. -->
