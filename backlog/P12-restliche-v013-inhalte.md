@@ -430,6 +430,12 @@ pro Figur anhand Runbook-Vorlagenhierarchie [[feedback-vorlagen-hierarchie]].*
   unveraendert, 3.1.6 hat mit `fig-feder_masse_schwingung` (in 3.1.1) aber
   ebenfalls kein eigenes statisches Pendant.
 - [ ] **P12-E7** 3.2: `wellen` (nach P12-C2-Klärung). *(M)*
+  — **wartet auf Inhalt 3.2 in v0.13** (geprüft 2026-12-05, Nutzerentscheidung):
+  `pskript_sw_wellen.tex` hat auch im Quellstand `c24854d` nur 208 Byte (Hinweis
+  „im WS 2025/26 nicht behandelt“), das WIP-Fragment `ch_04_02_wellen.html` nur
+  Überschrift und diesen Absatz. Eine Figur hätte keinen Bezugstext; ein
+  Einbau jetzt wäre eine neue Abweichung (P21/P29) mit selbst geschriebenem
+  Text. Wieder aufnehmen, sobald die Quelle 3.2 ausarbeitet.
 - [ ] **P12-E8** Hilfs-Sims: `ableitung`, `lineal`, `kreis_spiralbewegung` —
   Zuordnung prüfen. *(S)*
 
