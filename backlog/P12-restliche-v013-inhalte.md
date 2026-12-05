@@ -487,10 +487,32 @@ im Skill `v013-abbildungen` festgeschrieben (Abschnitte 2 und 4).*
 
 ### P12-G — Pro-Abschnitt-Verifikation & Abschluss
 
-- [ ] **P12-G1** Pro Abschnitt: Stufe 1 (PDF) vs. Stufe 2 (MathJax offline)
+- [x] **P12-G1** Pro Abschnitt: Stufe 1 (PDF) vs. Stufe 2 (MathJax offline)
   deckungsgleich — Gl./Box/Abb-Zahlen via `referenznummern.py` pro Section.
-- [ ] **P12-G2** Stufe 3 (DOM-Harness): Seitenzahl, Abbildungsnummerierung,
-  Box-Reset, Fußnoten.
+  — **erledigt 2026-12-05** gegen das PDF des Quellstands `c24854d`
+  (Stufe 2b im Browser statt 2 offline, s. Skill): **947 = 947**
+  Gleichungen, in allen 16 Abschnitten Anzahl = höchste Nummer, in allen
+  **114 Unterabschnitten** Anzahl und Spanne gleich (dazu 0.1 und 0.4 ohne
+  Unterabschnitte), in Lesereihenfolge lückenlos 1, 2, 3, … Abbildungen
+  **94 = 94** (Kap. 0: 1–4, Kap. 1: 1.1–1.73 mit der Quell-Lücke 1.67,
+  Kap. 2: 2.1–2.8, Kap. 3: 3.1–3.4, Anhang A.1–A.6), Offsets wie im WIP
+  (z. B. 1.4: Abb. 37, Zusammenfassung 3). Boxen je Typ gleich (Lernziel 13,
+  Beispiel 70, Rechenbeispiel 28, Wichtig 12, Bemerkung 15, Aufgabe 3,
+  Zusammenfassung 13; „Beispiele“/„Rechenbeispiele“ der Quelle als
+  Einzelbox, darstellungsbedingt). Dafür zwei Prüfskripte repariert:
+  `referenznummern.py` (Endpunkt „1.4.“ seit Anhang A, `eeee716`) und die
+  Seitenauswahl der Browser-Skripte (`376776c`) — vom 20.10. bis heute
+  meldeten `gleichungsnummern`/`roher_tex`/`formel_stress` Erfolg ohne zu
+  messen.
+- [x] **P12-G2** Stufe 3 (DOM-Harness): Seitenzahl, Abbildungsnummerierung,
+  Box-Reset, Fußnoten. — **erledigt 2026-12-05**: 146 Seiten, keine losen
+  Kinder in `#paper`, Abbildungen und Boxen s. G1; Fußnoten **75 = 75**
+  (echte `\footnote` der eingebundenen Quelldateien; 69 Panels, weil
+  Fußnoten eines Absatzes sich ein Panel teilen), 0 nicht umgewandelt,
+  Auf-/Zuklappen ok; Querverweise Abb. 61/61 und Abschnitt 45/45
+  aufgelöst. Dazu Stufe 4: 98 referenzierte Bilder, alle HTTP 200,
+  `bilder_pruefen.py` 0/0; Stufe 4d: 146 Seiten, 0 Stellen mit rohem TeX
+  (Selbsttest greift). **Nicht** gelaufen: 4b/4c/4e und Stufe 5 (G3).
 - [ ] **P12-G3** Stufe 5 (Browser-Sicht) — **nur nach Freigabe mit dem Wort „JA"**
   ([[feedback-screenshot-freigabe]]); oft vom Nutzer selbst vorgenommen.
 - [ ] **P12-G4** Gesamtabschluss: TOC 3-stufig vollständig (TK 0–3), Breadcrumb,
