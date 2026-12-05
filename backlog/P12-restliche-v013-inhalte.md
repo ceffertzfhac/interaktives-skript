@@ -460,12 +460,28 @@ pro Figur anhand Runbook-Vorlagenhierarchie [[feedback-vorlagen-hierarchie]].*
 Mechanik-/EM-Abschnitte ca. **42 `\includegraphics`** (1.1=21, 1.2=10, 1.3=7,
 1.6=1, 2.3=3).
 
-- [ ] **P12-F1** PDF-Figuren → PNG (`pdftocairo -png -r 300`, s. MIGRATION-Runbook)
-  pro Abschnitt vor der Transkription.
-- [ ] **P12-F2** SVG-Figuren direkt übernehmen oder nach PNG? (Vektor vs. Bitmap —
-  einmalig entscheiden, konsistent halten).
-- [ ] **P12-F3** Magic-Byte-Prüfung jeder kopierten Bilddatei („PDF in .png" ist
-  ein echter Fallstrick, s. MIGRATION-Katalog).
+*Stand 2026-12-05: F1–F3 sind mit der Prosa-Migration faktisch erledigt und
+im Skill `v013-abbildungen` festgeschrieben (Abschnitte 2 und 4).*
+
+- [x] **P12-F1** PDF-Figuren → PNG (`pdftocairo -png -r 300`, s. MIGRATION-Runbook)
+  pro Abschnitt vor der Transkription. — **erledigt** (abgehakt 2026-12-05):
+  alle 98 von den Fragmenten referenzierten Bilder liegen in `bilder/`,
+  keines fehlt; das Verfahren steht in `v013-abbildungen` §2.
+- [x] **P12-F2** SVG-Figuren direkt übernehmen oder nach PNG? (Vektor vs. Bitmap —
+  einmalig entscheiden, konsistent halten). — **erledigt** (abgehakt
+  2026-12-05): entschieden ist Raster (PNG 300 dpi, Fotos JPG); SVG der
+  Quelle nur nach Prüfung, weil Handexporte mit Systemschrift rendern
+  (`v013-abbildungen` §2). Kein Fragment referenziert ein SVG.
+- [x] **P12-F3** Magic-Byte-Prüfung jeder kopierten Bilddatei („PDF in .png" ist
+  ein echter Fallstrick, s. MIGRATION-Katalog). — **erledigt** (abgehakt
+  2026-12-05): automatisiert in `bilder_pruefen.py`; Lauf über `bilder/`:
+  0 Fehler, Endung = Format bei allen 144 Dateien (119 PNG, 9 JPG, 16 SVG).
+  36 Hinweise „zu klein für Vollbreite“ (Auflösung der Quelle), 2 Warnungen
+  Systemschrift → P12-F4.
+- [ ] **P12-F4** Drei verwaiste SVGs in `bilder/` entfernen: `v01-dyn.svg`,
+  `v01-statisch.svg` (Systemschrift, Warnung von `bilder_pruefen.py`),
+  `rechte_faust.svg` — seit dem Split `6df2a4a` von keinem Fragment, Modul
+  oder Stylesheet referenziert (grep 2026-12-05). *(S)*
 
 ### P12-G — Pro-Abschnitt-Verifikation & Abschluss
 
