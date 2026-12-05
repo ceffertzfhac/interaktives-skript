@@ -515,8 +515,21 @@ im Skill `v013-abbildungen` festgeschrieben (Abschnitte 2 und 4).*
   (Selbsttest greift). **Nicht** gelaufen: 4b/4c/4e und Stufe 5 (G3).
 - [ ] **P12-G3** Stufe 5 (Browser-Sicht) — **nur nach Freigabe mit dem Wort „JA"**
   ([[feedback-screenshot-freigabe]]); oft vom Nutzer selbst vorgenommen.
-- [ ] **P12-G4** Gesamtabschluss: TOC 3-stufig vollständig (TK 0–3), Breadcrumb,
+- [x] **P12-G4** Gesamtabschluss: TOC 3-stufig vollständig (TK 0–3), Breadcrumb,
   Schiene, Querverweise kapitelfest; Druckpfad (alle Seiten); Index.
+  — **erledigt 2026-12-05** (headless Chromium, Messung ohne Sicht):
+  TOC 5 Themenkomplexe (0–3, A), 28 Gruppen + Vorwort/Stichwortverzeichnis,
+  116 Unterabschnitt-Links, alle mit Ziel (= 146 Seiten); Breadcrumb auf
+  allen 146 Seiten passend, je genau eine Seite sichtbar; Schiene und
+  Fließtext-Querverweise: Stufe 4c 515 Sprünge, alle 0–40 px unter der
+  Kopfleiste; Überstände Stufe 4b 0 in schmal/normal/breit (je 22 596
+  Elemente); Stichwortverzeichnis 204 Links, alle Ziele vorhanden; Druckpfad
+  `?print=true`: 146 Seiten sichtbar, 947 Gleichungsnummern je Abschnitt
+  wie Stufe 1, 94 sichtbare Abbildungslabels ohne Doppel, 36 QR-Codes für
+  36 Aspekt-Figuren, 0 roher TeX, 0 kaputte Bilder, 0 JS-Fehler.
+  Formelverweise: 103 von 103 zu Nummern aufgelöst — **aber** die 19, deren
+  Ziel auf einer anderen, noch nicht gesetzten Seite liegt, springen nicht
+  → **P5-9**.
 
 ---
 
