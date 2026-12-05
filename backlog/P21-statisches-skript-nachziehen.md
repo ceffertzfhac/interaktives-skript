@@ -865,8 +865,9 @@ des Fragments.
     Spalte „WIP", keine für den Druckstand; bei der Gegenprüfung ist zu
     entscheiden, ob die Einträge einen Vermerk „Druck: korrigiert 2026-09-14"
     bekommen.
-  - **Offen: die fünf Commits sind noch nicht gepusht** (Stand 14.09.2026) —
-    solange gibt es die Angleichung nur lokal.
+  - ~~Offen: die fünf Commits sind noch nicht gepusht (Stand 14.09.2026)~~ —
+    erledigt: stehen auf `origin/main` des Quell-Repos; die Runde vom 15.10.
+    (`da24e5f`…`c24854d`, dazu `e764b98`) wurde am 2026-12-05 gepusht.
   - **Für P21-3:** A7 ist der einzige nicht nummernneutrale Punkt; die
     Beispielnummern haben sich auf der Druckseite verschoben, dort muss die
     Gegenprüfung ansetzen. A8 ist nummernneutral (421 Seiten vor und nach).
