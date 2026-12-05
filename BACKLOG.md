@@ -72,9 +72,13 @@ die Links hier zeigen auf den Pfad.
 
 ## Reihenfolge
 
-1. Erst **P0** abarbeiten (rasch, niedriges Risiko, senkt schon das Token-Volumen spürbar).
-2. Dann **Per-Figure-Fabrik + Modularisierung + Globals einfrieden** (P1) als zusammenhängender Struktur-Refactor — das ist der zentrale Hebel für Token-Effizienz und Wartbarkeit; danach sind Animation (rAF) und DOM-Optimierung günstig in der Fabrik mitzuerledigen.
-3. **P2** anschließend/parallel je nach Bedarf (Mobile/A11y).
+P0–P2, der ursprüngliche Fahrplan, sind erledigt. Heute gilt: **die Tabelle
+„Offen“ ist nach Vorrang sortiert** — oben steht, was als Nächstes dran ist,
+unten das Zurückgestellte (P-Aspekt-Bus, Nutzervorgabe 2026-10-14).
+`/session-start` schlägt das erste nicht blockierte Item dieser Tabelle vor
+(„in Arbeit“ vor „offen“). P21 und P29 sind **Pflichtregister** ohne Ende:
+sie stehen „in Arbeit“, solange es Einträge gibt, und sind kein Arbeitspaket
+für sich.
 
 Vor jedem Struktur-Refactor: Legacy-Ordner als Referenz sicher, Änderungen im Browser pro Figur verifizieren (`python3 -m http.server` aus `InteraktivesSkript_WIP/`).
 
@@ -83,6 +87,9 @@ Vor jedem Struktur-Refactor: Legacy-Ordner als Referenz sicher, Änderungen im B
 ## Ein Item hinzufügen
 
 Neue Datei `backlog/PNN-<slug>.md` mit `## PNN — Titel` als erster Überschrift
-(plus dem Kommentar-Header der bestehenden Dateien), dann **eine Zeile** in der
-passenden Tabelle oben. Der Index darf nicht mit den Items mitwachsen — je Item
+(plus dem Kommentar-Header der bestehenden Dateien) und direkt darunter den
+Feldern `- Status: offen`, `- Angelegt: JJJJ-MM-TT`, `- Begonnen: –`,
+`- Erledigt: –` (Grundlage der Metriken von `/session-start`; bei jedem
+Statuswechsel nachziehen, s. Arbeitsregel „Backlog sofort nachziehen“ in
+`CLAUDE.md`), dann **eine Zeile** in der passenden Tabelle oben. Der Index darf nicht mit den Items mitwachsen — je Item
 höchstens eine Zeile, Details gehören in die Item-Datei.
