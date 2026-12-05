@@ -19,6 +19,13 @@ nach der Nummer traf deshalb irgendeine Textzeile mitten im Kapitel 0.
 Deshalb wird der Titel zuerst aus dem Inhaltsverzeichnis gelesen und dann
 gezielt die Zeile gesucht, die aus Nummer + genau diesem Titel besteht und
 KEINEN Kolumnentitel-Anteil ("Kapitel N") enthaelt.
+
+ENDPUNKT: Seit Anhang A (Nummer mit Buchstabe) setzt scrbook mit dem
+KOMA-Standard numbers=autoendperiod hinter JEDE Gliederungs- und
+Abbildungsnummer einen Punkt ("1.4. Titel", "Abbildung 1.40.:"). Alle Muster
+lassen ihn deshalb optional zu; Gleichungsnummern "(1.4.1)" sind nicht
+betroffen. Ohne das meldete das Skript am PDF vom 15.10.2026 "Ueberschrift
+nicht gefunden".
 """
 import bisect
 import re
@@ -38,7 +45,7 @@ def pdf_text(pdf):
 
 def titel_aus_inhaltsverzeichnis(txt, nummer):
     """Titel einer Nummer aus der Inhaltsverzeichnis-Zeile (die mit den Punkten)."""
-    m = re.search(r'(?m)^\s*%s\s+(.+?)\s*\.\s*\.\s*\.' % re.escape(nummer), txt)
+    m = re.search(r'(?m)^\s*%s\.?\s+(.+?)\s*\.\s*\.\s*\.' % re.escape(nummer), txt)
     return re.sub(r'\s+', ' ', m.group(1)).strip() if m else None
 
 
@@ -47,7 +54,7 @@ def ueberschrift_position(txt, nummer, titel, ab=0):
     if titel:
         # Titel kann im Umbruch stehen -> nur die ersten Woerter verlangen
         anfang = ' '.join(titel.split()[:4])
-        muster = re.compile(r'(?m)^[ \t]*%s[ \t]+%s' % (re.escape(nummer),
+        muster = re.compile(r'(?m)^[ \t]*%s\.?[ \t]+%s' % (re.escape(nummer),
                                                         r'[ \t]*'.join(map(re.escape, anfang.split()))))
         for m in muster.finditer(txt, ab):
             zeile = txt[m.start():txt.find('\n', m.start())]
@@ -55,7 +62,7 @@ def ueberschrift_position(txt, nummer, titel, ab=0):
                 continue
             return m.start()
     # Rueckfall: Nummer allein am Zeilenanfang, kein IV, kein Kolumnentitel
-    for m in re.finditer(r'(?m)^[ \t]*%s[ \t]+\S.*$' % re.escape(nummer), txt[ab:]):
+    for m in re.finditer(r'(?m)^[ \t]*%s\.?[ \t]+\S.*$' % re.escape(nummer), txt[ab:]):
         if '. . .' in m.group(0) or re.search(r'Kapitel\s+\d', m.group(0)):
             continue
         return ab + m.start()
@@ -83,7 +90,7 @@ def unterabschnitte(txt, prefix):
     Der Titel darf mit beliebigem Zeichen beginnen (v0.13 hat z. B.
     '1.5.4 (Massen-)Traegheitsmoment')."""
     treffer = []
-    for m in re.finditer(r'(?m)^[ \t]*(%s\.\d+)[ \t]+(\S.*)$' % re.escape(prefix), txt):
+    for m in re.finditer(r'(?m)^[ \t]*(%s\.\d+)\.?[ \t]+(\S.*)$' % re.escape(prefix), txt):
         zeile = ' '.join(m.group(0).split())
         if '. . .' in zeile or re.search(r'Kapitel\s+\d', zeile):
             continue
@@ -132,7 +139,7 @@ def main():
 
     print('\n=== Abbildungen (v0.13: kapitelweiter Zaehler!) ===')
     abb = sorted({int(m.group(1)) for m in
-                  re.finditer(r'Abbildung %s\.(\d+):' % re.escape(kapitel), txt)})
+                  re.finditer(r'Abbildung %s\.(\d+)\.?:' % re.escape(kapitel), txt)})
     if abb:
         print('  %s.%d bis %s.%d  (%d Stueck)' % (kapitel, abb[0], kapitel, abb[-1], len(abb)))
         luecken = [n for n in range(abb[0], abb[-1] + 1) if n not in abb]
@@ -151,7 +158,7 @@ def main():
                               re.finditer(r'%s\s+(%s\.\d+)\b' % (typ, re.escape(prefix)), txt)},
                              key=lambda x: int(x.split('.')[-1]))
         pro_kapitel = sorted({m.group(1) for m in
-                              re.finditer(r'%s\s+(%s\.\d+)(?!\.)\b' % (typ, re.escape(kapitel)), txt)},
+                              re.finditer(r'%s\s+(%s\.\d+)(?!\.\d)\b' % (typ, re.escape(kapitel)), txt)},
                              key=lambda x: int(x.split('.')[-1]))
         if pro_section:
             print('  %-16s %s bis %s (%d)   pro Section' % (typ, pro_section[0], pro_section[-1], len(pro_section)))
