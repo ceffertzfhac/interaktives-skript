@@ -92,7 +92,9 @@ def check_aspekt_count() -> None:
     # Verglichen wird deshalb je Groesse mit ihrer eigenen Quelle, und keine
     # Zahl ist im Pruefskript festgeschrieben (P18: Mengen nicht zaehlen).
     n_fac = len(factory_keys)
-    platzierungen = len(chapter_aspekt_platzierungen())
+    # Kleinfiguren (data-aspekt="klein", src/figures/klein/) stehen im README
+    # gesondert ("dazu die erste Kleinfigur ...") und zaehlen nicht mit.
+    platzierungen = len([a for a in chapter_aspekt_platzierungen() if a != "klein"])
     if readme_n is None:
         fail("Check 1: README nennt keine Zahl interaktiver Aspekt-Figuren.")
     elif readme_n != platzierungen:
@@ -153,13 +155,19 @@ def check_chapter_count() -> None:
     if n_html != readme_n:
         fail("Check 4 (Kapitel-Fragmente): ch_*.html=%d · README=%r"
              % (n_html, readme_n))
-    # Themenkomplexe: README sagt „Vier Themenkomplexe"; index.html data-tk-num.
-    if not re.search(r"Vier\s+Themenkomplexe", readme):
-        fail("Check 4: README erwähnt „Vier Themenkomplexe“ nicht.")
+    # Themenkomplexe: README sagt „vier Themenkomplexe"; index.html data-tk-num.
+    # Anhänge tragen Buchstaben (data-tk-num="A") und zählen nicht als TK; gibt
+    # es welche, muss das README einen Anhang nennen.
+    if not re.search(r"[Vv]ier\s+Themenkomplexe", readme):
+        fail("Check 4: README erwähnt „vier Themenkomplexe“ nicht.")
     tk = set(re.findall(r'data-tk-num="([^"]+)"', read(INDEX_HTML)))
-    if len(tk) != 4:
-        fail("Check 4: index.html führt %d distincte data-tk-num (erwartet 4): %s"
-             % (len(tk), sorted(tk)))
+    tk_num = {t for t in tk if t.isdigit()}
+    if len(tk_num) != 4:
+        fail("Check 4: index.html führt %d numerische data-tk-num (erwartet 4): %s"
+             % (len(tk_num), sorted(tk_num)))
+    if tk - tk_num and not re.search(r"Anhang", readme):
+        fail("Check 4: index.html führt Anhänge %s, das README nennt keinen."
+             % sorted(tk - tk_num))
 
 
 # === Check 5: Paletten-Token-Zahl (eine Quelle: aspekt_paletten.css-Kopf) ==
