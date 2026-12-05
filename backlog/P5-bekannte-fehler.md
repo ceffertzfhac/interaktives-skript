@@ -1,10 +1,10 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P5 — Bekannte Fehler (Interaktivitaet / Shell)
 
-- Status: erledigt
+- Status: offen
 - Angelegt: 2026-07-22
 - Begonnen: 2026-07-23
-- Erledigt: 2026-10-20
+- Erledigt: –
 
 - [x] **Schiene „Auf dieser Seite" zeigt beim ERSTEN Laden nur den Box-Typ.** Nach dem Neuladen steht in der linken Schiene oft nur „Wichtig", „Beispiel" … ohne Titel; nach Hin-und-Herspringen dann korrekt „Beispiel: …". **Ursache:** `main.js::init()` ruft `init_shell()` (baut die Schiene, liest `.highlight_box_title`) **vor** `init_numbering()`, das die Box-Titel erst auf „Beispiel 1.4.1: Titel" setzt. **Fix-Richtung:** `init_shell()` nach `init_numbering()` aufrufen oder nach der Nummerierung einen Schienen-Refresh ausloesen. *(S)* — *Fix (quick-wins, 2026-07-23, Commit `d0c53d1`): `init_shell()` in `init()` hinter `init_numbering()`+`label_aspekt_figuren()` verschoben; `paginate()` bleibt vorher (Seitenregister). Zwischenschritte (figure panels/footnotes/aspekt) brauchen die Schiene nicht.*
 - [x] **Eine Formel im Fliesstext fehlte dauerhaft — rohes `<` in Inline-Mathe.**
@@ -233,3 +233,18 @@
   Gemessen: Lupe im selben Takt wie der Seitenwechsel → 29/29 Formeln gesetzt
   (vorher 0), Gleichungsnummern der Seite identisch zum Normalfall
   (1.5.65 ff.), keine Konsolenfehler.*
+- [ ] **P5-9 Formelverweis auf eine noch nicht gesetzte Seite springt nicht.**
+  *Gefunden 2026-12-05 bei P12-G4.* Der Text „(1.1.58)“ steht richtig da
+  (`numbering.js::resolve_eq_refs` liest `window.eq_labels`), das Ziel
+  `#eq-<label>` legt MathJax aber erst beim Setzen der Zielseite an
+  (seitenweises Setzen, P22-3c). Der Klick-Handler in `main.js` (Anker-Handler
+  am Dateiende) findet weder Element noch `data-page-id` und bricht ab; der
+  Browser setzt nur den Hash. Gemessen: 19 der 103 Formelverweise zeigen auf
+  eine andere Seite, im frischen Fenster ohne Wirkung — z. B. (1.1.58) aus
+  p-1-1-12, (1.5.18) aus p-1-5-4, (3.1.8) aus p-3-1-5. Funktioniert nur,
+  wenn die Zielseite in der Sitzung schon offen war. **Fix-Richtung:** im
+  Handler bei `#eq-…` ohne Element die Zielseite aus der Quelle bestimmen
+  (ungesetzte Seiten tragen noch `\label{…}` im Text, oder eine Label→Seite-
+  Tabelle beim Zählen in `renumber_equations()` ablegen), `showPage()`, nach
+  `typeset_seite` scrollen. Prüfen: alle 19 im frischen Fenster. *(S)*
+
