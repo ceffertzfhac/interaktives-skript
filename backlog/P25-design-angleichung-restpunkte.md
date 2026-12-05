@@ -114,3 +114,19 @@ Deckkraft ist er sehr leise, aber vorhanden.
 In `DESIGN_SYSTEM.md § 4` richtiggestellt. Wer das Skript oder die
 Praktikumsanleitung angleicht, sollte wissen, dass es hier keinen bewussten
 Verzicht gibt, an dem man sich orientieren könnte.
+
+---
+
+### P25-6 — Lupe: Such-Symbol der Kopfleiste und Piktogramm „Beispiel“ *(S, Entscheidung nötig)*
+
+Eingetragen 2026-12-05 beim nachgeholten Session-Review. Seit v1.67.0
+(`0066054`, Volltextsuche) steht in der Kopfleiste eine Lupe als Such-Knopf;
+nach E1 ist die Lupe zugleich das Piktogramm des Kastentyps „Beispiel“
+(64 Kästen). Dieselbe Art Kollision wie P25-1 (Stern), hier aber sichtbar.
+In `DESIGN_SYSTEM.md § 4`, „Nachträge nach der Angleichung“, als offen
+vermerkt (Design-System-Commit `4e2576b`).
+
+- [ ] **Entscheiden:** Lupe in der Kopfleiste belassen (Such-Symbol ist
+  Web-Konvention, Kopfleiste und Kasten-Piktogramm stehen nie nebeneinander)
+  oder ein anderes Piktogramm für „Beispiel“ — Entscheidung im Design-System
+  (E1), dann § 4 nachziehen.
