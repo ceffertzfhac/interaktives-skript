@@ -19,6 +19,14 @@ Mehrere Reviews pro Tag ergeben mehrere Einträge. Jeder Eintrag bleibt
 bei wenigen Zeilen.
 -->
 
+## 2026-12-05 – Pushes und P21-Vermerk (nachgeholt)
+- Ziel: lose Fäden nach dem Review schließen: Pushes und P21-Vermerk.
+- Erledigt: gepusht nach Freigabe: interaktives-skript (77 Commits bis `74e9c58`), physik-design-system (`4e2576b`), Project_Script (7 Commits `e764b98`…`c24854d`); P21-Vermerk „noch nicht gepusht“ aktualisiert (`eb11363`).
+- Offen/Probleme: –
+- Nächster Schritt: P12 (Komplett-Integration v0.13).
+- Regelprüfung: alle eingehalten; Pushes je mit ausdrücklicher Freigabe. Gesprächsregeln nicht geprüft (nachgeholt).
+- Stand: eb11363
+
 ## 2026-12-05 – Arbeit 14.–20.10. (P12-Figuren, Anhang A, Vorwort, Index, Suche, Abb. 2.4) (nachgeholt)
 - Ziel: Review der 65 nicht gepushten Commits `f2ced2a`…`3cb6382` (v1.57.18 → v1.68.4), die vor der Einrichtung des Logs entstanden.
 - Erledigt: Design-System `## 4` nachgetragen (Design-System-Repo `4e2576b`), daraus P25-6 Lupe/„Beispiel“ (`da8a158`); Drift-Wächter repariert, 7/7 grün (`19a09b5`); P17 erledigt, P17-5 Verifikation über P16-10/11, doppelte ID behoben (`25ffa80`); Regeln nachgeschärft (`6457841`); DOKUMENTATION um SESSION_LOG (`f141828`); BACKLOG Reihenfolge und Item-Felder (`c126896`).
