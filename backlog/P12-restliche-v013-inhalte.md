@@ -436,8 +436,23 @@ pro Figur anhand Runbook-Vorlagenhierarchie [[feedback-vorlagen-hierarchie]].*
   Überschrift und diesen Absatz. Eine Figur hätte keinen Bezugstext; ein
   Einbau jetzt wäre eine neue Abweichung (P21/P29) mit selbst geschriebenem
   Text. Wieder aufnehmen, sobald die Quelle 3.2 ausarbeitet.
-- [ ] **P12-E8** Hilfs-Sims: `ableitung`, `lineal`, `kreis_spiralbewegung` —
-  Zuordnung prüfen. *(S)*
+- [x] **P12-E8** Hilfs-Sims: `ableitung`, `lineal`, `kreis_spiralbewegung` —
+  Zuordnung prüfen. *(S)* — **erledigt 2026-12-05**:
+  `ableitung` → Motor `src/figures/ableitung/`, trägt Abb. 1.15 in 1.1
+  (`#aspekt-ableitung`, P17; bewusst ohne Sim-Link, s. `main.js`).
+  `kreis_spiralbewegung` → Motor `src/figures/kreis_spiral/`, trägt fünf
+  Aspekt-Figuren in 1.4 (`axay-winkelbeschl`, `arat-winkelbeschl`,
+  `omega-vektor`, `zentripetalkreuz`, `alpha-omega`). `lineal`
+  („Schwingendes Lineal“, physikalisches Pendel mit Steiner-Trägheitsmoment,
+  Kleinwinkel- vs. exaktes Modell) hat **keinen Ort im Text**: weder 1.5
+  (Satz von Steiner) noch 3.1.7 (Fadenpendel) behandeln das physikalische
+  Pendel (grep „physikalisch… Pendel“/„Lineal“ in WIP und v0.13: 0 Treffer)
+  → P12-E9.
+- [ ] **P12-E9** `lineal` einbinden — **wartet auf Entscheidung**: eine Figur
+  wäre eine neue Abbildung ohne Druck-Gegenstück (Register P29) mit eigenem
+  Bezugstext. Kandidaten: 3.1.7 Fadenpendel (Aspekt Kleinwinkelnäherung
+  sin θ ≈ θ gegen exakte Lösung, die Sim schaltet beide Modelle um) oder
+  1.5 Satz von Steiner (Anwendung J_A = J_S + m·s²). *(M)*
 
 ### P12-F — Asset-Pipeline (Bilder)
 
