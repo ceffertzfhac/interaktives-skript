@@ -264,8 +264,13 @@ ergänzen oder neue `ch_01b_*`/nach Topic splitten — vor P12-A1 entscheiden.*
 Aspekt-Figur feature-geated (s. `INTERAKTIVE_ASPEKT_FIGUREN.md`). Entscheidung
 pro Figur anhand Runbook-Vorlagenhierarchie [[feedback-vorlagen-hierarchie]].*
 
-- [ ] **P12-E1** 1.1: `geschwindigkeit` / `grundbegriffe_kinematik` / `freier_fall` /
-  `schraeger_wurf`. *(L)*
+- [x] **P12-E1** 1.1: `geschwindigkeit` / `grundbegriffe_kinematik` / `freier_fall` /
+  `schraeger_wurf`. *(L)* — **erledigt über P16** (abgehakt 2026-12-05 beim
+  Session-Review): `grundbegriffe` (`4eb5fc1`, 2026-07-28), `freier_fall`
+  (`b09b851`, P16-1, 2026-08-28), `schraeger_wurf` (`43acff8`, P16-2,
+  2026-08-31); `geschwindigkeit` **bewusst verworfen** — reine
+  Steigungsanalyse ohne Szene, an ihrer Stelle der figur-only Motor
+  `bus_weg_zeit` (Begründung im Kopf von `bus_weg_zeit/constants.js`).
 - [ ] **P12-E2** 1.2/1.3: `atwood` / `atwood_energy` / `3massen_umlenkrollen`. *(L)*
   — **Teil 1 erledigt 2026-10-14 (v1.59.0)**: Motor `src/figures/atwood/`
   (`84c6bf6`) und Abb. 1.24 interaktiv (`bec3f68`): Kräfte + v(t) beider
