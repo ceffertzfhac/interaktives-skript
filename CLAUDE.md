@@ -84,9 +84,12 @@ python3 -m http.server 8000
   eigener kleiner Commit abgegeben, nicht als ein großer Sammel-Commit. Eine
   logische Einheit = ein Feature/Aspekt/Fix samt seinen Dateien. Vor jedem
   Commit die betroffenen Dateien gezielt `git add`-en, `git diff --cached`
-  prüfen (schon zweimal ein stale-Index-Bug: c9fff3f, a655912), eine knappe
-  deutsche Commit-Message schreiben (Co-Authored-By-Footer nicht vergessen),
-  dann den nächsten.
+  prüfen (schon zweimal ein stale-Index-Bug: c9fff3f, a655912) — dabei je
+  Datei der `--stat`-Liste fragen, ob sie zu *dieser* Einheit gehört: ein
+  zweiter Befund (anderer Fix, neues Backlog-Item, README) ist ein eigener
+  Commit; ein Betreff wie `docs+fix:` oder „…; P5: …“ ist das Warnzeichen
+  (Bündel 29aeea9, 0bc8fe6, 061c64e) —, eine knappe deutsche Commit-Message
+  schreiben (Co-Authored-By-Footer nicht vergessen), dann den nächsten.
 - **Nicht pushen/mergen ohne ausdrückliche Freigabe.** Committen ja, pushen nur
   auf Aufforderung.
 - **Versionierung `#header_version`** (ab v1.15.1): **immer dreistellig**
@@ -104,7 +107,11 @@ python3 -m http.server 8000
   Motor, neues Kapitel/Themenkomplex, geänderte Figuren-/Fragment-/TK-Zahlen. Im
   selben Arbeitszyklus als **eigener kleiner `docs(readme):`-Commit** (nicht
   wochenlang aufschieben); auf GitHub steht die Änderung erst nach Merge/Push
-  nach `main` (nur auf ausdrückliche Freigabe).
+  nach `main` (nur auf ausdrückliche Freigabe). Danach läuft
+  `python3 doku_drift_check.py`; meldet er Rot, ist die Änderung nicht fertig —
+  liegt der Fehler im Wächter selbst (neue Art Figur, Kapitel, Anhang), wird
+  er im selben Zyklus angepasst, nicht übergangen (vom 14.10. bis 05.12.
+  stand er unbemerkt auf Rot).
 - **Druckskript und interaktives Skript bleiben synchron** (ab 2026-08-28,
   Nutzervorgabe: *„die Dokumentation der Abweichungen ist absolut
   missionskritisch"*). Das WIP **darf** inhaltlich von `Input/v0.13/` abweichen
@@ -126,12 +133,22 @@ python3 -m http.server 8000
   Statuswechsel eines Items setzt Claude in `backlog/<item>.md` `Status` und
   das Datumsfeld (`Begonnen` bei „in Arbeit“, `Erledigt` bei „erledigt“, bei
   direktem Wechsel beide) und zieht im Index `BACKLOG.md` Abschnitt
-  (Offen/Erledigt) und Sub-Task-Zahl nach. Neue Items erhalten `Angelegt`;
-  neu entdeckte Aufgaben kommen sofort als Sub-Task oder Item in den Backlog.
+  (Offen/Erledigt) und Sub-Task-Zahl nach. Erledigt eine Arbeit Sub-Tasks
+  eines *anderen* Items mit (z. B. eine Verifikation, die mehrere Items
+  abdeckt), hakt Claude sie dort im selben Commit ab. Neue Items erhalten
+  `Angelegt`; neu entdeckte Aufgaben kommen sofort als Sub-Task oder Item in
+  den Backlog, mit einer im Item noch nicht vergebenen ID.
 - **Vault sofort pflegen** (ab 2026-12-05). Steht eine didaktische oder
   gestalterische Entscheidung samt Begründung, eine physikalische Erkenntnis
   oder eine Quelle fest, schreibt Claude sie in den Vault (Abschnitt „Vault“
   unten) und nennt die Notiz kurz im Chat.
+- **Design-System nachziehen.** Ändert ein Commit Gestaltung — Farbe,
+  Schrift, Icon, Kastenstil, ein neues sichtbares Element (`*.css`, `assets/`,
+  Icon-SVG in `index.html`) —, zieht Claude im selben Arbeitszyklus `## 4` in
+  `physik-design-system/DESIGN_SYSTEM.md` nach (Pfad im Wegweiser) und
+  committet dort; Kollisionen mit den Entscheidungen (E1 …) kommen als Item
+  in den Backlog. (Stand vom 14.10. bis 05.12. fehlte: Hinweis,
+  Entscheidungsbaum, Bild-Multiply, Kleinfiguren, Suche.)
 - **Review nach jedem Item** (ab 2026-12-05). Ist ein Backlog-Item
   abgeschlossen, fragt Claude den User „Review jetzt?“; bei „nein“ fragt
   Claude, ob gepusht werden soll.
@@ -153,7 +170,7 @@ gezielt öffnen.
 | `DOKUMENTATION.md` | Index **aller** Dokus mit „lies das, wenn …" |
 | `BACKLOG.md` | **Index** des Arbeitsvorrats (ein Satz je Item); Details je Item in `backlog/<item>.md` |
 | `README.md` | öffentliche Projektbeschreibung + Arbeitsstand |
-| `physik-design-system` (iCloud, `…/Physik Home/physik-design-system/`) | gemeinsame Gestaltung der fünf Physik-Lehrmaterialien: `DESIGN_SYSTEM.md` (Ist je Artefakt, `## 4` ist dieses Repo), `KONVERGENZ_ENTSCHEIDUNGEN.md` (Soll). **Bei jeder design-relevanten Änderung — Farbe, Schrift, Icon, Kastenstil — `## 4` dort nachziehen.** |
+| `physik-design-system` (iCloud, `…/Physik Home/physik-design-system/`) | gemeinsame Gestaltung der fünf Physik-Lehrmaterialien: `DESIGN_SYSTEM.md` (Ist je Artefakt, `## 4` ist dieses Repo), `KONVERGENZ_ENTSCHEIDUNGEN.md` (Soll). Nachziehen: Arbeitsregel „Design-System nachziehen“. |
 
 ## Arbeitsgedächtnis
 
