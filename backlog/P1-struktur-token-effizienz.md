@@ -1,6 +1,11 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P1 — Struktur & Token-Effizienz (M–L, mittleres Risiko, hoher T-Gewinn)
 
+- Status: erledigt
+- Angelegt: 2026-07-16
+- Begonnen: 2026-07-16
+- Erledigt: 2026-07-21
+
 - [x] **T/W: Per-Figure-Fabrik einführen.** Die 11 Figuren-Familien (`updateN/animateN/conditionN/do_animationN`) sind ~80 % identisch kopiert. Generische Factory `createFigure({id, compute, animate})` + pro-Figur nur noch kleine `compute`-Lambda. Erwartet −1000+ Zeilen und winzige pro-Figur-Edits. *Größter Hebel für Token-Effizienz.* — *Done (Stage 3): `createFigure` in `src/figures/factory.js`; 7 animierte 3D-Figuren migriert, `script.js` 1884→1260 Zeilen.*
 - [x] **T/W: `script.js` modularisieren.** 2787 Zeilen, 85 globale Funktionen in einer Datei → Aufteilen nach Zuständigkeit (z. B. `core.js`, `transform.js`, `ui.js`, `print.js`, `figures/*.js`). Ermöglicht partielles Laden nur der betroffenen Datei. Dabei ESM-Module (`<script type="module">`) nutzen. — *Done (Stage 4): ESM-Split in `core/transform/ui/print/main` + `figures/{factory,fig_NN}`; `<script type="module">`, kein `<body onload>`.*
 - [x] **T/W: Prosa/Inhalt pro Kapitel spliten.** Bei ~400 Seiten darf die `index.html` nicht Monolith bleiben (sonst Zehntausende Zeilen, nicht in einem Context editierbar). Pro Kapitel ein HTML-Fragment (`chapters/ch_NN.html`), per `core.js` nachgeladen oder per einfachem Build zusammengefügt. *Zwingend für Editierbarkeit bei Skalierung.* — *Done (P1b): `src/chapters.js::loadChapters()` fetcht `chapters/ch_NN_*.html` zur Laufzeit, injiziert + flacht sie in `#paper`-Platzhalter (`<div data-chapter="...">`) auf, sodass `pages.js::paginate()` unveraendert arbeitet. `index.html` schrumpfte 1827→150 Zeilen; Kapitel 1.5 als `ch_01_kreisbewegungen.html` migriert + Gerüst `ch_02_kinematik_starrer_koerper.html` angelegt. Neues Kapitel = eine `ch_NN.html` + eine Platzhalter-Zeile (O(1) Dateien). Auslieferung ueber HTTPS (GitHub Pages); `file://`-Doppelklick unterstuetzt fetch nicht.*

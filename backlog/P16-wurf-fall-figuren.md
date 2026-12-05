@@ -1,6 +1,11 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P16 — Wurf-/Fall-Figuren interaktiv (Kapitel 1.1 Kinematik)
 
+- Status: in Arbeit
+- Angelegt: 2026-07-30
+- Begonnen: 2026-07-30
+- Erledigt: –
+
 Eingetragen 2026-07-30 nach Nutzervorgabe (*„Plane die Umsetzung aller Graphiken
 zum freien Fall, senkrechten Wurf und schrägen Wurf auf interaktiv, lege dazu
 backlogitems an"*). Detailliert **P12-E1** (1.1: `freier_fall` / `schraeger_wurf`).

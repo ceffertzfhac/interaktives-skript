@@ -1,6 +1,11 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P26 — Sync-Schuld Quelle → WIP nachziehen
 
+- Status: in Arbeit
+- Angelegt: 2026-09-14
+- Begonnen: 2026-09-14
+- Erledigt: –
+
 Angelegt 2026-09-14. **Gegenrichtung zu P21.** P21 führt die Abweichungen, die
 das interaktive Skript aufgebaut hat und die das Druckskript nachziehen muss;
 hier stehen die Änderungen, die **im Druckskript** entstanden sind und die das

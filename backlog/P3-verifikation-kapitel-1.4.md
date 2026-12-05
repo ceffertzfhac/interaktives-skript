@@ -1,6 +1,11 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P3 — Offene Punkte aus der Verifikation Kapitel 1.4 (v0.13-Migration, v1.7)
 
+- Status: in Arbeit
+- Angelegt: 2026-07-21
+- Begonnen: 2026-07-21
+- Erledigt: –
+
 Quelle: Abarbeitung des Verifikationsplans für Kapitel 1.4 (2026-07-21; der ehem.
 kapitelspezifische Plan ist in P19-3 in den Skill `v013-verifikation` Stufe 5
 gewandelt, kapitelspezifische Reste s. unten).

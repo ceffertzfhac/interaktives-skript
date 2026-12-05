@@ -1,6 +1,11 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P28 — Formelsatz in SVG-Diagrammen: Recherche, Plan, dann Umsetzung
 
+- Status: in Arbeit
+- Angelegt: 2026-09-26
+- Begonnen: 2026-09-27
+- Erledigt: –
+
 Eingetragen 2026-09-26 nach Nutzervorgabe. Anlass: der echte Index in
 \(v_x\)/\(v_y\) (P16-9a) brauchte zwei Anläufe mit `<tspan>`-Tiefstellung. Die
 Frage des Nutzers: *„warum sind diese ‚workrounds' überhaupt notwendig? kann man

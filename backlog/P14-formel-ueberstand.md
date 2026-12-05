@@ -1,6 +1,11 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P14 — Formel-Überstand je Width-Modus prüfen & beheben (schmal/normal/breit)
 
+- Status: erledigt
+- Angelegt: 2026-07-24
+- Begonnen: 2026-08-27
+- Erledigt: 2026-08-27
+
 Eingetragen 2026-07-24 nach Nutzervorgabe. **ABGESCHLOSSEN 2026-08-27 (v1.33.5):**
 alle fuenf Sub-Tasks erledigt. `formel_ueberstand.mjs` meldet 0 Uebersteher in
 allen drei Breiten-Modi, gegen die Textspalte **und** gegen die Boxinnenraender

@@ -1,6 +1,11 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P24 — Schiene „Auf dieser Seite": Piktogramme statt langer Texte
 
+- Status: erledigt
+- Angelegt: 2026-08-31
+- Begonnen: 2026-08-31
+- Erledigt: 2026-08-31
+
 Eingetragen 2026-08-31 nach Nutzervorgabe: *„in der spalte ‚auf dieser seite'
 stehen jetzt sehr lange text, teils mit formelzeichen (welche nicht richtig
 angezeigt werden). das ist unschön. ich hätte eher gerne eine integration

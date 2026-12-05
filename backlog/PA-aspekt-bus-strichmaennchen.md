@@ -1,6 +1,11 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P-Aspekt-Bus — Abb. 1.2 Busfahrt: Strichmännchen als Mitfahrer (Kapitel 1.1)
 
+- Status: offen
+- Angelegt: 2026-07-29
+- Begonnen: –
+- Erledigt: –
+
 Eingetragen 2026-07-29 nach Nutzervorgabe (**nur Backlog, noch nicht umgesetzt**).
 **Priorität: niedrig** (Nutzervorgabe 2026-10-14) — erst nach den dringenden/wichtigen Items angehen.
 Betroffen: `src/figures/bus_weg_zeit/` (Motor) + `src/figures/aspekt_bus_weg_zeit.js|.css`.

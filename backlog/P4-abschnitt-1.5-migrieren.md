@@ -1,6 +1,11 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P4 — Abschnitt 1.5 fertig migrieren (v0.13 „Dynamik der Drehbewegung und Rotation starrer Körper") — ✅ ERLEDIGT
 
+- Status: erledigt
+- Angelegt: 2026-07-21
+- Begonnen: 2026-07-22
+- Erledigt: 2026-07-24
+
 **Status 2026-07-24: vollständig migriert.** `chapters/ch_02_dynamik_drehbewegung.html`
 hält alle 14 Unterabschnitte 1.5.1–1.5.14 mit echtem Inhalt (verifiziert: 0 Platzhalter-Boxen,
 insg. 187 Gleichungen, 24 Abbildungen, 15 Bilder; 1.5.13 Rollbewegung allein 73 Gl./31 KB).

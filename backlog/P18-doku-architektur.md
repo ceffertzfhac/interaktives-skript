@@ -1,6 +1,11 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P18 — Dokumentations-Architektur context-freundlich umbauen (CLAUDE.md + BACKLOG.md)
 
+- Status: erledigt
+- Angelegt: 2026-07-30
+- Begonnen: 2026-07-30
+- Erledigt: 2026-07-30
+
 Eingetragen 2026-07-30 nach Nutzervorgabe („CLAUDE.md ist wieder sehr groß
 geworden") und einer Vermessung des Doku-Stands. **Harte Vorgabe: KEINE
 Information darf verloren gehen** — sie darf nur umsortiert/umorganisiert werden.

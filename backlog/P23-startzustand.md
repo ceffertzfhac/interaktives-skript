@@ -1,6 +1,11 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P23 — Startzustand: Roh-Flash, letzte Seite, robustes Fragment-Laden
 
+- Status: erledigt
+- Angelegt: 2026-08-31
+- Begonnen: 2026-08-31
+- Erledigt: 2026-08-31
+
 Eingetragen 2026-08-31 nach Nutzermeldung an der veröffentlichten Fassung
 v1.39.1 (*„nach dem Neuladen wird immer erst ungerendert die 0.1 angezeigt und
 dann nach ein paar Sekunden der Sprung auf 0.0 … wünschenswert wäre, wenn die

@@ -1,6 +1,11 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P21 — Druckskript und interaktives Skript synchron halten
 
+- Status: in Arbeit
+- Angelegt: 2026-08-28
+- Begonnen: 2026-08-28
+- Erledigt: –
+
 Eingetragen 2026-08-28 nach Nutzervorgabe (*„hinterlege ein backlog item, dass
 seperat später das statische skript an das interaktive skript angepasst werden
 muss"*), am selben Tag zweimal verschärft:

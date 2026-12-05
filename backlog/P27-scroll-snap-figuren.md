@@ -1,6 +1,11 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P27 — Interaktive Figuren rasten beim Scrollen an der Oberkante ein
 
+- Status: in Arbeit
+- Angelegt: 2026-09-14
+- Begonnen: 2026-09-14
+- Erledigt: –
+
 Eingetragen 2026-09-14 nach Nutzervorgabe: *„Wenn man beim Scrollen eine
 interaktive Grafik erreicht, hätte ich gerne, dass es ein kleines ,Haken' gibt,
 wenn die interaktive Grafik die Oberkante des Sichtbereichs (unter der oberen

@@ -1,6 +1,11 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P11 — Schmaler Header (≤ 1024 px): Brand verdichten + Width-Buttons S/M/L
 
+- Status: erledigt
+- Angelegt: 2026-07-24
+- Begonnen: 2026-07-24
+- Erledigt: 2026-07-24
+
 Eingetragen 2026-07-24 nach Nutzervorgabe (P10 brachte optische Kollisionen im
 schmalen Header ans Licht). Ab dem Tablet-Breakpoint (**≤ 1024 px**, zuvor
 760 — Nutzervorgabe „früher greifen") wird der Header verdichtet:

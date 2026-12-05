@@ -1,6 +1,11 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P13 — Text- & Formel-Marker für Studierende (4 Farben, persistent)
 
+- Status: offen
+- Angelegt: 2026-07-24
+- Begonnen: –
+- Erledigt: –
+
 Eingetragen 2026-07-24 nach Nutzervorgabe (Feature-Wunsch, **nur aufgenommen,
 noch nicht umgesetzt**). Studierende sollen im Skript markieren wie mit einem
 Textmarker — jedoch mit **Lock auf ganze Wörter** (Text) bzw. **eine

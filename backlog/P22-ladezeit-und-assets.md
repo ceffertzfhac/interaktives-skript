@@ -1,6 +1,11 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P22 — Ladezeit: Bilder und MathJax beim Seitenstart
 
+- Status: erledigt
+- Angelegt: 2026-08-29
+- Begonnen: 2026-08-29
+- Erledigt: 2026-08-31
+
 Eingetragen 2026-08-29 nach Nutzermeldung (*„check mal bitte die version, die auf
 github liegt, mir werden ladeprobleme angezeigt"*). Gemessen an der
 veröffentlichten Fassung <https://ceffertzfhac.github.io/interaktives-skript/>

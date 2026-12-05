@@ -1,6 +1,11 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P19 — Doku-Hygiene: Restbefunde aus dem Review nach P18
 
+- Status: in Arbeit
+- Angelegt: 2026-07-30
+- Begonnen: 2026-07-30
+- Erledigt: –
+
 Eingetragen 2026-07-30 aus der Review-Frage „sind wir jetzt optimal aufgestellt?"
 nach Abschluss von P18. **P18 hat die Doku-*Struktur* in Ordnung gebracht**
 (Ladeklassen, ein Ort je Information, Mengen verlinkt statt aufgezählt). Was

@@ -1,6 +1,11 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P7 — Kapitel 0 („Grundlagen") migrieren (v0.13)
 
+- Status: erledigt
+- Angelegt: 2026-07-24
+- Begonnen: 2026-07-24
+- Erledigt: 2026-07-30
+
 v0.13 `\setcounter{chapter}{-1}` → Kapitel 0 = „Grundlagen", Quelle
 `Input/v0.13/pskript_grundlagen_gmni_v2.tex` (724 Zeilen). 7 Abschnitte
 (0.0 Einleitung … 0.6 Zusammenfassung), 4 Raster-Abbildungen (PNG/JPG/JPEG,

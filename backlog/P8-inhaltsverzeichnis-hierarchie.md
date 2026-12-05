@@ -1,6 +1,11 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P8 — Inhaltsverzeichnis: 3-stufige Hierarchie (Themenkomplex → Kapitel → Abschnitt)
 
+- Status: erledigt
+- Angelegt: 2026-07-24
+- Begonnen: 2026-07-24
+- Erledigt: 2026-07-24
+
 Eingetragen 2026-07-24 nach Nutzervorgabe. Das TOC (und die Navigation) ist
 heute **2-stufig**: `pages.js` paginiert h2 + h3, `ui.js::generate_toc` gruppiert
 **pro h2** (eine Gruppe je h2 = eine je Section). Das macht Kapitel 0 (7 h2-

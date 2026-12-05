@@ -1,6 +1,11 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P10 — Fortschrittsleiste in der Top-Bar je nach Platz kürzen/strecken
 
+- Status: erledigt
+- Angelegt: 2026-07-24
+- Begonnen: 2026-07-24
+- Erledigt: 2026-07-24
+
 Eingetragen 2026-07-24 nach Nutzervorgabe. Die Fortschrittsleiste
 (`.chapter-progress-track`) ist heute **starr 130 px** (styles.css ~1612);
 `.chapter-progress` hat `flex-shrink:0` (~683) und holt sich keinen Platz — der

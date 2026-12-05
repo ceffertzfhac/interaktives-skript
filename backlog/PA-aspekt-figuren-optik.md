@@ -1,6 +1,11 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P-Aspekt-Figuren — Optik & Interaktion (Kapitel 1.4)
 
+- Status: erledigt
+- Angelegt: 2026-07-23
+- Begonnen: 2026-07-23
+- Erledigt: 2026-07-30
+
 Eingetragen 2026-07-23 nach Nutzervorgabe (s. Memory: backlog-first-workflow).
 Betroffen: `src/figures/aspekt_{kreisbahn,weg_zeit,winkel_zeit,vxvy_zeit}.js|.css`
 + `src/figures/kreisbewegung/` (Motor). Farben sollen kapitelweise konsistent

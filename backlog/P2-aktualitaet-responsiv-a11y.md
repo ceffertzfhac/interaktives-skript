@@ -1,6 +1,11 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P2 — Aktualität, Responsivität, A11y (M, mittleres Risiko)
 
+- Status: erledigt
+- Angelegt: 2026-07-16
+- Begonnen: 2026-07-17
+- Erledigt: 2026-07-21
+
 - [x] **A: Responsives Viewport.** `<meta name="viewport" content="width=1190">` (`index.html:5`) ist fixiert → keine Mobile-Layouts. Viewport + CSS auf Breakpoints umstellen (oder bewusst als »druckoptimiert, Desktop-only« deklarieren). — *Entschieden (v1.6): **Desktop/Tablet-only** -- Telefon bewusst nicht unterstuetzt. Viewport-Meta ist heute korrekt (`width=device-width, initial-scale=1`, die in Backlog vermerkte `width=1190` war stale). Tablet-Breakpoint `@media (max-width: 1024px)` mit Drawer statt Rail/Marginalie steht (v2.0); kein zusaetzliches Phone-CSS geplant.*
 - [x] **A: Safari-UA-Sniff ersetzen** (`safari_bug`, `script.js:397`) durch Feature-Detection / saubere CSS-Weiche. — *Entschieden (v1.6): **UA-Sniff behalten + dokumentiert.** Safari mis-positoniert HTML in `<foreignObject>` -- das ist ein Render-Verhalten, keine fehlende API, folglich kann `@supports` es nicht detektieren. UA-Sniff in `core.js::safari_bug()` mit Begründung kommentiert; `.fixed`-Klasse (150px-Margin-Shift) nur auf Safari. Revidieren, sobald ein CSS-only-Fix fuer foreignObject bekannt ist.*
 - [x] **A: `URLSearchParams` statt `findGetParameter`** (`script.js:660`). — *Done (v1.6): `print.js` nutzt privaten Helper `getParam(name) = new URLSearchParams(location.search).get(name)`; toter `findGetParameter`-Export + toter `auto_print`/`window.print()`-Pfad entfernt.*

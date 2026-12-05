@@ -1,6 +1,11 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P6 — Cross-Referenzing & Verweissystem („Karte der Physik") — großes Paket
 
+- Status: offen
+- Angelegt: 2026-07-22
+- Begonnen: –
+- Erledigt: –
+
 **Vision:** Das Skript wächst auf 15+ Kapitel / ~400 Seiten. Heute sind Querverweise
 einzelne, einzeln verdrahtete Mechanismen: `data-ref-fig`/`data-ref-sec`/
 `data-ref-eq` (numbering.js), die Abschnitts-/Abbildungs-Spruenge in der Rail und

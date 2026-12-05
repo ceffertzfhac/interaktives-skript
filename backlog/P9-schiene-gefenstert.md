@@ -1,6 +1,11 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P9 — Schiene (linke Seitenleiste) gefenstert: Vorgänger + aktives Kapitel + Nachfolger
 
+- Status: erledigt
+- Angelegt: 2026-07-24
+- Begonnen: 2026-07-24
+- Erledigt: 2026-07-24
+
 Eingetragen 2026-07-24 nach Nutzervorgabe. P8-Entscheidung (b) „Schiene
 unverändert — alle Kapitel flach" wird **revidiert**: die flache Auflistung aller
 h2-Kapitel ist bei 15+ Kapiteln unlesbar und behandelt die Abschnitte (h3) im

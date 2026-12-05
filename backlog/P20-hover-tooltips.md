@@ -1,6 +1,11 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P20 — Hover-Erklärungen für Icon-Bedienelemente (Tooltips)
 
+- Status: erledigt
+- Angelegt: 2026-08-27
+- Begonnen: 2026-08-27
+- Erledigt: 2026-08-27
+
 **ABGESCHLOSSEN 2026-08-27 (v1.34.1)** — alle fünf Sub-Tasks erledigt.
 
 Eingetragen 2026-08-27 nach Nutzervorgabe: „ich hätte gerne an den relevanten

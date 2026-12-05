@@ -1,6 +1,11 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P25 — Restpunkte der Design-Angleichung an das physik-design-system
 
+- Status: in Arbeit
+- Angelegt: 2026-09-03
+- Begonnen: 2026-09-14
+- Erledigt: –
+
 Eingetragen 2026-09-03 nach der Angleichung (v1.45.0 – v1.48.0). Die sieben
 Bausteine des Auftrags sind umgesetzt; was hier steht, sind die Punkte, die
 dabei aufgefallen sind und bewusst **nicht** mitentschieden wurden — teils weil

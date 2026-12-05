@@ -1,6 +1,11 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P29 — Abbildungslücken: neue Abbildungen vorschlagen und in beiden Fassungen nachhalten
 
+- Status: in Arbeit
+- Angelegt: 2026-10-15
+- Begonnen: 2026-10-20
+- Erledigt: –
+
 Eingetragen 2026-10-15 nach Nutzervorgabe: *„baue mir außerdem einen skill, der
 stellen identifiziert, bei denen abbildungen hilfreich sein könnten, bei denen
 es aber noch keine abbildung gibt. der skill soll dann eine abbildung

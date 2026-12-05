@@ -1,6 +1,11 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P15 — Weiße Hintergründe aus Nicht-Foto-Abbildungen entfernen
 
+- Status: erledigt
+- Angelegt: 2026-07-24
+- Begonnen: 2026-10-14
+- Erledigt: 2026-10-14
+
 Eingetragen 2026-07-24 nach Nutzervorgabe (Feature-Wunsch, **nur aufgenommen,
 noch nicht umgesetzt**). Alle **Abbildungen, die keine Fotos sind** (also
 Diagramme, TikZ-Plots, Schemazeichnungen, gerenderte Grafiken), sollen ihren

@@ -1,6 +1,11 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P12 — Komplett-Integration aller noch fehlenden v0.13-Inhalte (Rest-Skript)
 
+- Status: in Arbeit
+- Angelegt: 2026-07-24
+- Begonnen: 2026-07-24
+- Erledigt: –
+
 Eingetragen 2026-07-24 nach Nutzervorgabe: *„plane im backlog kleinschrittig die
 komplette integration aller noch fehlender inhalte aus dem pdf."* Ziel ist das
 volle ~400-Seiten-Skript (v0.13, `Input/v0.13/Physik_pskript_v0.13.pdf`), nicht

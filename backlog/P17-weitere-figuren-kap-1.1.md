@@ -1,6 +1,11 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P17 — Weitere interaktive Figuren aus Kap. 1.1 (Kinematik, nicht Wurf/Fall)
 
+- Status: in Arbeit
+- Angelegt: 2026-07-30
+- Begonnen: 2026-08-28
+- Erledigt: –
+
 Eingetragen 2026-07-30 nach Nutzervorgabe + Kandidatur-Untersuchung von Kap. 1.1
 (alle 20 Abbildungen inventarisiert). Ergänzt **P16** (Wurf/Fall) um drei weitere
 interaktive Aspekt-Figuren, die aus derselben Untersuchung hervorgingen.
