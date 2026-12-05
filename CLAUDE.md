@@ -121,6 +121,20 @@ python3 -m http.server 8000
   `backlog/P29-abbildungsluecken.md` nachgehalten, bis sie in beiden
   Fassungen stehen. Fehler der
   Vorlage selbst laufen weiter über `QUELLEN_FEHLER.md`.
+- **Backlog sofort nachziehen** (ab 2026-12-05). Ist ein Sub-Task oder Item
+  erledigt, hakt Claude ihn im selben Commit wie die Arbeit ab. Bei jedem
+  Statuswechsel eines Items setzt Claude in `backlog/<item>.md` `Status` und
+  das Datumsfeld (`Begonnen` bei „in Arbeit“, `Erledigt` bei „erledigt“, bei
+  direktem Wechsel beide) und zieht im Index `BACKLOG.md` Abschnitt
+  (Offen/Erledigt) und Sub-Task-Zahl nach. Neue Items erhalten `Angelegt`;
+  neu entdeckte Aufgaben kommen sofort als Sub-Task oder Item in den Backlog.
+- **Vault sofort pflegen** (ab 2026-12-05). Steht eine didaktische oder
+  gestalterische Entscheidung samt Begründung, eine physikalische Erkenntnis
+  oder eine Quelle fest, schreibt Claude sie in den Vault (Abschnitt „Vault“
+  unten) und nennt die Notiz kurz im Chat.
+- **Review nach jedem Item** (ab 2026-12-05). Ist ein Backlog-Item
+  abgeschlossen, fragt Claude den User „Review jetzt?“; bei „nein“ fragt
+  Claude, ob gepusht werden soll.
 - **Sprache:** Inhalte und Code-Kommentare sind auf Deutsch; beim Bearbeiten von
   Prosa oder Kommentaren die umgebende Sprache übernehmen.
 
