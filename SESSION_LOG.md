@@ -21,8 +21,8 @@ bei wenigen Zeilen.
 
 ## 2026-12-05 – Projekt eingerichtet
 - Ziel: Projekt für die Session-Skills ausstatten (`/project-setup`).
-- Erledigt: `SESSION_LOG.md` angelegt; `CLAUDE.md` um Arbeitsgedächtnis, Backlogs (`BACKLOG.md`), Vault und Projektspezifische Regeln ergänzt; neuer iCloud-Vault „Interaktives Skript“ angelegt; `.gitignore` ergänzt.
-- Offen/Probleme: Entscheidung zu den Arbeitsregeln P1–P5 der Vorlage (Kollision mit Backlog-IDs P1–P5) und zu Status-/Datumsfeldern in `backlog/*.md` steht aus; `doku_drift_check.py` meldet drei vorbestehende Abweichungen (README-Zahlen, Themenkomplexe).
+- Erledigt: `SESSION_LOG.md` angelegt; `CLAUDE.md` um Arbeitsgedächtnis, Backlogs (`BACKLOG.md`), Vault und Projektspezifische Regeln ergänzt; neuer iCloud-Vault „Interaktives Skript“ angelegt; `.gitignore` ergänzt; Status-/Datumsfelder in allen 32 Items von `backlog/` (aus der Git-Historie); Vorlagenregeln P3–P5 als unnummerierte Punkte in `## Arbeitsregeln`.
+- Offen/Probleme: `doku_drift_check.py` meldet drei vorbestehende Abweichungen (README 35 statt 36 Aspekt-Figuren, „Vier Themenkomplexe“ vs. 5 TK-Nummern); P17 steht im Index unter „Offen“, meldet aber 4/0 („durch“).
 - Nächster Schritt: `/session-start`.
 - Regelprüfung: entfällt (Einrichtung)
-- Stand: 9ca9d81
+- Stand: a87827a
