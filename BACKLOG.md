@@ -32,7 +32,6 @@ die Links hier zeigen auf den Pfad.
 | [P29 — Abbildungslücken: neue Abbildungen vorschlagen und nachhalten](backlog/P29-abbildungsluecken.md) | 1/0 | **Pflichtregister** für neue Abbildungen ohne Druck-Gegenstück (Skill `abbildungsluecken`): vom Vorschlag bis WIP **und** Druckskript; P29-1 Stoß 1.7.1 (bewusst nur interaktiv) |
 | [P13 — Text- & Formel-Marker für Studierende](backlog/P13-marker-und-notizbuch.md) | 0/16 | 4 Farben, persistent; plus begleitendes Notizbuch (P13-N) |
 | [P16 — Wurf-/Fall-Figuren interaktiv (Kap. 1.1)](backlog/P16-wurf-fall-figuren.md) | 18/1 | alle Figuren stehen, automatisiert verifiziert (P16-10) und gesichtet (P16-11, Dezimalkomma-Fix v1.57.19); offen nur optische Geschmacksfragen (P16-12) |
-| [P17 — Weitere interaktive Figuren aus Kap. 1.1](backlog/P17-weitere-figuren-kap-1.1.md) | 4/0 | **durch**: Abb. 1.8, 1.10 und 1.15 stehen (1.15 auf dem neuen `ableitung`-Motor), Breite und Beschriftung in 1.8 korrigiert |
 | [P6 — Cross-Referenzing & Verweissystem („Karte der Physik")](backlog/P6-cross-referenzing.md) | — | großes Paket, noch Vision: einheitliches datengetriebenes Verweismodell statt heutiger Ad-hoc-Mechanismen |
 | [P3 — Offene Punkte aus der Verifikation Kapitel 1.4](backlog/P3-verifikation-kapitel-1.4.md) | 16/1 | offen nur noch die Browser-Phasen (Wort-für-Wort gegen PDF, Druck, Sicht) |
 | [P25 — Restpunkte der Design-Angleichung](backlog/P25-design-angleichung-restpunkte.md) | 1/5 | nach v1.45.0–v1.48.0: Stern-Kollision `motivation`/`wichtig` (E1), Lupe Kopfleiste/„Beispiel“ (P25-6), Web-Entsprechung für `\point` (F3), Icon-Größe und Schatten als benannte Divergenzen; `lernziel` ist seit v1.49.0 in Gebrauch |
@@ -48,6 +47,7 @@ die Links hier zeigen auf den Pfad.
 | [P24 — Schiene „Auf dieser Seite“: Piktogramme statt langer Texte](backlog/P24-schiene-piktogramme.md) | 6/0 | Piktogramm je Typ + Nummer + Kurztitel, auf zwei Zeilen geklemmt; 182 Einträge, davon 0 mit rohem LaTeX und 0 über zwei Zeilen |
 | [P22 — Ladezeit: Bilder und MathJax beim Seitenstart](backlog/P22-ladezeit-und-assets.md) | 7/0 | 38,9 MB → 0,8–2,8 MB, drei volle Typeset-Durchgänge auf einen reduziert, dann seitenweises Setzen: Startseite fertig nach 1,0 s statt 7,7 s (lokal) |
 | [P23 — Startzustand: Roh-Flash, letzte Seite, robustes Fragment-Laden](backlog/P23-startzustand.md) | 3/0 | Ladeblende bis der Startzustand steht (0 Frames mit rohem LaTeX statt ~5 s), zuletzt gelesene Seite aus `localStorage`, Wiederholversuch + sichtbarer Fehler beim Fragment-Laden |
+| [P17 — Weitere interaktive Figuren aus Kap. 1.1](backlog/P17-weitere-figuren-kap-1.1.md) | 5/0 | Abb. 1.8, 1.10 und 1.15 interaktiv (1.15 auf dem `ableitung`-Motor); verifiziert über P16-10/P16-11 (2026-10-14) |
 | [P0 — Quick Wins & Risikoreduktion](backlog/P0-quick-wins.md) | 7/0 | kleine, risikoarme Aufräumarbeiten |
 | [P1 — Struktur & Token-Effizienz](backlog/P1-struktur-token-effizienz.md) | 9/0 | Modularisierung, Figuren-Fabrik, Globals einfrieden |
 | [P2 — Aktualität, Responsivität, A11y](backlog/P2-aktualitaet-responsiv-a11y.md) | 8/0 | Tablet-Breakpoint, echte Buttons, `lang`, Safari-Workaround |

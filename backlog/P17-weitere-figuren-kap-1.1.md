@@ -1,10 +1,10 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P17 — Weitere interaktive Figuren aus Kap. 1.1 (Kinematik, nicht Wurf/Fall)
 
-- Status: in Arbeit
+- Status: erledigt
 - Angelegt: 2026-07-30
 - Begonnen: 2026-08-28
-- Erledigt: –
+- Erledigt: 2026-10-14
 
 Eingetragen 2026-07-30 nach Nutzervorgabe + Kandidatur-Untersuchung von Kap. 1.1
 (alle 20 Abbildungen inventarisiert). Ergänzt **P16** (Wurf/Fall) um drei weitere
@@ -163,9 +163,15 @@ pixel-identisch.**
   Bewegung als Kontrast zu den Wurf-/Fall-Parabeln (P16). Motor `federpendel`
   seit P12-E6 portiert — nur die Aspekt-Figur, kein neuer Motor.* *(M)*
 
-- [ ] **P17-4 Verifikation** — pro Figur: Static `.nur-druck` + `data-figref`-
+- [x] **P17-5 Verifikation** — pro Figur: Static `.nur-druck` + `data-figref`-
   Übertrag, `node --check`, Smoke, Nummerierung (keine Regression), CVD-Palette
   (P-AF-2), Stufe 5 (Sicht) nur nach Freigabe „JA" [[feedback-screenshot-freigabe]]. *(M)*
+  — **erledigt 2026-10-14** über [P16](P16-wurf-fall-figuren.md): P16-10
+  (automatisiert, alle 15 Figuren von Kap. 1.1 einschließlich 1.8, 1.10, 1.15)
+  und P16-11 (Sichtprüfung, 60 Aufnahmen, vom Nutzer freigegeben). Abgehakt
+  beim nachgeholten Session-Review 2026-12-05; bis dahin trug der Sub-Task
+  dieselbe ID wie der erledigte P17-4 (Abb. 1.8, Diagrammbreite) und hieß
+  deshalb auch „P17-4“.
 
 **Bearbeitungsreihenfolge (2026-08-28):** P17-1..3 werden **nicht am Stueck**
 abgearbeitet, sondern an ihrer Position in der Abbildungsreihenfolge von Kap. 1.1,
