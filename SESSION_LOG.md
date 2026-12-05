@@ -19,6 +19,14 @@ Mehrere Reviews pro Tag ergeben mehrere Einträge. Jeder Eintrag bleibt
 bei wenigen Zeilen.
 -->
 
+## 2026-12-05 – Arbeit 14.–20.10. (P12-Figuren, Anhang A, Vorwort, Index, Suche, Abb. 2.4) (nachgeholt)
+- Ziel: Review der 65 nicht gepushten Commits `f2ced2a`…`3cb6382` (v1.57.18 → v1.68.4), die vor der Einrichtung des Logs entstanden.
+- Erledigt: Design-System `## 4` nachgetragen (Design-System-Repo `4e2576b`), daraus P25-6 Lupe/„Beispiel“ (`da8a158`); Drift-Wächter repariert, 7/7 grün (`19a09b5`); P17 erledigt, P17-5 Verifikation über P16-10/11, doppelte ID behoben (`25ffa80`); Regeln nachgeschärft (`6457841`); DOKUMENTATION um SESSION_LOG (`f141828`); BACKLOG Reihenfolge und Item-Felder (`c126896`).
+- Offen/Probleme: 77 Commits nicht gepusht (mit diesem Log-Commit) (letzter Push 2026-10-08); Druckskript-Repo `Project_Script` 7 Commits voraus; P25-6 braucht eine Design-Entscheidung.
+- Nächster Schritt: `/session-start` – laut Index P12 (Komplett-Integration v0.13, interaktive Figuren je Abschnitt).
+- Regelprüfung: G1–G5 nicht prüfbar (nachgeholt, kein Gesprächsverlauf); G6 eingehalten (keine Kästen angelegt oder umgebaut). Verletzt und nachgeschärft: Kleinschrittig (Bündel `29aeea9`, `0bc8fe6`, `061c64e`; nicht aufgespalten, weil die Historie über 65 Commits umgeschrieben werden müsste) · README/Drift-Wächter (seit `85364f1` rot, unbemerkt) · Design-System `## 4` (fünf Gestaltungsänderungen fehlten) · Backlog (P17-Verifikation nicht abgehakt, ID doppelt). Eingehalten: Nur WIP, Versionierung (dreistellig, lückenlos), nicht pushen, Druckskript-Sync P21/P29 (Kleinfigur-Ausnahme korrekt angewandt), Sprache. Vault- und Review-Regel erst seit 2026-12-05.
+- Stand: c126896
+
 ## 2026-12-05 – Projekt eingerichtet
 - Ziel: Projekt für die Session-Skills ausstatten (`/project-setup`).
 - Erledigt: `SESSION_LOG.md` angelegt; `CLAUDE.md` um Arbeitsgedächtnis, Backlogs (`BACKLOG.md`), Vault und Projektspezifische Regeln ergänzt; neuer iCloud-Vault „Interaktives Skript“ angelegt; `.gitignore` ergänzt; Status-/Datumsfelder in allen 32 Items von `backlog/` (aus der Git-Historie); Vorlagenregeln P3–P5 als unnummerierte Punkte in `## Arbeitsregeln`.
