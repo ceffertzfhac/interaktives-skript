@@ -62,7 +62,7 @@ const cdnMax = Number(opt('cdn', 3000));
 // Im Browser ausgewertet: je Seite rohe TeX-Stellen und gelesene Nummern.
 const inventur = () => {
     const out = {};
-    for (const p of document.querySelectorAll('[data-page-id]')) {
+    for (const p of document.querySelectorAll('.chapter-page[data-page-id]')) {
         let roh = 0;
         const walk = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
         let n;
@@ -101,10 +101,10 @@ let ref, ids;
 {
     const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
     await page.goto(url, { waitUntil: 'networkidle' });
-    await page.waitForFunction(() => document.querySelectorAll('[data-page-id]').length > 0, null, { timeout: 30000 })
+    await page.waitForFunction(() => document.querySelectorAll('.chapter-page[data-page-id]').length > 0, null, { timeout: 30000 })
         .catch(() => { console.error('Keine Seiten gefunden -- laeuft der Server?'); process.exit(2); });
     await bereit(page);
-    ids = await page.evaluate(() => [...document.querySelectorAll('[data-page-id]')].map(p => p.dataset.pageId));
+    ids = await page.evaluate(() => [...document.querySelectorAll('.chapter-page[data-page-id]')].map(p => p.dataset.pageId));
     for (const id of ids) {
         await page.evaluate(i => { location.hash = '#' + i; }, id);
         await page.waitForTimeout(150);
@@ -161,7 +161,7 @@ for (const modus of modi) {
         });
         const start = ids[zufall(ids.length)];
         await page.goto(url + '#' + start, { waitUntil: 'domcontentloaded' });
-        await page.waitForFunction(() => document.querySelectorAll('[data-page-id]').length > 0, null, { timeout: 30000 });
+        await page.waitForFunction(() => document.querySelectorAll('.chapter-page[data-page-id]').length > 0, null, { timeout: 30000 });
         if (modus === 'nachher') await bereit(page);
         const folge = Array.from({ length: 40 }, () => ids[zufall(ids.length)]);
         await page.evaluate(async folge => {

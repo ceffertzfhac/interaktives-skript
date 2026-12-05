@@ -60,18 +60,18 @@ page.on('console', m => {
 });
 
 await page.goto(url, { waitUntil: 'networkidle' });
-await page.waitForFunction(() => document.querySelectorAll('[data-page-id]').length > 0, null, { timeout: 30000 })
+await page.waitForFunction(() => document.querySelectorAll('.chapter-page[data-page-id]').length > 0, null, { timeout: 30000 })
     .catch(() => { console.error('Keine Seiten gefunden -- laeuft der Server?'); process.exit(2); });
 await page.waitForTimeout(1500);
 
-const ids = await page.evaluate(() => [...document.querySelectorAll('[data-page-id]')].map(p => p.dataset.pageId));
+const ids = await page.evaluate(() => [...document.querySelectorAll('.chapter-page[data-page-id]')].map(p => p.dataset.pageId));
 const alle = [];
 for (const id of ids) {
     await page.evaluate(i => { location.hash = '#' + i; }, id);
     await page.waitForTimeout(220);
     await page.evaluate(() => window.MathJax?.startup?.promise).catch(() => {});
     const r = await page.evaluate(() => {
-        const p = [...document.querySelectorAll('[data-page-id]')].find(e => e.style.display !== 'none');
+        const p = [...document.querySelectorAll('.chapter-page[data-page-id]')].find(e => e.style.display !== 'none');
         if (!p) return { tags: [], erwartet: 0 };
         const tags = [];
         for (const c of p.querySelectorAll('mjx-container')) {
@@ -101,5 +101,9 @@ if (nurZaehlung) {
     console.log(alle.join('\n'));
 }
 console.error(`${ids.length} Seiten, ${alle.length} Gleichungsnummern`);
+// Leere Messung ist kein Befund "keine Auffaelligkeiten": vom 20.10. bis
+// 05.12.2026 las das Skript auf jeder Seite die <h2 data-page-id> des
+// Vorworts (0 gelesen, 0 erwartet) und meldete trotzdem Erfolg.
+if (alle.length === 0) fehler.push('keine einzige Gleichungsnummer gelesen -- Messung selbst kaputt');
 if (fehler.length) { console.error('BEFUND:\n  ' + fehler.join('\n  ')); process.exit(1); }
 console.error('keine Auffaelligkeiten');

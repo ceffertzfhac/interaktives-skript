@@ -31,8 +31,21 @@ MathJax-Gleichungsnummern, Querverweis-Deskriptoren): `InteraktivesSkript_WIP/ch
 ```bash
 npm install --prefix /tmp mathjax-full jsdom playwright-core   # einmalig, ~30 s
 npx --prefix /tmp playwright install chromium                  # einmalig, ~95 MB
-cd InteraktivesSkript_WIP && python3 -m http.server 8000 &
+cd InteraktivesSkript_WIP && python3 -c "import http.server as h; h.ThreadingHTTPServer.request_queue_size=256; h.test(h.SimpleHTTPRequestHandler, h.ThreadingHTTPServer, port=8000)" &
 ```
+
+**Nicht** `python3 -m http.server` für die Browser-Stufen: Die Seite lädt
+ihre ES-Module gleichzeitig, die Warteschlange des Standardservers (5) läuft
+über, Chromium meldet `ERR_CONNECTION_RESET`, `main.js` bricht ab und es
+entstehen **null Seiten** (gemessen 05.12.2026). Für `curl` und den
+Handbetrieb reicht der Standardserver.
+
+**Leere Messung ist kein Bestehen.** Liest ein Browser-Skript 0 Gleichungen
+oder 0 Seiten, ist die Messung kaputt, nicht das WIP. Vom 20.10. bis
+05.12.2026 griffen `gleichungsnummern.mjs`, `roher_tex.mjs` und
+`formel_stress.mjs` die `<h2 data-page-id>` von Vorwort und
+Stichwortverzeichnis statt der Seite und meldeten „keine Auffälligkeiten“.
+Seiten immer über `.chapter-page[data-page-id]` wählen.
 
 ## Stufe 1 — Sollwerte aus dem PDF
 

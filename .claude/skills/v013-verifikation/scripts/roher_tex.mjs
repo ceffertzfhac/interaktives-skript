@@ -35,14 +35,14 @@ const url = (args.find(a => a.startsWith('--url=')) || '--url=http://localhost:8
 const browser = await chromium.launch({ executablePath: EXEC });
 const page = await browser.newPage({ viewport: { width: 2200, height: 1100 } });
 await page.goto(url, { waitUntil: 'networkidle' });
-await page.waitForFunction(() => document.querySelectorAll('[data-page-id]').length > 0, null, { timeout: 30000 })
+await page.waitForFunction(() => document.querySelectorAll('.chapter-page[data-page-id]').length > 0, null, { timeout: 30000 })
     .catch(() => { console.error('Keine Seiten gefunden -- laeuft der Server?'); process.exit(2); });
 await page.waitForTimeout(1200);
 
 // Selbsttest: ein absichtlich roher Ausdruck muss gefunden werden, sonst misst
 // die Suche ins Leere und "0 Funde" waere wertlos.
 const selbsttest = await page.evaluate(() => {
-    const p = [...document.querySelectorAll('[data-page-id]')].find(e => e.style.display !== 'none');
+    const p = [...document.querySelectorAll('.chapter-page[data-page-id]')].find(e => e.style.display !== 'none');
     const probe = document.createElement('p');
     probe.id = 'roher-tex-selbsttest';
     probe.textContent = 'Probe \\(x=1\\)';
@@ -56,14 +56,14 @@ const selbsttest = await page.evaluate(() => {
 if (!selbsttest) { console.error('Selbsttest fehlgeschlagen -- die Suche findet nicht einmal die eigene Probe.'); process.exit(2); }
 console.log('Selbsttest: Probe mit rohem TeX gefunden -- der Messpfad greift.');
 
-const ids = await page.evaluate(() => [...document.querySelectorAll('[data-page-id]')].map(p => p.dataset.pageId));
+const ids = await page.evaluate(() => [...document.querySelectorAll('.chapter-page[data-page-id]')].map(p => p.dataset.pageId));
 let treffer = 0;
 for (const id of ids) {
     await page.evaluate(i => { location.hash = '#' + i; }, id);
     await page.waitForTimeout(200);
     await page.evaluate(() => window.MathJax?.startup?.promise).catch(() => {});
     const funde = await page.evaluate(() => {
-        const p = [...document.querySelectorAll('[data-page-id]')].find(e => e.style.display !== 'none');
+        const p = [...document.querySelectorAll('.chapter-page[data-page-id]')].find(e => e.style.display !== 'none');
         if (!p) return [];
         const out = [];
         const walk = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
