@@ -91,7 +91,10 @@ python3 -m http.server 8000
   (Bündel 29aeea9, 0bc8fe6, 061c64e) —, eine knappe deutsche Commit-Message
   schreiben (Co-Authored-By-Footer nicht vergessen), dann den nächsten.
 - **Nicht pushen/mergen ohne ausdrückliche Freigabe.** Committen ja, pushen nur
-  auf Aufforderung.
+  auf Aufforderung. Nach jedem Push nach `main` prüft Claude, ob der
+  Workflow `GitHub Pages` grün durchläuft (`gh run list --workflow pages.yml`)
+  und die Live-Seite die neue `#header_version` zeigt (vom 05.12. bis 09.12.
+  hing sie nach einem gescheiterten Lauf unbemerkt auf v1.57.18, P5-10).
 - **Versionierung `#header_version`** (ab v1.15.1): **immer dreistellig**
   `MAJOR.MINOR.PATCH` (alle drei Stellen werden geschrieben, auch die `0`).
   **Neuer Abschnitt / größeres Feature → MINOR +1, PATCH auf 0**
