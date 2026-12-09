@@ -1,10 +1,10 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P28 — Formelsatz in SVG-Diagrammen: Recherche, Plan, dann Umsetzung
 
-- Status: in Arbeit
+- Status: erledigt
 - Angelegt: 2026-09-26
 - Begonnen: 2026-09-27
-- Erledigt: –
+- Erledigt: 2026-12-09
 
 Eingetragen 2026-09-26 nach Nutzervorgabe. Anlass: der echte Index in
 \(v_x\)/\(v_y\) (P16-9a) brauchte zwei Anläufe mit `<tspan>`-Tiefstellung. Die
@@ -300,7 +300,9 @@ in Abb. 1.1 im Darkmode unsichtbar (v1.57.2).
     LINE_LABELS` (`E_kin` wörtlich).
   - Abb. 1.8 (federpendel, horizontal): „x = 0 (Ruhelage)“ überlappt die
     Labels ±x₀ — schon vor P28 so.
-- [ ] **P28-5 Design-System `## 4` nachziehen** (iCloud,
+- [x] **P28-5 Design-System `## 4` nachziehen** — erledigt 2026-12-09
+  (Design-System `9d9e01c`, Abschnitt „Nachtrag 2026-09-27: Formelsatz in
+  Diagrammen“) (iCloud,
   `…/Physik Home/physik-design-system/DESIGN_SYSTEM.md`, aus der VM nicht
   erreichbar). Einzusetzen im Abschnitt dieses Repos unter Schrift/Diagramme:
   > Diagramm-Beschriftungen (Titel, Achsen, Szenen-Labels) werden seit v1.57
@@ -322,8 +324,10 @@ in Abb. 1.1 im Darkmode unsichtbar (v1.57.2).
   aber stärker auf. Ziel: alle Motoren wie der Haus-Stil; Prüfung per
   3×-Screenshot, v. a. gestapelte Diagramme (Abb. 1.20, 1.51) und Kollision
   mit den Tick-Zahlen.
-- [ ] **Sim-Repo (I18):** `tex-label.js` ist abhängigkeitsfrei und geht 1:1
-  als `shared/js/tex-label.js` hinüber; dort in eigener Sitzung. Achtung:
+- [x] **Sim-Repo (I18):** übergeben 2026-12-09 — kein Sub-Task dieses Repos,
+  wird im Sim-Repo als Item I18 geführt
+  (`Projects_InteraktiveSimulation/BACKLOG.md`). `tex-label.js` ist
+  abhängigkeitsfrei und geht 1:1 als `shared/js/tex-label.js` hinüber; dort in eigener Sitzung. Achtung:
   die Sims laden `mathjax@3` unversioniert und teils mit `fontCache:'global'`
   (der Helfer nutzt ein eigenes Dokument, das ist davon unabhängig);
   `ui.js::stripLabel` (CSV) erwartet Klartext-Labels.
