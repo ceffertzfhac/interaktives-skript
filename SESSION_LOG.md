@@ -19,6 +19,14 @@ Mehrere Reviews pro Tag ergeben mehrere Einträge. Jeder Eintrag bleibt
 bei wenigen Zeilen.
 -->
 
+## 2026-12-09 – P12-E10 und P21-14/15
+- Ziel: nach dem ersten Review P12-E10 beheben und den nächsten freien Punkt (P21-14/15) im Druckskript nachziehen.
+- Erledigt: P12-E10 Koordinatensystem der Rollbewegung aus der Endlage des Körpers, v1.68.7 live (`d7d0448`); P21-14 Vorwort und P21-15 zwei Indexbegriffe im Quell-Repo (`8e6118a`, `c81ab0e`), Backlog und Quellanker (`c9651e6`, `3e88254`); alle Pushes nach Freigabe, Pages-Lauf je geprüft.
+- Offen/Probleme: P21-16 PDF-Neubau nur mit TeX Live 2023 auf der VM (Mac hat 2021: Kapitel 0 „0.1“ statt „1“, 4 Index-Fehler); Wahl des nächsten Punkts steht aus (Vorschlag P28-5).
+- Nächster Schritt: P28-5 (Design-System `## 4`, Formelsatz in Diagrammen) — von diesem Mac aus erreichbar.
+- Regelprüfung: alle eingehalten (G1–G6; Nur WIP bzw. Druckskript über den P21-Weg; kleinschrittig; Push nur nach Freigabe mit Pages-Prüfung; Versionierung; README/Drift 7/7; Druckskript-Sync; Backlog im selben Commit; Vault: nichts mit Bestand über das Projekt hinaus; Design-System: keine Gestaltungsänderung; kein Item abgeschlossen, daher keine Review-Frage).
+- Stand: 3e88254
+
 ## 2026-12-09 – Rollbewegung „startet nicht“: Live-Fassung veraltet
 - Ziel: weitermachen, wo die Arbeit stand, dann den Fehler in der Animation zur Drehbewegung finden.
 - Erledigt: (05.12., nach dem letzten Review) P12-E7/E8/F1–F4/G1/G2/G4, P5-9 (v1.68.5–v1.68.6); (09.12.) Rollbewegung Abb. 1.71/1.72 geprüft, lokal ohne Fehler, neu P12-E10 (`007456c`); Ursache „startet nicht“: Pages-Lauf vom 05.12. gescheitert, live v1.57.18 → P5-10, nach Freigabe gepusht, live v1.68.6 (`8f05a21`, `2d78d23`); Drift-Wächter unter Python 3.8 repariert (`02a11bd`).
