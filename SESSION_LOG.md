@@ -19,6 +19,14 @@ Mehrere Reviews pro Tag ergeben mehrere Einträge. Jeder Eintrag bleibt
 bei wenigen Zeilen.
 -->
 
+## 2026-12-09 – P28 abgeschlossen
+- Ziel: P28-5 (Design-System `## 4`, Formelsatz in Diagrammen) nachtragen und damit P28 schließen.
+- Erledigt: Design-System Abschnitt „Nachtrag 2026-09-27: Formelsatz in Diagrammen“ (Design-System `9d9e01c`, Schriftangaben am WIP-Code geprüft); P28 erledigt 6/0, Sim-Repo-Teil als I18 an `Projects_InteraktiveSimulation` übergeben (`3c014db`); Vault-Notiz „Formelsatz in Diagrammen per MathJax“.
+- Offen/Probleme: P21-16 PDF-Neubau nur mit TeX Live 2023 (VM); `3c014db` und Design-System `9d9e01c` nicht gepusht.
+- Nächster Schritt: P27-3 (Gegenmessung Scroll-Snap), das nächste nicht blockierte Item im Index nach P12/P21/P26.
+- Regelprüfung: alle eingehalten (G1–G6; Nur WIP, WIP-Code unverändert, daher keine Versionsstufe; kleinschrittig; kein Push ohne Freigabe; README/Drift 7/7; keine Druckabweichung, kein P21; Backlog im selben Commit; Vault-Notiz geschrieben und genannt; Design-System nachgezogen; Review-Frage nach P28 gestellt).
+- Stand: 3c014db
+
 ## 2026-12-09 – P12-E10 und P21-14/15
 - Ziel: nach dem ersten Review P12-E10 beheben und den nächsten freien Punkt (P21-14/15) im Druckskript nachziehen.
 - Erledigt: P12-E10 Koordinatensystem der Rollbewegung aus der Endlage des Körpers, v1.68.7 live (`d7d0448`); P21-14 Vorwort und P21-15 zwei Indexbegriffe im Quell-Repo (`8e6118a`, `c81ab0e`), Backlog und Quellanker (`c9651e6`, `3e88254`); alle Pushes nach Freigabe, Pages-Lauf je geprüft.
