@@ -176,6 +176,10 @@ gezielt öffnen.
 
 - Session-Log: `SESSION_LOG.md`, neuester Eintrag oben. Das Format steht im Kopf der Datei.
 - Sessions beginnen mit `/session-start` und enden mit `/session-review`.
+  Beginnt der User eine Session ohne den Aufruf (etwa „mach weiter, wo
+  stehengeblieben“), führt Claude zuerst `/session-start` aus und arbeitet
+  erst danach (Auslöser am 09.12.2026: Arbeit ohne Session-Start, das
+  fehlende Review der Commits vom 05.12. fiel erst am Ende auf).
 
 ## Backlogs
 
