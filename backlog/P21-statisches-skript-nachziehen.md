@@ -989,14 +989,32 @@ des Fragments.
   Float-Meldungen. Im WIP die statischen Unterschriften von Abb. 1.18–1.20
   angeglichen (v1.61.4). **Nicht gepusht** (Quell-Repo `ahead 7`).
 
-- [ ] **P21-15 Zwei Indexbegriffe korrigieren** — **eingetragen 2026-10-20**.
+- [ ] **P21-16 PDF des Druckskripts neu bauen (nach P21-14/15)** —
+  **eingetragen 2026-12-09**. Die `.tex`-Änderungen `8e6118a`/`c81ab0e`
+  stehen im Quell-Repo, das versionierte `Physik_pskript_v0.13.pdf` ist noch
+  der Stand `c24854d`. **Nur mit TeX Live 2023 bauen (VM, Debian)**, Ablauf
+  in `Project_Script/AGENTS.md` (pdflatex, makeindex, 2× pdflatex). Der Mac
+  hat TeX Live 2021: dort nummeriert Kapitel 0 seine Abbildungen und Tabellen
+  „0.1“ statt „1“, und das Stichwortverzeichnis wirft 4 Fehler „A <box> was
+  supposed to be here“ an den Seitenumbrüchen — ein Mac-Bau ist kein Ersatz.
+  Prüfen: 451 Seiten, 0 Fehler, 252 Labels mit derselben Nummer wie in
+  `c24854d`, Index „Drittes Newton'sches Gesetz“ und
+  „Trägheitskraft/Scheinkraft“, Vorwort mit Adresse. *(S)*
+
+- [x] **P21-15 Zwei Indexbegriffe korrigieren** — **eingetragen 2026-10-20**.
   Zwei `\mar`-Argumente in zwei Dateien, Wortlaut im Register **P21-A20**.
   Nummernneutral.
+  — **erledigt 2026-12-09** im Quell-Repo (`c81ab0e`): beide `\mar`
+  ersetzt. Probebau (TeX Live 2021, Scratchpad): das `.ind` unterscheidet
+  sich vom Stand `c24854d` nur in genau diesen zwei Zeilen. PDF → P21-16.
 
-- [ ] **P21-14 Vorwort: interaktives Skript und ILIAS nennen** — **eingetragen
+- [x] **P21-14 Vorwort: interaktives Skript und ILIAS nennen** — **eingetragen
   2026-10-20** (P12-D1). Ein Satzpaar in `pskript_preface_v1_gmni.tex`,
   Wortlaut im Register **P21-A19**. Nummernneutral. Nach dem Neubau prüfen:
   `\url` im Vorwort ohne Log-Fehler.
+  — **erledigt 2026-12-09** im Quell-Repo (`8e6118a`): Satzpaar wörtlich
+  nach P21-A19. Probebau: Satz samt Adresse im Vorwort, kein Fehler an der
+  `\url`. PDF → P21-16.
 
 - [x] **P21-10 Freigegebene Tippfehler (47 Einträge) im Druckskript korrigieren** —
   **eingetragen 2026-10-15** (Nutzerfreigabe). Liste mit Datei, Stelle und
