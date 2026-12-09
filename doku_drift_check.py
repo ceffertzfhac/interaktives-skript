@@ -16,6 +16,8 @@
 # (P19-1) — sonst feuert der Wächter. Das ist eine grobe, aber wirksame Wache:
 # wer den Marker entfernt, während der Legacy-Name bleibt, wird Drift gemeldet.
 
+from __future__ import annotations
+
 import re
 import sys
 from pathlib import Path
