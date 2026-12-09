@@ -1,10 +1,10 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P5 — Bekannte Fehler (Interaktivitaet / Shell)
 
-- Status: in Arbeit
+- Status: erledigt
 - Angelegt: 2026-07-22
 - Begonnen: 2026-07-23
-- Erledigt: –
+- Erledigt: 2026-12-09
 
 - [x] **Schiene „Auf dieser Seite" zeigt beim ERSTEN Laden nur den Box-Typ.** Nach dem Neuladen steht in der linken Schiene oft nur „Wichtig", „Beispiel" … ohne Titel; nach Hin-und-Herspringen dann korrekt „Beispiel: …". **Ursache:** `main.js::init()` ruft `init_shell()` (baut die Schiene, liest `.highlight_box_title`) **vor** `init_numbering()`, das die Box-Titel erst auf „Beispiel 1.4.1: Titel" setzt. **Fix-Richtung:** `init_shell()` nach `init_numbering()` aufrufen oder nach der Nummerierung einen Schienen-Refresh ausloesen. *(S)* — *Fix (quick-wins, 2026-07-23, Commit `d0c53d1`): `init_shell()` in `init()` hinter `init_numbering()`+`label_aspekt_figuren()` verschoben; `paginate()` bleibt vorher (Seitenregister). Zwischenschritte (figure panels/footnotes/aspekt) brauchen die Schiene nicht.*
 - [x] **Eine Formel im Fliesstext fehlte dauerhaft — rohes `<` in Inline-Mathe.**
@@ -256,7 +256,7 @@
   weit wie möglich: `scrollY` = Maximum); keine JS-Fehler. Regression:
   947 Gleichungsnummern, 0 roher TeX, Stufe 4e grün.
 
-- [ ] **P5-10 Veröffentlichte Fassung hängt auf v1.57.18 — Pages-Lauf vom
+- [x] **P5-10 Veröffentlichte Fassung hängt auf v1.57.18 — Pages-Lauf vom
   05.12. gescheitert.** *Gefunden 2026-12-09*, als der User meldete, die
   Animation zur Rollbewegung „startet gar nicht“. Lokal startet sie in
   Chrome und WebKit in allen Varianten (Klick, Direktstart mit verzögertem
@@ -273,3 +273,10 @@
   (`upload-pages-artifact`, `deploy-pages`, `checkout` – Warnung Node 20).
   Danach die Live-Version gegen `#header_version` prüfen und die Prüfung in
   den Push-Ablauf aufnehmen. *(S)*
+  *Behoben 2026-12-09:* nach Freigabe 13 Commits bis `8f05a21` gepusht; der
+  Pages-Lauf 48312195396 lief durch (20 s), also war es eine einmalige
+  Störung, die Actions blieben unverändert. Live geprüft: `#header_version`
+  = v1.68.6; Abb. 1.71 und 1.72 starten per Mausklick in Chrome und WebKit
+  (1600 und 1280 px breit), t nach 0,6 s ≈ 0,6 s, keine JS-Fehler. Die
+  Prüfung des Pages-Laufs nach jedem Push ist noch nicht im Push-Ablauf
+  verankert (Vorschlag fürs Review).
