@@ -22,7 +22,7 @@
 //     ebenso linear (linearFPx).
 //  3. Feste Szene statt setupViewport()/Kamera der Sim (s. constants.js): die
 //     Ebene ist ein gefuelltes Dreieck wie in der Vorlage, ohne m-Teilung und
-//     Hindernis; Koordinatensystem x, y, z (⊙) unten links wie in der Vorlage.
+//     Hindernis; Koordinatensystem x, y, z (⊙) links, hoeher als in der Vorlage (P12-E10).
 //  4. Statt innerHTML-Neubau je Frame stehen alle Pfeile und Beschriftungen im
 //     Skelett und werden nur verschoben — Beschriftungen per setTexLabel (P28)
 //     brauchen einen festen Anker.
@@ -119,10 +119,12 @@ export function setupScene() {
   setTexLabel(ta, '\\alpha');
 
   // Koordinatensystem wie in der Vorlage: x nach rechts, y nach oben, z (⊙)
-  // aus der Zeichenebene heraus.
+  // aus der Zeichenebene heraus. Hoeher als in der Vorlage (oy 180 statt 268):
+  // am Ende liegt der Koerper unten in der Ecke, und Umriss bzw. das
+  // F_H-Label von Abb. 1.72 laegen sonst auf der x-Beschriftung (P12-E10).
   const c = DOM.coordG;
   c.innerHTML = '';
-  const ox = 32, oy = 268, L = 52;
+  const ox = 32, oy = 180, L = 52;
   const mk = `url(#${store.idPrefix}arr-ax)`;
   c.appendChild(el('line', { x1: ox, y1: oy, x2: ox + L - ARROW_LEN, y2: oy, class: 'rl-axis', 'marker-end': mk }));
   c.appendChild(el('line', { x1: ox, y1: oy, x2: ox, y2: oy - L + ARROW_LEN, class: 'rl-axis', 'marker-end': mk }));

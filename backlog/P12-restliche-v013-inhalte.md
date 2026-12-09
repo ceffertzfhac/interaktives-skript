@@ -453,7 +453,7 @@ pro Figur anhand Runbook-Vorlagenhierarchie [[feedback-vorlagen-hierarchie]].*
   Bezugstext. Kandidaten: 3.1.7 Fadenpendel (Aspekt Kleinwinkelnäherung
   sin θ ≈ θ gegen exakte Lösung, die Sim schaltet beide Modelle um) oder
   1.5 Satz von Steiner (Anwendung J_A = J_S + m·s²). *(M)*
-- [ ] **P12-E10** Abb. 1.72 (`#aspekt-rollen-schwerpunkt`): am Ende der
+- [x] **P12-E10** Abb. 1.72 (`#aspekt-rollen-schwerpunkt`): am Ende der
   Bewegung (t = 1,18 s, Körper unten in der Ecke) liegt das Label
   \(\vec F_H\) genau auf der Achsbeschriftung \(x\) des Koordinatensystems
   und verdeckt sie ganz (Halo in Flächenfarbe). In Abb. 1.71 berührt der
@@ -463,6 +463,16 @@ pro Figur anhand Runbook-Vorlagenhierarchie [[feedback-vorlagen-hierarchie]].*
   Koordinatensystem. Übrige Messung ohne Befund: Wiedergabe in Echtzeit
   (1,18 s), Abrollbedingung Weg = R·φ auf 0,01 px, Endlage Mittelpunkt R
   über dem Boden, keine JS-Fehler. *(S)*
+  — **erledigt 2026-12-09 (v1.68.7)**: Koordinatensystem in
+  `rollen/render.js::setupScene()` höher gesetzt (oy 180 statt 268); die
+  Szene der Vorlage hat es auf Bodenhöhe, dort kreuzt der Körper am Ende.
+  Gemessen über t = 0 … 1,18 s in 0,02-s-Schritten, Labels erst nach zwei
+  Frames (die TeX-Gruppe folgt ihrem Anker verzögert, sonst misst man alte
+  Lagen): kein Label und kein Pfeil mehr auf dem Koordinatensystem; der
+  Kreis bleibt am Ende ≈ 18 Einheiten von der x-Beschriftung entfernt
+  (nur das umschließende Rechteck überlappt). Bilder bei t = 0 / 0,6 / 1,18 s
+  beider Figuren gesichtet; Wiedergabe, Abrollbedingung und Start-Klick
+  unverändert, keine JS-Fehler.
 
 ### P12-F — Asset-Pipeline (Bilder)
 
