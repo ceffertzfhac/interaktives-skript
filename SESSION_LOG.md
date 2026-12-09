@@ -19,6 +19,14 @@ Mehrere Reviews pro Tag ergeben mehrere Einträge. Jeder Eintrag bleibt
 bei wenigen Zeilen.
 -->
 
+## 2026-12-09 – Rollbewegung „startet nicht“: Live-Fassung veraltet
+- Ziel: weitermachen, wo die Arbeit stand, dann den Fehler in der Animation zur Drehbewegung finden.
+- Erledigt: (05.12., nach dem letzten Review) P12-E7/E8/F1–F4/G1/G2/G4, P5-9 (v1.68.5–v1.68.6); (09.12.) Rollbewegung Abb. 1.71/1.72 geprüft, lokal ohne Fehler, neu P12-E10 (`007456c`); Ursache „startet nicht“: Pages-Lauf vom 05.12. gescheitert, live v1.57.18 → P5-10, nach Freigabe gepusht, live v1.68.6 (`8f05a21`, `2d78d23`); Drift-Wächter unter Python 3.8 repariert (`02a11bd`).
+- Offen/Probleme: P12-E10 offen; alle übrigen P12-Punkte blockiert (E2 später, E7 Quelle, E9 Entscheidung, G3 „JA“); Claude nannte vor dem Push 14 statt 13 Commits.
+- Nächster Schritt: P12-E10 (Label F_H in Abb. 1.72 am Ende).
+- Regelprüfung: Verletzt: Session ohne `/session-start` begonnen → Arbeitsgedächtnis nachgeschärft (`18c5999`); G5 (Rückfrage „Welcher Fehler in der Animation zur Drehbewegung ist gemeint?“ ohne Abbildungsnummer) → Vorschlag an den User. Ergänzt: Pages-Lauf nach jedem Push prüfen (`877508f`). Eingehalten: G1–G4, G6, Nur WIP, kleinschrittig, Push nur nach Freigabe, Versionierung, README/Drift (7/7 grün), Druckskript-Sync, Backlog, Vault (E7-Entscheidung als Notiz vom 05.12.), Design-System (keine Gestaltung), Review-Frage nach P5. Für die Commits vom 05.12. Gesprächsregeln nicht prüfbar.
+- Stand: 877508f
+
 ## 2026-12-05 – Einrichtung, Oktober-Review, Pushes, Session-Start
 - Ziel: Session-Skills einrichten, lose Fäden vor dem ersten Session-Start schließen.
 - Erledigt: P12-E1 erledigt über P16, `geschwindigkeit` bewusst verworfen (`a6cf6bb`); globale Regeln G3 (`edf1dd7`) und G5 (`0e8357b`) im Repo `claude-skills` nachgeschärft.
