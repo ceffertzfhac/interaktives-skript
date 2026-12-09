@@ -1,10 +1,10 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P5 — Bekannte Fehler (Interaktivitaet / Shell)
 
-- Status: erledigt
+- Status: in Arbeit
 - Angelegt: 2026-07-22
 - Begonnen: 2026-07-23
-- Erledigt: 2026-12-05
+- Erledigt: –
 
 - [x] **Schiene „Auf dieser Seite" zeigt beim ERSTEN Laden nur den Box-Typ.** Nach dem Neuladen steht in der linken Schiene oft nur „Wichtig", „Beispiel" … ohne Titel; nach Hin-und-Herspringen dann korrekt „Beispiel: …". **Ursache:** `main.js::init()` ruft `init_shell()` (baut die Schiene, liest `.highlight_box_title`) **vor** `init_numbering()`, das die Box-Titel erst auf „Beispiel 1.4.1: Titel" setzt. **Fix-Richtung:** `init_shell()` nach `init_numbering()` aufrufen oder nach der Nummerierung einen Schienen-Refresh ausloesen. *(S)* — *Fix (quick-wins, 2026-07-23, Commit `d0c53d1`): `init_shell()` in `init()` hinter `init_numbering()`+`label_aspekt_figuren()` verschoben; `paginate()` bleibt vorher (Seitenregister). Zwischenschritte (figure panels/footnotes/aspekt) brauchen die Schiene nicht.*
 - [x] **Eine Formel im Fliesstext fehlte dauerhaft — rohes `<` in Inline-Mathe.**
@@ -256,3 +256,20 @@
   weit wie möglich: `scrollY` = Maximum); keine JS-Fehler. Regression:
   947 Gleichungsnummern, 0 roher TeX, Stufe 4e grün.
 
+- [ ] **P5-10 Veröffentlichte Fassung hängt auf v1.57.18 — Pages-Lauf vom
+  05.12. gescheitert.** *Gefunden 2026-12-09*, als der User meldete, die
+  Animation zur Rollbewegung „startet gar nicht“. Lokal startet sie in
+  Chrome und WebKit in allen Varianten (Klick, Direktstart mit verzögertem
+  MathJax, Lupe, Neustart nach Auto-Stopp). Die Live-Seite
+  `https://ceffertzfhac.github.io/interaktives-skript/` zeigt aber
+  `v1.57.18` (Lauf vom 08.10.): Abb. 1.24/1.25/1.71/1.72, Stoß, Anhang A,
+  Vorwort, Index und alles danach fehlen dort. Ursache: der Workflow
+  `GitHub Pages` zum Push `74e9c58` (Run 47504665244) scheiterte im Schritt
+  `deploy-pages@v4` mit „No artifacts named "github-pages" were found“;
+  danach lief keiner mehr (die späteren Pushes änderten nichts unter
+  `InteraktivesSkript_WIP/`). Seitdem merkt es niemand, weil nach einem Push
+  niemand den Lauf prüft. **Fix-Richtung:** Lauf neu starten (`gh run rerun`);
+  scheitert er wieder, die Actions auf aktuelle Hauptversionen heben
+  (`upload-pages-artifact`, `deploy-pages`, `checkout` – Warnung Node 20).
+  Danach die Live-Version gegen `#header_version` prüfen und die Prüfung in
+  den Push-Ablauf aufnehmen. *(S)*
