@@ -32,7 +32,7 @@ gegen eine veraltete Vorlage, ohne es zu merken.
 |---|---|---|
 | WIP **inhaltlich nachgezogen bis** | `1c64edd` | 14.09.2026 |
 | WIP **vollständig verifiziert gegen** | `c24854d` | 05.12.2026 |
-| Quelle **aktuell** | `c24854d` | 15.10.2026 |
+| Quelle **aktuell** | `c81ab0e` | 09.12.2026 |
 
 ```
 ANKER_VERIFIZIERT=c24854d
