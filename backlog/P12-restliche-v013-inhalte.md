@@ -453,6 +453,16 @@ pro Figur anhand Runbook-Vorlagenhierarchie [[feedback-vorlagen-hierarchie]].*
   Bezugstext. Kandidaten: 3.1.7 Fadenpendel (Aspekt Kleinwinkelnäherung
   sin θ ≈ θ gegen exakte Lösung, die Sim schaltet beide Modelle um) oder
   1.5 Satz von Steiner (Anwendung J_A = J_S + m·s²). *(M)*
+- [ ] **P12-E10** Abb. 1.72 (`#aspekt-rollen-schwerpunkt`): am Ende der
+  Bewegung (t = 1,18 s, Körper unten in der Ecke) liegt das Label
+  \(\vec F_H\) genau auf der Achsbeschriftung \(x\) des Koordinatensystems
+  und verdeckt sie ganz (Halo in Flächenfarbe). In Abb. 1.71 berührt der
+  Körperumriss dort die \(x\)-Beschriftung. *Gefunden 2026-12-09* bei der
+  Prüfung der Animation (headless, 3× vergrößert); die Sichtung 2026-10-20
+  (v1.62.2) prüfte Labels gegen Körper und Bögen, nicht gegen das
+  Koordinatensystem. Übrige Messung ohne Befund: Wiedergabe in Echtzeit
+  (1,18 s), Abrollbedingung Weg = R·φ auf 0,01 px, Endlage Mittelpunkt R
+  über dem Boden, keine JS-Fehler. *(S)*
 
 ### P12-F — Asset-Pipeline (Bilder)
 
