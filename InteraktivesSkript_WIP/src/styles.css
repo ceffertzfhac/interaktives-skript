@@ -2575,6 +2575,10 @@ html.anker-sprung { scroll-snap-type: none; }
 .tv_nr { font-family: var(--font-mono); }
 .tv_text { display: block; font-size: 14px; line-height: 1.45; color: var(--ink-2); margin-top: 2px; }
 .tv_text mark { background: var(--teal-tint-2); color: inherit; border-radius: 2px; padding: 0 1px; }
-::highlight(suchtreffer) { background: #ffe066; color: #000; }
+/* Teal statt Gelb (BACKLOG P25-8, v1.70.1): Gelb gehoert seit P13 dem
+   Textmarker (--marker-gelb); ein Suchtreffer darf nicht wie eine eigene
+   Markierung aussehen. Unterstrich (3 px, dicker als der der Querverweise) zusaetzlich, weil der Teal-Ton allein auf
+   Kastenflaechen schwach ist. Token, also auch im Dunkelmodus richtig. */
+::highlight(suchtreffer) { background: var(--teal-tint-2); color: inherit; text-decoration: underline 3px var(--teal); text-underline-offset: 3px; }
 @keyframes such-aufleuchten { from { background: var(--teal-tint-2); } to { background: transparent; } }
 .such-ziel { animation: such-aufleuchten 2.4s ease-out; }

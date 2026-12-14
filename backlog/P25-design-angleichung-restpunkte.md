@@ -152,5 +152,10 @@ Marker-Gelb `--marker-gelb` (`#fff176`, `src/marker.css`) sehen fast gleich
 aus — ein Suchtreffer wirkt wie eine eigene Markierung. Ab P13-2, wenn
 wirklich markiert wird, sichtbar.
 
-- [ ] **Entscheiden und umsetzen:** Suchmarkierung absetzen (z. B. Teal-Ton
+- [x] **Entscheiden und umsetzen:** Suchmarkierung absetzen (z. B. Teal-Ton
   oder Unterstrich statt gelber Fläche) — vor oder mit P13-2; § 4 nachziehen.
+  **Erledigt 2026-12-14 (v1.70.1):** `::highlight(suchtreffer)` jetzt
+  `--teal-tint-2` mit 3-px-Unterstrich in `--teal` (dicker als der der Querverweise) — dieselbe Farbe wie die
+  Trefferliste (`.tv_text mark`) und das Aufleuchten (`.such-ziel`), also
+  „Suche = Teal, eigene Markierung = Textmarker“; als Token auch im
+  Dunkelmodus richtig. § 4 nachgezogen.
