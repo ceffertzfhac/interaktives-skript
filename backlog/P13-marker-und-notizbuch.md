@@ -1,9 +1,9 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P13 — Text- & Formel-Marker für Studierende (4 Farben, persistent)
 
-- Status: offen
+- Status: in Arbeit
 - Angelegt: 2026-07-24
-- Begonnen: –
+- Begonnen: 2026-12-14
 - Erledigt: –
 
 Eingetragen 2026-07-24 nach Nutzervorgabe (Feature-Wunsch, **nur aufgenommen,
@@ -48,6 +48,35 @@ Formelzeile** (Formel) und **persistent** (über Seitenlade-Reload hinaus).
 7. **Interaktive Figuren / Slider:** Marker nur im Prosa-/Formel-Text oder
    auch in Aspekt-Figuren? (Empfehlung: nur Prosa + statische Formeln, nicht
    in live-SVG — zu instabil.)
+8. **Inline-Formeln in einer Wortgruppe** (ergänzt 2026-12-14 aus Antwort 1):
+   wird eine Formel im Fließtext (`\(…\)`), die in einer markierten
+   Wortgruppe liegt, mitgefärbt, und kann eine Markierung dort beginnen oder
+   enden?
+
+**Antworten (P13-0, ab 2026-12-14):**
+Grundsatz (Nutzervorgabe 2026-12-14): wo der User mehrere Varianten wählt,
+werden sie **einstellbar** — neuer Abschnitt „Markieren“ im Zahnrad-Popover
+`#settings` (wie Textgröße/Breite/Palette, `localStorage`). Varianten, die
+sich als Gesten nicht stören, sind immer aktiv und brauchen keinen Schalter.
+
+1. **Wort-Lock: Gesten E1 + E2, Reichweite R1 + R2.**
+   - E1 Wortgruppe per Ziehen, Auswahl rastet an Wortgrenzen ein; E2 ein Wort
+     per Tippen. Beide Gesten immer aktiv, kein Schalter.
+   - R1 lokal (nur diese Stelle, **Voreinstellung**) / R2 global (dasselbe
+     Wort bzw. dieselbe Wortgruppe skriptweit, mit Filter gegen häufige
+     Wörter: Mindestlänge oder Füllwortliste). → Schalter „Reichweite“.
+   - Folge für P13-4: lokale Anker müssen eine Stelle wiederfinden
+     (Abschnitt + Textkontext), globale nur den normalisierten Text.
+2. **Formel-Lock: Gesten Z1 + Z2, Reichweite F1 + F2.**
+   - Z1 eine Zeile per Tippen (einzeilige Formel = ganze Formel); Z2 mehrere
+     Zeilen eines `align`-Blocks per Ziehen, bis zum ganzen Block. Beide
+     immer aktiv. Gespeichert wird immer je Zeile. Verworfen: Z3 Block per
+     Tippen (durch Z2 abgedeckt).
+   - F1 lokal / F2 zusätzlich Verweise auf die Gleichungsnummer im Text
+     mitfärben — **derselbe Schalter „Reichweite“** wie R1/R2 (global =
+     Wörter skriptweit + Formelverweise). Verworfen: F3 inhaltsgleiche
+     Formeln (gleicher TeX-Quelltext) — für Leser nicht vorhersehbar.
+   - Technisch: Zeile hinterlegen, nicht in den MathJax-Satz eingreifen.
 
 **Ansatz-Ideen (zur Planung, NICHT umgesetzt):**
 - **Modul:** neues ESM `src/marker.js`, side-effect-importiert von `main.js`
