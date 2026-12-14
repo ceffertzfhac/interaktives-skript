@@ -194,16 +194,34 @@ sich als Gesten nicht stören, sind immer aktiv und brauchen keinen Schalter.
   Text/Fläche hell 9,4–14,9, dunkel 6,8–8,1 (im Kopf von `marker.css`).
   Headless geprüft: an/aus, Farbwahl, Esc, Reload (Farbe gemerkt, Modus
   aus), keine Konsolenfehler; Sicht hell/dunkel mit allen sechs Farben.
-- [ ] **P13-2** Wort-Lock: delegierter Klick-Listener, Wortgrenzen,
+- [x] **P13-2** Wort-Lock: delegierter Klick-Listener, Wortgrenzen,
   `<mark>`-Einhüllung ohne Strukturzerstörung; Gesten E1/E2, Reichweite
   R1/R2 mit Füllwortfilter, Formeln im Fließtext wie Wörter (I1–I3);
-  Bereiche M1–M3. *(M)*
+  Bereiche M1–M3. *(M)* — **erledigt 2026-12-14 (v1.70.0):**
+  `src/marker_wort.js`. Eine Markierung = alle `<mark class="marker">` mit
+  derselben `data-mid`; jedes `<mark>` umschließt genau einen Knoten
+  (Textstück oder ganze Inline-Formel), nie `<em>`/`<a>` — Übermalen und
+  Aufheben bleiben einfach, MathJax' Satz bleibt unberührt. Gefärbt wird
+  nur auf gesetzten Seiten (`data-typeset="1"`), sonst träfe ein `<mark>`
+  rohes TeX; globale Regeln holen eine Seite nach ihrem Satz nach
+  (`pagechange` → `typeset_seite`). Global: ganze Wörter, Groß/klein egal,
+  Wortgruppe nur innerhalb eines Textknotens; Füllwortliste + Mindestlänge
+  4, Stellen mit Formel bleiben lokal; bereits markierter Text bleibt.
+  Im Modus übernimmt ein Klick auf markierbaren Text den Klick (Links
+  springen nicht). Schalter „Reichweite“ (Nur die Stelle / Im ganzen
+  Skript) im Einstellungs-Abschnitt „Markieren“ vorgezogen aus P13-9.
+  Ü1 und L2 mit erledigt (dieselbe Färbe-Logik). Gespeichert wird noch
+  nichts (P13-4); Änderungen melden `markerchange` auf `document`.
+  Headless geprüft (1400×900, Seite 1.2.7/1.2.8): Tippen, Übermalen,
+  Aufheben, Ziehen mit Einrasten, Inline-Formel, Link im Modus, global 29
+  Treffer + Nachholen auf der Folgeseite, Füllwort „die“ bleibt lokal,
+  Formeln intakt, keine Konsolenfehler. Noch offen für P13-8: Touch/iPad.
 - [ ] **P13-3** Formel-Lock: Gleichungszeilen-Identifikation via
   `[data-mml-node="mlabeledtr"]`/eq_tag_map, Wrapper ohne MathML-Eingriff;
   Gesten Z1/Z2, je Zeile gespeichert; F2 Verweise mitfärben. *(M)*
 - [ ] **P13-4** Persistenz: localStorage-Schema, Re-Apply nach Reload +
   nach `reload_mathjax()` (Hook). *(M)*
-- [ ] **P13-5** Auswahl-UI: Markiermodus über Kopfleisten-Taste (B1),
+- [ ] **P13-5** *(L2 und Ü1 schon mit P13-2, v1.70.0)* Auswahl-UI: Markiermodus über Kopfleisten-Taste (B1),
   Markierleiste mit 6 Farben + Kürzeln, Radierer, Rückgängig (L1, L2, L5,
   Ü1); schwebende Farbleiste (B2) hinter Schalter; `data-action`. *(S–M)*
   Befund aus P13-1: bei 1000 px Fensterbreite verdeckt die Markierleiste
@@ -220,7 +238,8 @@ sich als Gesten nicht stören, sind immer aktiv und brauchen keinen Schalter.
   Seitenzahl/Gl.-Nummern NICHT — kein Regression in numbering.js!) +
   Sicht (Stufe 5, Freigabe „JA"). *(M)*
 - [ ] **P13-9** Einstellungs-Abschnitt „Markieren“ im Popover `#settings`
-  (angelegt 2026-12-14 aus P13-0): Schalter „Reichweite“ (lokal/global),
+  (angelegt 2026-12-14 aus P13-0): Schalter „Reichweite“ (lokal/global —
+  **steht seit P13-2**, v1.70.0),
   „Farbleiste bei Auswahl“ (aus), „Alle löschen“ mit Bestätigung im
   Popover, Export/Import als Datei, Liste verwaister Markierungen. *(M)*
 

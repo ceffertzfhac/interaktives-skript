@@ -114,6 +114,34 @@
 }
 .marker_ende:hover { background: var(--surface-3); color: var(--ink); }
 
+/* Einstellungs-Abschnitt „Markieren“: Reichweite (Antwort 1, R1/R2). Eigene
+   Klasse statt .width_mode_button, weil diese im schmalen Header ihren Text
+   gegen S/M/L tauscht. */
+.marker_wahl_gruppe { display: flex; gap: 6px; }
+.marker_wahl {
+  flex: 1;
+  min-height: 30px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  background-color: var(--surface-2);
+  color: var(--ink-2);
+  border-radius: 7px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+}
+.marker_wahl:hover { background-color: var(--surface-3); }
+.marker_wahl.active {
+  background-color: var(--teal);
+  color: var(--teal-ink);
+  border-color: var(--teal);
+  font-weight: 600;
+}
+
+/* Im Modus sollen Links Text bleiben: Ziehen über einen Verweis wählt aus,
+   statt den Link als Ganzes zu ziehen. */
+:root[data-markier] #paper a { -webkit-user-drag: none; }
+
 /* Kopfleisten-Taste im Modus: wie gedrückt. */
 .icon_button.active[data-action="markiermodus"] {
   background-color: var(--teal-tint-2);

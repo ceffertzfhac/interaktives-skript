@@ -72,7 +72,10 @@ footnotes.js   Fußnoten als aufklappbare Info-Marker: aus <span class="fussnote
                in main.js: nach loadChapters()/paginate(), damit die Absätze stehen.
 marker.js      Textmarker (BACKLOG P13): FARBEN (einzige Liste), Markiermodus
                (<html data-markier="<farbe>">, Esc beendet), Markierleiste an <body>;
-               Farbwerte und Leistenoptik in marker.css. Markieren selbst ab P13-2
+               Farbwerte und Leistenoptik in marker.css; Einstellung Reichweite
+marker_wort.js Wort-Lock (P13-2): Ziehen/Tippen im Modus färbt Wörter und Inline-
+               Formeln (<mark class="marker" data-mid> um je EINEN Knoten), lokal
+               oder global; nur auf gesetzten Seiten; meldet "markerchange"
 figures/       s. figures/CLAUDE.md
 styles.css     Stile; darkmode.css wird geladen, aber `disabled`, und zur Laufzeit
 darkmode.css   umgeschaltet (toggle_darkmode über den <link id="darkmode_stylesheet">)

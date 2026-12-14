@@ -1,8 +1,9 @@
 // marker.js — Textmarker für Studierende (BACKLOG P13), Grundgerüst (P13-1).
 //
 // Was hier steht: die sechs Farben, der Markiermodus (Antwort 3, B1) und die
-// Markierleiste, die ihn bedient. Was noch NICHT hier steht: das eigentliche
-// Markieren von Wörtern (P13-2) und Formelzeilen (P13-3), die Speicherung
+// Markierleiste, die ihn bedient, dazu die Einstellung „Reichweite“. Das
+// Markieren von Wörtern steht in marker_wort.js (P13-2). Was noch NICHT
+// steht: Formelzeilen (P13-3), die Speicherung
 // (P13-4), Radierer/Rückgängig/schwebende Leiste (P13-5) und die Farbwerte je
 // Farbpalette (P13-6). Alle Entscheidungen dazu: backlog/P13-marker-und-notizbuch.md,
 // Abschnitt „Antworten (P13-0 …)“.
@@ -36,7 +37,14 @@ const FARB_IDS = FARBEN.map(f => f.id);
 // einem Neuladen liest man zuerst, statt versehentlich zu markieren.
 const FARBE_STORAGE_KEY = "skript_marker_farbe";
 
+// Reichweite (Antwort 1, R1/R2): "lokal" (Voreinstellung) färbt nur die Stelle,
+// "global" dasselbe Wort bzw. dieselbe Wortgruppe im ganzen Skript. Schalter im
+// Einstellungs-Abschnitt „Markieren“; gelesen von marker_wort.js.
+const REICHWEITE_STORAGE_KEY = "skript_marker_reichweite";
+const REICHWEITEN = ["lokal", "global"];
+
 let farbe = "gelb";
+let weite = "lokal";
 
 function lies_farbe() {
     try {
@@ -99,8 +107,26 @@ function zeige_zustand() {
     });
 }
 
+export function reichweite() { return weite; }
+
+export function set_marker_reichweite(w, persist = true) {
+    if (!REICHWEITEN.includes(w)) return;
+    weite = w;
+    if (persist) { try { localStorage.setItem(REICHWEITE_STORAGE_KEY, w); } catch (_) {} }
+    document.querySelectorAll('[data-action="marker_reichweite"]').forEach(el => {
+        el.classList.toggle("active", el.dataset.arg === w);
+        el.setAttribute("aria-pressed", String(el.dataset.arg === w));
+    });
+}
+
 export function init_marker() {
     farbe = lies_farbe();
+    let w = "lokal";
+    try {
+        const s = localStorage.getItem(REICHWEITE_STORAGE_KEY);
+        if (REICHWEITEN.includes(s)) w = s;
+    } catch (_) {}
+    set_marker_reichweite(w, false);
     baue_leiste();
     zeige_zustand();
 }
@@ -129,7 +155,7 @@ export function set_marker_farbe(id) {
     zeige_zustand();
 }
 
-// Für P13-2/P13-3: die gerade aktive Farbe (null, wenn der Modus aus ist).
+// Für marker_wort.js und P13-3: die gerade aktive Farbe (null, wenn der Modus aus ist).
 export function aktive_markerfarbe() {
     return markiermodus_an() ? farbe : null;
 }

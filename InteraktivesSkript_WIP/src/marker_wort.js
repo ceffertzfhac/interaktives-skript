@@ -1,0 +1,340 @@
+// marker_wort.js — Wort-Lock des Textmarkers (BACKLOG P13-2).
+//
+// Im Markiermodus (marker.js) markiert
+//   - Ziehen eine Wortgruppe; die Auswahl rastet an Wortgrenzen ein (E1),
+//   - Tippen genau ein Wort (E2),
+//   - eine Formel im Fließtext verhält sich dabei wie ein Wort (I1–I3).
+// Reichweite (Einstellung, marker.js::reichweite): „lokal“ färbt nur die Stelle,
+// „global“ dasselbe Wort bzw. dieselbe Wortgruppe im ganzen Skript (R2), außer
+// Füllwörtern und Stellen mit Formeln — die bleiben lokal.
+// Mit erledigt, weil sie dieselbe Färbe-Logik brauchen: Ü1 (andere Farbe
+// übermalt) und L2 (Tippen auf eine Markierung in der aktiven Farbe hebt sie
+// auf). Alle Entscheidungen: backlog/P13-marker-und-notizbuch.md, „Antworten“.
+//
+// DOM-Modell: eine Markierung ist eine Menge von <mark class="marker"
+// data-farbe data-mid data-art>, die alle dieselbe data-mid tragen. Jedes
+// <mark> umschließt GENAU EINEN Knoten — ein Textstück oder eine ganze
+// Inline-Formel (<mjx-container>) —, nie Elemente wie <em> oder <a>; über
+// Elementgrenzen hinweg entstehen mehrere <mark> mit derselben Id. Das hält
+// Übermalen und Aufheben einfach und greift nie in MathJax' Satz ein.
+//
+// Gespeichert wird noch nichts (P13-4): globale Regeln liegen nur im Speicher,
+// jede Änderung meldet ein "markerchange"-Event auf document, an das P13-4 und
+// das Notizbuch (P13-N) andocken.
+//
+// Gefärbt wird nur auf GESETZTEN Seiten (data-typeset="1"): auf einer noch
+// ungesetzten Seite stünde rohes TeX im Text, und ein <mark> mitten in
+// \( … \) zerstörte die Formel. Globale Regeln holen eine Seite deshalb erst
+// nach ihrem Satz nach (pagechange → typeset_seite → anwenden).
+
+import { ge, typeset_seite } from './core.js';
+import { aktive_markerfarbe, reichweite } from './marker.js';
+
+// Markierbare Blöcke (Antwort 7: M1 Fließtext/Listen/Fußnoten, M2 Kästen —
+// deren Absätze sind <p>/<li> —, M3 Bildunterschriften).
+const BLOCK_SEL = 'p, li, dd, td, th, figcaption, .aspekt-caption, .subcap, .fussnote-item';
+// Nie markierbar: Überschriften und Kastentitel (M4), Bedienelemente und
+// Entscheidungsbäume/Register (M6), abgesetzte Formeln (P13-3), die
+// palettenabhängigen Farbnennungen der Bildunterschriften (M3).
+const AUS_SEL = 'h1, h2, h3, h4, h5, h6, .highlight_box_title, .eb, .stichwortverzeichnis, ' +
+    '.titelblock, .farbwort, button, input, select, textarea, label, .hinweis-label, ' +
+    'mjx-container[display="true"], .chapter-pagenav';
+
+// Füllwörter: global markiert würden sie hunderte Stellen färben (R2-Filter).
+const MIN_GLOBAL = 4;
+const FUELLWOERTER = new Set(('der die das den dem des ein eine einer einen einem eines ' +
+    'und oder aber auch als wie wenn dann dass weil denn doch noch nur schon sehr ' +
+    'ist sind war waren wird werden wurde wurden hat haben hatte sein kann können muss ' +
+    'mit von für auf aus bei nach über unter vor zum zur durch gegen ohne um bis ' +
+    'sich nicht kein keine dies diese dieser dieses also hier dort man wir sie es er ' +
+    'ihr ihre sein seine einem welche welcher welches jede jeder jedes').split(' '));
+
+const WORTZEICHEN = /[\p{L}\p{N}_'’-]/u;
+
+const regeln = [];          // globale Markierungen: { id, text, farbe }
+let zaehler = 0;
+let gezogen = false;        // diese Geste hat per Ziehen markiert: ihren Klick schlucken
+
+function neue_id() { return "m" + Date.now().toString(36) + (zaehler++).toString(36); }
+
+function melde() { document.dispatchEvent(new CustomEvent("markerchange")); }
+
+// ── Was darf gefärbt werden? ────────────────────────────────────────────────
+function element_von(n) { return n && (n.nodeType === 1 ? n : n.parentElement); }
+
+function inline_formel(n) {
+    const el = element_von(n);
+    const mj = el && el.closest('mjx-container');
+    return mj && mj.getAttribute('display') !== 'true' ? mj : null;
+}
+
+function markierbar(n) {
+    const el = element_von(n);
+    if (!el || !el.closest('#paper')) return false;
+    if (el.closest(AUS_SEL)) return false;
+    if (!el.closest(BLOCK_SEL)) return false;
+    // Aspekt-Figuren: nur ihre Bildunterschrift, nie die laufende Figur (M5)
+    if (el.closest('.aspekt-figur') && !el.closest('.aspekt-caption')) return false;
+    const seite = el.closest('.chapter-page');
+    return !seite || seite.dataset.typeset === "1";
+}
+
+// ── Wortgrenzen ─────────────────────────────────────────────────────────────
+function wort_um(text, i) {
+    let a = i, b = i;
+    while (a > 0 && WORTZEICHEN.test(text[a - 1])) a--;
+    while (b < text.length && WORTZEICHEN.test(text[b])) b++;
+    return [a, b];
+}
+
+// Erweitert einen Bereich auf ganze Wörter bzw. ganze Inline-Formeln und
+// schneidet Leerraum an den Rändern ab.
+function auf_wortgrenzen(r) {
+    const mjA = inline_formel(r.startContainer);
+    if (mjA) r.setStartBefore(mjA);
+    else if (r.startContainer.nodeType === 3) {
+        const t = r.startContainer.data;
+        let i = r.startOffset;
+        while (i < t.length && /\s/.test(t[i])) i++;
+        r.setStart(r.startContainer, wort_um(t, i)[0]);
+    }
+    const mjE = inline_formel(r.endContainer);
+    if (mjE) r.setEndAfter(mjE);
+    else if (r.endContainer.nodeType === 3) {
+        const t = r.endContainer.data;
+        let i = r.endOffset;
+        while (i > 0 && /\s/.test(t[i - 1])) i--;
+        r.setEnd(r.endContainer, wort_um(t, i)[1]);
+    }
+}
+
+// ── Färben ──────────────────────────────────────────────────────────────────
+// Stücke eines Bereichs: Textknoten (mit Von/Bis) und Inline-Formeln als Ganzes.
+function stuecke(r) {
+    const wurzel = element_von(r.commonAncestorContainer);
+    const liste = [];
+    const w = document.createTreeWalker(wurzel, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+        acceptNode(n) {
+            if (!r.intersectsNode(n)) return NodeFilter.FILTER_REJECT;
+            if (n.nodeType === 1) {
+                if (n.tagName === 'MJX-CONTAINER')
+                    return n.getAttribute('display') === 'true' ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+                return NodeFilter.FILTER_SKIP;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+        }
+    });
+    // Die Wurzel selbst kann eine Inline-Formel oder ein Textknoten sein.
+    if (wurzel.tagName === 'MJX-CONTAINER') return markierbar(wurzel) ? [{ knoten: wurzel }] : [];
+    let n;
+    while ((n = w.nextNode())) {
+        if (n.nodeType === 1) {
+            if (markierbar(n)) liste.push({ knoten: n });
+            continue;
+        }
+        if (inline_formel(n) || !markierbar(n)) continue;
+        const von = n === r.startContainer ? r.startOffset : 0;
+        const bis = n === r.endContainer ? r.endOffset : n.data.length;
+        if (bis > von) liste.push({ knoten: n, von, bis });
+    }
+    if (r.startContainer.nodeType === 3 && r.startContainer === r.endContainer && !liste.length
+        && markierbar(r.startContainer) && r.endOffset > r.startOffset)
+        liste.push({ knoten: r.startContainer, von: r.startOffset, bis: r.endOffset });
+    return liste;
+}
+
+function setze(mark, farbe, mid, art) {
+    mark.className = "marker";
+    mark.dataset.farbe = farbe;
+    mark.dataset.mid = mid;
+    mark.dataset.art = art;
+}
+
+// Färbt genau einen Knoten. Liegt er schon in einem <mark> (Ü1), wird dieses
+// so aufgeteilt, dass der Knoten allein darin steht, und umgefärbt.
+function faerbe_knoten(n, farbe, mid, art) {
+    const alt = n.parentElement && n.parentElement.closest('mark.marker');
+    if (alt) {
+        const vor = [], nach = [];
+        let k = alt.firstChild, gesehen = false;
+        while (k) { if (k === n) gesehen = true; else (gesehen ? nach : vor).push(k); k = k.nextSibling; }
+        for (const [teile, davor] of [[vor, true], [nach, false]]) {
+            if (!teile.length) continue;
+            const kopie = alt.cloneNode(false);
+            teile.forEach(t => kopie.appendChild(t));
+            alt.parentNode.insertBefore(kopie, davor ? alt : alt.nextSibling);
+        }
+        setze(alt, farbe, mid, art);
+        return;
+    }
+    const m = document.createElement('mark');
+    setze(m, farbe, mid, art);
+    n.parentNode.insertBefore(m, n);
+    m.appendChild(n);
+}
+
+function wickle(r, farbe, mid, art) {
+    const liste = stuecke(r);
+    // Rückwärts, damit das Teilen eines Textknotens die Offsets der übrigen
+    // Stücke nicht verschiebt.
+    for (let i = liste.length - 1; i >= 0; i--) {
+        let { knoten, von, bis } = liste[i];
+        if (knoten.nodeType === 3) {
+            if (bis < knoten.data.length) knoten.splitText(bis);
+            if (von > 0) knoten = knoten.splitText(von);
+        }
+        faerbe_knoten(knoten, farbe, mid, art);
+    }
+    return liste.length;
+}
+
+function hebe_auf(mid) {
+    const i = regeln.findIndex(g => g.id === mid);
+    if (i >= 0) regeln.splice(i, 1);
+    document.querySelectorAll('mark.marker[data-mid="' + mid + '"]').forEach(m => {
+        const p = m.parentNode;
+        while (m.firstChild) p.insertBefore(m.firstChild, m);
+        p.removeChild(m);
+        p.normalize();
+    });
+}
+
+// ── Global ──────────────────────────────────────────────────────────────────
+function normal(text) { return text.replace(/\s+/g, ' ').trim(); }
+
+function global_erlaubt(r, text) {
+    if (r.cloneContents().querySelector('mjx-container')) return false;   // I: Formeln bleiben lokal
+    if (text.length < MIN_GLOBAL) return false;
+    return text.toLowerCase().split(' ').some(w => w.length >= MIN_GLOBAL && !FUELLWOERTER.has(w));
+}
+
+function regex_fuer(text) {
+    const kern = text.split(' ').map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+');
+    return new RegExp('(?<![\\p{L}\\p{N}_])' + kern + '(?![\\p{L}\\p{N}_])', 'giu');
+}
+
+// Wendet eine globale Regel auf einen gesetzten Seitenknoten an. Bereits
+// markierter Text bleibt, wie er ist — lokale Markierungen gewinnen.
+function wende_an(wurzel, regel) {
+    const re = regex_fuer(regel.text);
+    const treffer = [];
+    const w = document.createTreeWalker(wurzel, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = w.nextNode())) {
+        if (inline_formel(n) || !markierbar(n) || n.parentElement.closest('mark.marker')) continue;
+        re.lastIndex = 0;
+        let m;
+        while ((m = re.exec(n.data))) treffer.push({ knoten: n, von: m.index, bis: m.index + m[0].length });
+    }
+    for (let i = treffer.length - 1; i >= 0; i--) {
+        let { knoten, von, bis } = treffer[i];
+        if (bis < knoten.data.length) knoten.splitText(bis);
+        if (von > 0) knoten = knoten.splitText(von);
+        faerbe_knoten(knoten, regel.farbe, regel.id, "global");
+    }
+}
+
+function gesetzte_seiten() {
+    return Array.from(document.querySelectorAll('#paper .chapter-page[data-typeset="1"]'));
+}
+
+// ── Markieren ───────────────────────────────────────────────────────────────
+function markiere_bereich(r, farbe) {
+    auf_wortgrenzen(r);
+    if (r.collapsed) return;
+    const text = normal(r.toString());
+    let mid = neue_id(), art = "lokal", regel = null;
+    if (reichweite() === "global" && global_erlaubt(r, text)) {
+        const alt = regeln.find(g => g.text.toLowerCase() === text.toLowerCase());
+        if (alt) hebe_auf(alt.id);   // gleiche Wortgruppe neu markiert: alte Regel ersetzt
+        regel = { id: mid, text, farbe };
+        regeln.push(regel);
+        art = "global";
+    }
+    if (!wickle(r, farbe, mid, art) && !regel) return;
+    if (regel) gesetzte_seiten().forEach(s => wende_an(s, regel));
+    melde();
+}
+
+function caret_bei(x, y) {
+    if (document.caretPositionFromPoint) {
+        const p = document.caretPositionFromPoint(x, y);
+        return p && { knoten: p.offsetNode, offset: p.offset };
+    }
+    if (document.caretRangeFromPoint) {
+        const r = document.caretRangeFromPoint(x, y);
+        return r && { knoten: r.startContainer, offset: r.startOffset };
+    }
+    return null;
+}
+
+function tippen(e, farbe) {
+    const alt = e.target.closest('mark.marker');
+    if (alt && alt.dataset.farbe === farbe) { hebe_auf(alt.dataset.mid); melde(); return; }   // L2
+    const r = document.createRange();
+    const mj = inline_formel(e.target);
+    if (mj) {
+        if (!markierbar(mj)) return;
+        r.selectNode(mj);
+    } else {
+        const c = caret_bei(e.clientX, e.clientY);
+        if (!c || c.knoten.nodeType !== 3 || !markierbar(c.knoten)) return;
+        const [a, b] = wort_um(c.knoten.data, c.offset);
+        if (a === b) return;
+        r.setStart(c.knoten, a);
+        r.setEnd(c.knoten, b);
+    }
+    markiere_bereich(r, farbe);
+}
+
+// Klick-Ziel, das der Modus übernimmt: markierbarer Text, eine Inline-Formel
+// darin oder eine Markierung. Alles andere (Knöpfe, Figuren, Bilder) bleibt
+// bedienbar wie sonst.
+function uebernimmt(ziel) {
+    if (!ziel || !ziel.closest('#paper')) return false;
+    if (ziel.closest('mark.marker')) return true;
+    const mj = inline_formel(ziel);
+    if (mj) return markierbar(mj);
+    if (ziel.closest('button, input, select, textarea, label')) return false;
+    return markierbar(ziel);
+}
+
+function bei_pointerup() {
+    const farbe = aktive_markerfarbe();
+    if (!farbe) return;
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || !sel.rangeCount) return;
+    const r = sel.getRangeAt(0).cloneRange();
+    if (!ge('paper') || !ge('paper').contains(r.commonAncestorContainer)) return;
+    sel.removeAllRanges();
+    markiere_bereich(r, farbe);
+    gezogen = true;
+}
+
+// Jede neue Geste beginnt ohne geschluckten Klick — auch wenn auf ein Ziehen
+// über Elementgrenzen gar kein Klick folgte.
+function bei_pointerdown() { gezogen = false; }
+
+function bei_klick(e) {
+    const farbe = aktive_markerfarbe();
+    if (!farbe || !uebernimmt(e.target)) return;
+    // Im Modus markiert ein Klick, statt einem Verweis zu folgen.
+    e.preventDefault();
+    e.stopPropagation();
+    if (gezogen) { gezogen = false; return; }   // Klick am Ende eines Ziehens
+    tippen(e, farbe);
+}
+
+// Globale Regeln auf eine Seite nachholen, sobald sie gesetzt ist.
+function bei_seitenwechsel(e) {
+    const el = e.detail && e.detail.page && e.detail.page.el;
+    if (!el || !regeln.length) return;
+    typeset_seite(el).then(() => regeln.forEach(g => wende_an(el, g)));
+}
+
+export function init_marker_wort() {
+    document.addEventListener("pointerdown", bei_pointerdown, true);
+    document.addEventListener("pointerup", bei_pointerup, true);
+    document.addEventListener("click", bei_klick, true);
+    document.addEventListener("pagechange", bei_seitenwechsel);
+}

@@ -20,7 +20,8 @@ import { loadChapters, typesetAfterLoad } from './chapters.js';
 import { init_center } from './center.js';
 import { init_footnotes, toggle_footnote } from './footnotes.js';
 import { init_tooltips } from './tooltip.js';
-import { init_marker, toggle_markiermodus, beende_markiermodus, set_marker_farbe } from './marker.js';
+import { init_marker, toggle_markiermodus, beende_markiermodus, set_marker_farbe, set_marker_reichweite } from './marker.js';
+import { init_marker_wort } from './marker_wort.js';
 import { toggle_aspekt, close_aspekt_overlay, toggle_analyse, toggle_panel_left, buildKreisbahnFig, apply_farbwoerter } from './figures/aspekt_kreisbahn.js';
 import { buildWegZeitFig } from './figures/aspekt_weg_zeit.js';
 import { buildWinkelZeitFig } from './figures/aspekt_winkel_zeit.js';
@@ -371,6 +372,7 @@ function dispatch_click(e) {
         case "suche": suche_oeffnen(); break;
         case "markiermodus": toggle_markiermodus(); break;
         case "marker_farbe": set_marker_farbe(el.dataset.arg); break;
+        case "marker_reichweite": set_marker_reichweite(el.dataset.arg); break;
         default: break;
     }
 }
@@ -452,7 +454,8 @@ async function init() {
     init_text_size_controls();
     init_width_mode();
     init_palette();
-    init_marker();   // Markierleiste (P13); markiert selbst noch nichts
+    init_marker();        // Markiermodus + Markierleiste (P13)
+    init_marker_wort();   // Wort-Lock: Ziehen/Tippen markiert (P13-2)
     // Kapitel-Fragmente holen + injizieren + flachen, BEVOR irgendetwas auf
     // den Kapitel-DOM loslaeuft (highlight boxes, paginate, toc, shell,
     // figure panels, numbering). await, damit die Injektion steht.
