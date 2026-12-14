@@ -55,6 +55,10 @@ mitlaufen. Entstanden für die Physik-Vorlesung im Fachbereich 8 der
   Sprung an die Fundstelle mit markiertem Suchwort), Stichwortverzeichnis mit allen Begriffen des Druckindex (Sprung an
   die Fundstelle), drei Spaltenbreiten, fünf Textgrößen, Dunkelmodus, wählbare
   Farbpaletten (auch CVD).
+- **Textmarker** (im Aufbau, seit v1.69.0): Wörter, Wortgruppen und Formeln im
+  Fließtext in sechs Textmarkerfarben markieren — nur an der Stelle oder für
+  dasselbe Wort im ganzen Skript —, im Browser gespeichert; Formelzeilen,
+  Radierer/Rückgängig, Druck und ein Notizbuch folgen (`BACKLOG.md`, P13).
 - **Gemeinsame Gestaltung mit dem gedruckten Skript** (seit v1.48.0): dieselben
   Schriften wie im LaTeX-Satz (TeX Gyre Pagella und Heros — die OpenType-
   Fassungen von Palatino und Helvetica, selbst gehostet, kein Fremd-CDN), die
