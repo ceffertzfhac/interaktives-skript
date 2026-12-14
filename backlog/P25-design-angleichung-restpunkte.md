@@ -130,3 +130,27 @@ vermerkt (Design-System-Commit `4e2576b`).
   Web-Konvention, Kopfleiste und Kasten-Piktogramm stehen nie nebeneinander)
   oder ein anderes Piktogramm für „Beispiel“ — Entscheidung im Design-System
   (E1), dann § 4 nachziehen.
+
+### P25-7 — Textmarker-Piktogramm neben dem Stift aus E1 *(S, Entscheidung nötig)*
+
+Eingetragen 2026-12-14 mit P13-1 (v1.69.0, `d01546e`). Die neue Taste
+„Markieren“ in der Kopfleiste trägt das Textmarker-Piktogramm (Lucide
+„highlighter“); die Icon-Bibliothek kennt nach E1 einen Stift als
+Kasten-Piktogramm. Gleiche Art Kollision wie P25-6 (Lupe). In
+`DESIGN_SYSTEM.md § 4`, „Nachtrag 2026-12-14: Textmarker“, als offen
+vermerkt (Design-System-Commit `148362d`).
+
+- [ ] **Entscheiden:** Textmarker-Symbol in der Kopfleiste belassen
+  (übliches Bediensymbol, steht nie neben einem Kasten) oder ein deutlich
+  anderes Zeichen — Entscheidung im Design-System (E1), dann § 4 nachziehen.
+
+### P25-8 — Marker-Gelb und Suchmarkierung kaum unterscheidbar *(S, Entscheidung nötig)*
+
+Eingetragen 2026-12-14 mit P13-1. Die Suchmarkierung an der Fundstelle
+(`::highlight`, `#ffe066`, P25-6-Umfeld/Volltextsuche v1.67.0) und das
+Marker-Gelb `--marker-gelb` (`#fff176`, `src/marker.css`) sehen fast gleich
+aus — ein Suchtreffer wirkt wie eine eigene Markierung. Ab P13-2, wenn
+wirklich markiert wird, sichtbar.
+
+- [ ] **Entscheiden und umsetzen:** Suchmarkierung absetzen (z. B. Teal-Ton
+  oder Unterstrich statt gelber Fläche) — vor oder mit P13-2; § 4 nachziehen.
