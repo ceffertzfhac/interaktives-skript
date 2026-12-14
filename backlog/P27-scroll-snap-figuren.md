@@ -1,10 +1,10 @@
 <!-- Teil von ../BACKLOG.md (Index). Nicht umbenennen: der Index verlinkt diesen Pfad. -->
 ## P27 — Interaktive Figuren rasten beim Scrollen an der Oberkante ein
 
-- Status: in Arbeit
+- Status: erledigt
 - Angelegt: 2026-09-14
 - Begonnen: 2026-09-14
-- Erledigt: –
+- Erledigt: 2026-12-14
 
 Eingetragen 2026-09-14 nach Nutzervorgabe: *„Wenn man beim Scrollen eine
 interaktive Grafik erreicht, hätte ich gerne, dass es ein kleines ,Haken' gibt,
@@ -127,8 +127,10 @@ die Bewegung ohnehin in der Nähe endet.
   und danach nicht neu misst, sieht „nicht eingerastet", wo in Wahrheit die
   Seite unter der Figur gewachsen ist. Erst Ruhe abwarten (~2,5 s), dann messen
   — dieselbe Lehre steht schon im Kopf von `sprung_ziele.mjs`.
-- [ ] **P27-4 Reduzierte Bewegung entscheiden** *(S)* — angelegt 2026-12-14 aus
-  Haken 5 oben, der nie als Sub-Task stand: bei
-  `prefers-reduced-motion: reduce` rastet die Figur heute ebenfalls ein
-  (`styles.css`, P27-Block, keine Ausnahme). Entscheidung des Autors: so lassen
-  (Snap ist kein Effekt) oder dort `scroll-snap-type: none`. Wartet auf den User.
+- [x] **P27-4 Reduzierte Bewegung entscheiden** *(S)* — angelegt und
+  **erledigt 2026-12-14** aus Haken 5 oben, der nie als Sub-Task stand.
+  Entscheidung des Users: **so lassen** — bei `prefers-reduced-motion: reduce`
+  rastet die Figur weiterhin ein (`styles.css`, P27-Block, keine Ausnahme).
+  Das Einrasten ist ein Ruck ohne Animation, kein Bewegungseffekt; wer
+  Bewegung meidet, profitiert von der ruhig ausgerichteten Figur. Keine
+  Codeänderung. Vault: „Figuren rasten an, auch bei reduzierter Bewegung“.
