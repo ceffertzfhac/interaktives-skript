@@ -219,8 +219,31 @@ sich als Gesten nicht stören, sind immer aktiv und brauchen keinen Schalter.
 - [ ] **P13-3** Formel-Lock: Gleichungszeilen-Identifikation via
   `[data-mml-node="mlabeledtr"]`/eq_tag_map, Wrapper ohne MathML-Eingriff;
   Gesten Z1/Z2, je Zeile gespeichert; F2 Verweise mitfärben. *(M)*
-- [ ] **P13-4** Persistenz: localStorage-Schema, Re-Apply nach Reload +
-  nach `reload_mathjax()` (Hook). *(M)*
+- [x] **P13-4** Persistenz: localStorage-Schema, Re-Apply nach Reload +
+  nach `reload_mathjax()` (Hook). *(M)* — **erledigt 2026-12-14 (v1.71.0):**
+  `src/marker_speicher.js`, Schlüssel `skript_markierungen` =
+  `{ v: 1, lokal: [{id, farbe, seite, text, vor, nach, verwaist?}],
+  global: [{id, farbe, text}] }`. Lokale Stellen werden über ihren Wortlaut
+  wiedergefunden (Text + je 32 Zeichen Kontext in der „Lesefassung“ der
+  Seite: nur markierbarer Text, Leerraum zusammengezogen, Inline-Formel =
+  ein Platzhalterzeichen), nicht über DOM-Pfade — robust gegen
+  Markup-Änderungen. Nicht gefundene bleiben als `verwaist` gespeichert
+  (V2) und kommen zurück, wenn der Text zurückkehrt. Herstellen je Seite
+  beim neuen Event `seitegesetzt` aus `core.js::typeset_seite` (statt
+  `pagechange`, weil erst nach dem Satz gefärbt werden darf): lokale in
+  Entstehungsreihenfolge (Übermalen bleibt), dann globale Regeln.
+  Gespeichert wird 300 ms nach jeder Änderung und beim Verlassen
+  (`pagehide`); Seiten ohne Besuch in dieser Sitzung werden unverändert
+  übernommen. Unlesbarer Speicher wird nach `skript_markierungen_unlesbar`
+  gelegt, nicht überschrieben. Der Druck-Tab lädt und speichert nicht
+  (→ P13-7). Headless geprüft: lokal/Übermalen/Inline-Formel/global nach
+  Neuladen identisch, global auf der Folgeseite, verwaister und
+  seitenfremder Eintrag bleiben, unlesbarer Speicher zur Seite gelegt.
+  Grenzen, bewusst offen: (1) eine Markierung ist eine zusammenhängende
+  Spanne — wird ihr übermalter Mittelteil später aufgehoben, färbt das
+  Herstellen ihn wieder in der alten Farbe; (2) ändert sich eine
+  Seiten-Id (neues Kapitel davor), wird die Stelle nur auf der alten
+  Seite gesucht und verwaist.
 - [ ] **P13-5** *(L2 und Ü1 schon mit P13-2, v1.70.0)* Auswahl-UI: Markiermodus über Kopfleisten-Taste (B1),
   Markierleiste mit 6 Farben + Kürzeln, Radierer, Rückgängig (L1, L2, L5,
   Ü1); schwebende Farbleiste (B2) hinter Schalter; `data-action`. *(S–M)*
@@ -233,7 +256,10 @@ sich als Gesten nicht stören, sind immer aktiv und brauchen keinen Schalter.
   (`#653a0c`) trüb und liegen nah beieinander — Töne nachschärfen, zusammen
   mit den Reihen je Farbpalette (K2).
 - [ ] **P13-7** Druckpfad: Schalter „mit Markierungen“ im Druck-Menü
-  (Voreinstellung an), `print-color-adjust: exact`. *(S)*
+  (Voreinstellung an), `print-color-adjust: exact`. *(S)* Seit P13-4:
+  der Druck-Tab (`?print=true`) stellt nichts her — dort setzt
+  `reload_mathjax` alle Seiten ohne `seitegesetzt`-Event, und der Klon in
+  `#print_container` trägt dieselben Seiten-Ids ein zweites Mal.
 - [ ] **P13-8** Verifikation: DOM-Harness (Markierungen verändern
   Seitenzahl/Gl.-Nummern NICHT — kein Regression in numbering.js!) +
   Sicht (Stufe 5, Freigabe „JA"). *(M)*

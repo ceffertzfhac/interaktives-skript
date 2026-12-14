@@ -1,0 +1,219 @@
+// marker_speicher.js — Speicherung der Textmarker (BACKLOG P13-4).
+//
+// Ein localStorage-Schlüssel mit Versionsnummer (Antwort N7, NP1), im Gerät und
+// Browser des Lesers (Antwort 5, S1). Format:
+//   { v: 1,
+//     lokal:  [{ id, farbe, seite, text, vor, nach, verwaist? }],
+//     global: [{ id, farbe, text }] }
+//
+// LOKALE Markierungen werden über ihren Wortlaut wiedergefunden, nicht über
+// DOM-Pfade: `text` ist der markierte Text, `vor`/`nach` je bis zu 32 Zeichen
+// davor und danach, alles in der „Lesefassung“ einer Seite (lesefassung()):
+// nur markierbarer Text, Leerraum zusammengezogen, jede Inline-Formel als ein
+// Platzhalterzeichen. So überlebt eine Markierung Änderungen an Markup,
+// Einrückung und an anderen Stellen der Seite. Findet sich der Text nach
+// einer Skript-Aktualisierung nicht mehr, bleibt der Eintrag als `verwaist`
+// gespeichert (Antwort 5, V2) und erscheint wieder, wenn der Text zurückkehrt.
+// Die Liste der verwaisten zeigt später der Einstellungs-Abschnitt (P13-9).
+//
+// Wiederhergestellt wird je Seite beim Signal "seitegesetzt" (core.js), also
+// erst, wenn MathJax die Seite gesetzt hat — erst lokale Markierungen in der
+// Reihenfolge ihres Entstehens (Übermalen bleibt so erhalten), dann die
+// globalen Regeln, die markierten Text auslassen.
+//
+// Gespeichert wird nach jeder Änderung ("markerchange", gebündelt). Seiten,
+// die in dieser Sitzung noch nicht gesetzt wurden, stehen nicht im DOM — ihre
+// Einträge werden unverändert aus dem Speicher übernommen.
+//
+// Noch nicht hier: Export/Import (S2, P13-9), Platzwarnung und Erinnerung
+// (NP3/NP4, P13-N5), Wiederherstellen im Druck-Tab (P13-7).
+
+import { inline_formel, markierbar, wickle, globale_regeln, setze_regeln, wende_regeln_an } from './marker_wort.js';
+
+const SPEICHER_KEY = "skript_markierungen";
+const VERSION = 1;
+const KONTEXT = 32;
+const FORMEL = "￼";   // Platzhalter einer Inline-Formel in der Lesefassung
+
+let lokal = [];                    // alle lokalen Einträge (auch nicht geladener Seiten)
+const fertig = new Set();          // Seiten-Ids, die in dieser Sitzung wiederhergestellt sind
+let zeitgeber = null;
+
+// ── Lesefassung einer Seite ─────────────────────────────────────────────────
+// text: die Zeichenkette; karte[i]: woher Zeichen i stammt
+// ({ knoten, offset } oder { formel }).
+function lesefassung(seite) {
+    let text = "";
+    const karte = [];
+    let leer = true;
+    (function sammle(n) {
+        if (n.nodeType === 3) {
+            if (inline_formel(n) || !markierbar(n)) return;
+            const d = n.data;
+            for (let i = 0; i < d.length; i++) {
+                if (/\s/.test(d[i])) {
+                    if (leer) continue;
+                    text += " "; leer = true;
+                } else { text += d[i]; leer = false; }
+                karte.push({ knoten: n, offset: i });
+            }
+            return;
+        }
+        if (n.nodeType !== 1) return;
+        if (n.tagName === "MJX-CONTAINER") {
+            if (n.getAttribute("display") !== "true" && markierbar(n)) {
+                text += FORMEL; leer = false;
+                karte.push({ formel: n });
+            }
+            return;
+        }
+        for (let k = n.firstChild; k; k = k.nextSibling) sammle(k);
+    })(seite);
+    return { text, karte };
+}
+
+function mark_von(eintrag) {
+    const n = eintrag.formel || eintrag.knoten;
+    return n.parentElement && n.parentElement.closest("mark.marker");
+}
+
+// ── DOM → Einträge ──────────────────────────────────────────────────────────
+function eintraege_der_seite(seite) {
+    const { text, karte } = lesefassung(seite);
+    const spannen = new Map();   // mid → { a, b, farbe }
+    karte.forEach((e, i) => {
+        const m = mark_von(e);
+        if (!m || m.dataset.art !== "lokal") return;
+        const s = spannen.get(m.dataset.mid);
+        if (s) s.b = i + 1;
+        else spannen.set(m.dataset.mid, { a: i, b: i + 1, farbe: m.dataset.farbe });
+    });
+    const liste = [];
+    spannen.forEach((s, id) => {
+        liste.push({
+            id, farbe: s.farbe, seite: seite.dataset.pageId,
+            text: text.slice(s.a, s.b).trim(),
+            vor: text.slice(Math.max(0, s.a - KONTEXT), s.a),
+            nach: text.slice(s.b, s.b + KONTEXT),
+        });
+    });
+    return liste;
+}
+
+// Reihenfolge des Entstehens: die Id beginnt mit der Zeit (marker_wort.js::neue_id).
+function nach_alter(a, b) { return a.id < b.id ? -1 : a.id > b.id ? 1 : 0; }
+
+function speichere() {
+    zeitgeber = null;
+    const neu = lokal.filter(e => !fertig.has(e.seite) || e.verwaist);
+    document.querySelectorAll('#paper .chapter-page[data-typeset="1"]').forEach(seite => {
+        if (fertig.has(seite.dataset.pageId)) neu.push(...eintraege_der_seite(seite));
+    });
+    lokal = neu.sort(nach_alter);
+    const daten = { v: VERSION, lokal, global: globale_regeln() };
+    try { localStorage.setItem(SPEICHER_KEY, JSON.stringify(daten)); }
+    catch (err) { console.warn("[marker] Speichern fehlgeschlagen:", err); }
+}
+
+function bei_aenderung() {
+    if (zeitgeber) clearTimeout(zeitgeber);
+    zeitgeber = setTimeout(speichere, 300);
+}
+
+// ── Einträge → DOM ──────────────────────────────────────────────────────────
+// Länge der gemeinsamen Endung bzw. des gemeinsamen Anfangs zweier Texte.
+function gleiche_endung(a, b) { let n = 0; while (n < a.length && n < b.length && a[a.length - 1 - n] === b[b.length - 1 - n]) n++; return n; }
+function gleicher_anfang(a, b) { let n = 0; while (n < a.length && n < b.length && a[n] === b[n]) n++; return n; }
+
+// Stelle des Eintrags in der Lesefassung: unter allen Vorkommen des Textes das
+// mit dem besten Kontext; -1, wenn der Text nicht (mehr) vorkommt.
+function finde(text, e) {
+    if (!e.text) return -1;
+    let beste = -1, wert = -1;
+    for (let i = text.indexOf(e.text); i >= 0; i = text.indexOf(e.text, i + 1)) {
+        const w = gleiche_endung(text.slice(Math.max(0, i - KONTEXT), i), e.vor)
+                + gleicher_anfang(text.slice(i + e.text.length, i + e.text.length + KONTEXT), e.nach);
+        if (w > wert) { wert = w; beste = i; }
+    }
+    return beste;
+}
+
+function stelle_her(seite) {
+    const id = seite.dataset.pageId;
+    if (!id || fertig.has(id)) return;
+    fertig.add(id);
+    const eigene = lokal.filter(e => e.seite === id).sort(nach_alter);
+    if (eigene.length) {
+        // Erst alle Stellen suchen, dann färben: das Färben teilt Textknoten
+        // und machte die Karte für die übrigen Einträge ungültig.
+        const { text, karte } = lesefassung(seite);
+        const bereiche = eigene.map(e => {
+            const a = finde(text, e);
+            if (a < 0) { e.verwaist = true; return null; }
+            delete e.verwaist;
+            const r = document.createRange();
+            const s = karte[a], z = karte[a + e.text.length - 1];
+            if (s.formel) r.setStartBefore(s.formel); else r.setStart(s.knoten, s.offset);
+            if (z.formel) r.setEndAfter(z.formel); else r.setEnd(z.knoten, z.offset + 1);
+            return { e, r };
+        });
+        // Färben verschiebt Textknoten in <mark>-Elemente; ein Range-Rand, der
+        // IN einem verschobenen Textknoten liegt, fiele dabei auf dessen alten
+        // Elternknoten zurück. Rückwärts färben hielte das aus, zerstörte aber
+        // die Übermal-Reihenfolge. Daher erst alle Ränder auf Knotengrenzen
+        // legen (fixiere), dann in der Reihenfolge des Entstehens färben.
+        bereiche.forEach(x => { if (x) x.r = fixiere(x.r); });
+        bereiche.forEach(x => { if (x) wickle(x.r, x.e.farbe, x.e.id, "lokal"); });
+    }
+    wende_regeln_an(seite);
+}
+
+// Teilt die Textknoten an den Rändern eines Bereichs, sodass Start und Ende
+// auf Knotengrenzen liegen; spätere Teilungen anderer Bereiche verschieben
+// ihn dann nicht mehr.
+function fixiere(r) {
+    let { startContainer: s, startOffset: so, endContainer: z, endOffset: zo } = r;
+    if (z.nodeType === 3 && zo < z.data.length) z.splitText(zo);
+    if (s.nodeType === 3 && so > 0) {
+        const rest = s.splitText(so);
+        if (z === s) { z = rest; zo = zo - so; }
+        s = rest; so = 0;
+    }
+    const neu = document.createRange();
+    if (s.nodeType === 3) neu.setStartBefore(s); else neu.setStart(s, so);
+    if (z.nodeType === 3) neu.setEndAfter(z); else neu.setEnd(z, zo);
+    return neu;
+}
+
+// ── Start ───────────────────────────────────────────────────────────────────
+function lade() {
+    let roh = null;
+    try { roh = localStorage.getItem(SPEICHER_KEY); } catch (_) { return; }
+    if (!roh) return;
+    try {
+        const d = JSON.parse(roh);
+        if (!d || d.v !== VERSION) throw new Error("Version " + (d && d.v));
+        lokal = Array.isArray(d.lokal) ? d.lokal : [];
+        setze_regeln(Array.isArray(d.global) ? d.global : []);
+    } catch (err) {
+        // Nichts überschreiben, was sich nicht lesen ließ: zur Seite legen,
+        // damit es von Hand (oder von einer späteren Version) zu retten ist.
+        console.warn("[marker] Gespeicherte Markierungen unlesbar, zur Seite gelegt:", err);
+        try { localStorage.setItem(SPEICHER_KEY + "_unlesbar", roh); } catch (_) {}
+        lokal = [];
+    }
+}
+
+export function init_marker_speicher() {
+    // Der Druck-Tab stellt (noch) nichts her und speichert nie: er ist ein
+    // Klon des Skripts, kein Lesevorgang (P13-7 regelt den Druck).
+    if (new URLSearchParams(location.search).get("print") === "true") return;
+    lade();
+    document.addEventListener("seitegesetzt", e => stelle_her(e.detail.el));
+    document.addEventListener("markerchange", bei_aenderung);
+    // Ungespeicherte Änderung beim Verlassen nicht verlieren.
+    window.addEventListener("pagehide", () => { if (zeitgeber) { clearTimeout(zeitgeber); speichere(); } });
+}
+
+// Für P13-9 (Liste im Einstellungs-Abschnitt): die verwaisten Einträge.
+export function verwaiste_markierungen() { return lokal.filter(e => e.verwaist).map(e => ({ ...e })); }

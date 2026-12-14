@@ -76,6 +76,9 @@ marker.js      Textmarker (BACKLOG P13): FARBEN (einzige Liste), Markiermodus
 marker_wort.js Wort-Lock (P13-2): Ziehen/Tippen im Modus färbt Wörter und Inline-
                Formeln (<mark class="marker" data-mid> um je EINEN Knoten), lokal
                oder global; nur auf gesetzten Seiten; meldet "markerchange"
+marker_speicher.js Speicherung (P13-4): ein localStorage-Schlüssel mit Version;
+               lokale Stellen über Wortlaut + Kontext der „Lesefassung“, verwaiste
+               bleiben; Herstellen je Seite beim Event "seitegesetzt" (core.js)
 figures/       s. figures/CLAUDE.md
 styles.css     Stile; darkmode.css wird geladen, aber `disabled`, und zur Laufzeit
 darkmode.css   umgeschaltet (toggle_darkmode über den <link id="darkmode_stylesheet">)

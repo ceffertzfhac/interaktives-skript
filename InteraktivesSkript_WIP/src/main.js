@@ -22,6 +22,7 @@ import { init_footnotes, toggle_footnote } from './footnotes.js';
 import { init_tooltips } from './tooltip.js';
 import { init_marker, toggle_markiermodus, beende_markiermodus, set_marker_farbe, set_marker_reichweite } from './marker.js';
 import { init_marker_wort } from './marker_wort.js';
+import { init_marker_speicher } from './marker_speicher.js';
 import { toggle_aspekt, close_aspekt_overlay, toggle_analyse, toggle_panel_left, buildKreisbahnFig, apply_farbwoerter } from './figures/aspekt_kreisbahn.js';
 import { buildWegZeitFig } from './figures/aspekt_weg_zeit.js';
 import { buildWinkelZeitFig } from './figures/aspekt_winkel_zeit.js';
@@ -456,6 +457,7 @@ async function init() {
     init_palette();
     init_marker();        // Markiermodus + Markierleiste (P13)
     init_marker_wort();   // Wort-Lock: Ziehen/Tippen markiert (P13-2)
+    init_marker_speicher();   // laden/speichern, je gesetzter Seite herstellen (P13-4)
     // Kapitel-Fragmente holen + injizieren + flachen, BEVOR irgendetwas auf
     // den Kapitel-DOM loslaeuft (highlight boxes, paginate, toc, shell,
     // figure panels, numbering). await, damit die Injektion steht.

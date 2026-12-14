@@ -287,7 +287,13 @@ export function typeset_seite(el) {
     const ziele = [el, ...Array.from(document.querySelectorAll('.aspekt-im-overlay'))
         .filter(f => f.dataset.ausSeite && f.dataset.ausSeite === el.dataset.pageId)];
     el._satz = MathJax.typesetPromise(ziele)
-        .then(() => { if (window.resolve_eq_refs) window.resolve_eq_refs(); })
+        .then(() => {
+            if (window.resolve_eq_refs) window.resolve_eq_refs();
+            // Signal "diese Seite ist gesetzt" -- erst jetzt darf der Textmarker
+            // (marker_speicher.js, P13-4) dort faerben, vorher stuende rohes TeX
+            // im Text. Event statt Import, damit core.js nichts vom Marker weiss.
+            document.dispatchEvent(new CustomEvent("seitegesetzt", { detail: { el } }));
+        })
         .catch(err => {
             // Beim Scheitern die Markierung zuruecknehmen, damit ein spaeterer
             // Besuch der Seite es erneut versucht.

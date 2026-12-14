@@ -18,16 +18,15 @@
 // Elementgrenzen hinweg entstehen mehrere <mark> mit derselben Id. Das hält
 // Übermalen und Aufheben einfach und greift nie in MathJax' Satz ein.
 //
-// Gespeichert wird noch nichts (P13-4): globale Regeln liegen nur im Speicher,
-// jede Änderung meldet ein "markerchange"-Event auf document, an das P13-4 und
-// das Notizbuch (P13-N) andocken.
+// Jede Änderung meldet ein "markerchange"-Event auf document; daran docken
+// die Speicherung (marker_speicher.js, P13-4) und später das Notizbuch an.
 //
 // Gefärbt wird nur auf GESETZTEN Seiten (data-typeset="1"): auf einer noch
 // ungesetzten Seite stünde rohes TeX im Text, und ein <mark> mitten in
-// \( … \) zerstörte die Formel. Globale Regeln holen eine Seite deshalb erst
-// nach ihrem Satz nach (pagechange → typeset_seite → anwenden).
+// \( … \) zerstörte die Formel. Globale Regeln holt marker_speicher.js beim
+// Signal "seitegesetzt" auf einer Seite nach (wende_regeln_an).
 
-import { ge, typeset_seite } from './core.js';
+import { ge } from './core.js';
 import { aktive_markerfarbe, reichweite } from './marker.js';
 
 // Markierbare Blöcke (Antwort 7: M1 Fließtext/Listen/Fußnoten, M2 Kästen —
@@ -62,13 +61,13 @@ function melde() { document.dispatchEvent(new CustomEvent("markerchange")); }
 // ── Was darf gefärbt werden? ────────────────────────────────────────────────
 function element_von(n) { return n && (n.nodeType === 1 ? n : n.parentElement); }
 
-function inline_formel(n) {
+export function inline_formel(n) {
     const el = element_von(n);
     const mj = el && el.closest('mjx-container');
     return mj && mj.getAttribute('display') !== 'true' ? mj : null;
 }
 
-function markierbar(n) {
+export function markierbar(n) {
     const el = element_von(n);
     if (!el || !el.closest('#paper')) return false;
     if (el.closest(AUS_SEL)) return false;
@@ -173,7 +172,8 @@ function faerbe_knoten(n, farbe, mid, art) {
     m.appendChild(n);
 }
 
-function wickle(r, farbe, mid, art) {
+// Auch für marker_speicher.js: färbt einen Bereich ohne Wortgrenzen-Anpassung.
+export function wickle(r, farbe, mid, art) {
     const liste = stuecke(r);
     // Rückwärts, damit das Teilen eines Textknotens die Offsets der übrigen
     // Stücke nicht verschiebt.
@@ -233,6 +233,11 @@ function wende_an(wurzel, regel) {
         faerbe_knoten(knoten, regel.farbe, regel.id, "global");
     }
 }
+
+// Für marker_speicher.js: globale Regeln lesen, beim Laden setzen, anwenden.
+export function globale_regeln() { return regeln.map(g => ({ ...g })); }
+export function setze_regeln(liste) { regeln.length = 0; liste.forEach(g => regeln.push({ ...g })); }
+export function wende_regeln_an(el) { regeln.forEach(g => wende_an(el, g)); }
 
 function gesetzte_seiten() {
     return Array.from(document.querySelectorAll('#paper .chapter-page[data-typeset="1"]'));
@@ -325,16 +330,8 @@ function bei_klick(e) {
     tippen(e, farbe);
 }
 
-// Globale Regeln auf eine Seite nachholen, sobald sie gesetzt ist.
-function bei_seitenwechsel(e) {
-    const el = e.detail && e.detail.page && e.detail.page.el;
-    if (!el || !regeln.length) return;
-    typeset_seite(el).then(() => regeln.forEach(g => wende_an(el, g)));
-}
-
 export function init_marker_wort() {
     document.addEventListener("pointerdown", bei_pointerdown, true);
     document.addEventListener("pointerup", bei_pointerup, true);
     document.addEventListener("click", bei_klick, true);
-    document.addEventListener("pagechange", bei_seitenwechsel);
 }
