@@ -13,6 +13,7 @@ Formelzeile** (Formel) und **persistent** (über Seitenlade-Reload hinaus).
 
 **Anforderungen (Nutzervorgabe):**
 - **Vier Farben wählbar:** Neon-Gelb, Neon-Grün, Neon-Rosa, Hellblau.
+  *(Abgelöst 2026-12-14: sechs klassische Textmarkerfarben, s. Antwort 3.)*
   („Neon" = leuchtende, helle Akzentfarben — sollen auf hell wie dunkel
   lesbar bleiben, s. Darkmode-Note.)
 - **Text markieren:** Auswahl einer Farbe, dann Markierung auf ein **ganzes
@@ -52,6 +53,8 @@ Formelzeile** (Formel) und **persistent** (über Seitenlade-Reload hinaus).
    wird eine Formel im Fließtext (`\(…\)`), die in einer markierten
    Wortgruppe liegt, mitgefärbt, und kann eine Markierung dort beginnen oder
    enden?
+9. **Druck** (ergänzt 2026-12-14; stand bisher nur unter „Ansatz-Ideen“ und
+   in P13-7): werden Markierungen mitgedruckt (`print.js::print_page`)?
 
 **Antworten (P13-0, ab 2026-12-14):**
 Grundsatz (Nutzervorgabe 2026-12-14): wo der User mehrere Varianten wählt,
@@ -77,6 +80,72 @@ sich als Gesten nicht stören, sind immer aktiv und brauchen keinen Schalter.
      Wörter skriptweit + Formelverweise). Verworfen: F3 inhaltsgleiche
      Formeln (gleicher TeX-Quelltext) — für Leser nicht vorhersehbar.
    - Technisch: Zeile hinterlegen, nicht in den MathJax-Satz eingreifen.
+3. **Bedienweg: B1 immer, B2 als Schalter.**
+   - B1 Markiermodus: Taste „Markieren“ in der Kopfleiste klappt die Farben
+     auf; solange eine Farbe aktiv ist, markieren Ziehen und Tippen sofort;
+     zweiter Druck oder Esc beendet. Immer aktiv. Nötig, weil Tippen (E2, Z1)
+     sonst beim Lesen markieren und Querverweise überdecken würde.
+   - B2 schwebende Farbleiste bei Auswahl/Tippen außerhalb des Modus →
+     Schalter „Farbleiste bei Auswahl“, **Voreinstellung aus** (stört beim
+     Kopieren, konkurriert auf dem iPad mit der Systemleiste).
+   - **Farben (Nutzervorgabe 2026-12-14, ersetzt die vier Neonfarben oben):
+     sechs Farben, klassische Textmarker** — angenommen das übliche
+     6er-Set Gelb, Orange, Pink, Grün, Blau, Lila; genaue Töne für hell und
+     dunkel in Frage 6.
+4. **Entfernen/Überschreiben: L1, L2, L4, L5, Ü1 — alle immer aktiv.**
+   - L1 Radierer neben den Farben in der Markierleiste (Ziehen/Tippen
+     entfernt); L2 im Modus erneut Tippen auf eine Markierung in der aktiven
+     Farbe hebt sie auf; L4 „Alle löschen“ im Einstellungs-Abschnitt
+     „Markieren“, Bestätigung im Popover (kein Browser-Dialog); L5
+     Rückgängig (Knopf in der Markierleiste + Strg/Cmd+Z) für die letzte
+     Markierung bzw. Löschung.
+   - Ü1 Markieren in anderer Farbe ersetzt die Farbe (wie beim Textmarker).
+   - Verworfen: L3 Menü an der Markierung außerhalb des Modus (belegt das
+     Tippen beim Lesen, widerspricht B1); Ü2 Überschreiben gesperrt.
+5. **Speicherort/Bestand: S1 + S2, V2.**
+   - S1 `localStorage` (Gerät + Browser, kein Server); Menge unkritisch
+     (~150 B je Markierung, ~5 MB reichen für Zehntausende).
+   - S2 Export/Import als Datei (zwei Knöpfe im Abschnitt „Markieren“) —
+     Gerätewechsel und Sicherung vor dem Löschen der Browserdaten.
+   - V2 verwaiste Markierungen (lokaler Anker nach Skript-Aktualisierung
+     nicht mehr gefunden) bleiben gespeichert und werden im Abschnitt
+     „Markieren“ mit Wortlaut gemeldet; kehrt der Text zurück, erscheinen
+     sie wieder.
+   - Verworfen: S3 Abgleich über Konto (bräuchte Server, widerspricht der
+     statischen Seite ohne Build); V1 still verwerfen.
+6. **Farbdarstellung: H1, D1, K2 + K3.**
+   - H1 hell: klassische Textmarkertöne (Gelb, Orange, Pink, Grün, Blau,
+     Lila) als halbdurchsichtige Fläche, Text bleibt dunkel.
+   - D1 dunkel: dieselben Töne dunkler und entsättigt, heller Text bleibt
+     lesbar.
+   - K2 die Töne folgen der vorhandenen Einstellung „Farbpalette“ (Normal /
+     Rot-Grün-Sichtig / Blau-Gelb-Sichtig): unter CVD-Paletten eine dort
+     unterscheidbare Reihe, Name und Reihenfolge in der Markierleiste
+     bleiben. K3 Kürzel je Farbe in der Markierleiste (G, O, P, Gr, B, L).
+   - Verworfen: D2 leuchtende Fläche mit dunklem Text, D3 Unterstrich statt
+     Fläche, auch als Schalter (Geschmack, kein Bedarf); K1 keine Anpassung.
+   - Konkrete Farbwerte je Modus und Palette: Design-System-Arbeit in P13-6
+     (Kontrast prüfen, `## 4` nachziehen).
+7. **Markierbar: M1, M2, M3.**
+   - M1 Fließtext, Listen, Fußnoten; M2 Text in Kästen (Merke, Beispiel,
+     Lernziel, Motivation, …); M3 Bildunterschriften — bei interaktiven
+     Figuren ohne die palettenabhängigen Farbnennungen (Anker ginge beim
+     Umschalten verloren).
+   - Verworfen: M4 Überschriften (Navigation, doppelt in Schiene/TOC); M5
+     SVG-Texte laufender Figuren (kein fester Halt, entspricht der
+     ursprünglichen Empfehlung zu Frage 7); M6 Anhang-A-Entscheidungsbäume
+     und Register (Bedienelemente, Tippen belegt).
+8. **Formeln im Fließtext: I1, I2, I3 — alle immer aktiv.** Eine Formel im
+   Fließtext verhält sich wie ein Wort: I1 in einer markierten Wortgruppe
+   mitgefärbt, I2 eine Markierung darf an ihr beginnen oder enden, I3 ein
+   Tippen markiert sie allein. Bei Reichweite R2 (global) bleiben sie lokal
+   (gleicher Inhalt in TeX nicht verlässlich erkennbar, wie F3). Verworfen:
+   I4 Formeln aussparen.
+9. **Druck: P3, Voreinstellung an.** Schalter „mit Markierungen“ im
+   Druck-Menü „Was drucken?“ über den Umfangsknöpfen; merkt sich die letzte
+   Wahl (`localStorage`). Gedruckt in den hellen Tönen der gewählten Palette,
+   mit `print-color-adjust: exact` (sonst lassen Browser die Flächen weg).
+   Verworfen: P1 immer, P2 nie.
 
 **Ansatz-Ideen (zur Planung, NICHT umgesetzt):**
 - **Modul:** neues ESM `src/marker.js`, side-effect-importiert von `main.js`
@@ -110,26 +179,35 @@ sich als Gesten nicht stören, sind immer aktiv und brauchen keinen Schalter.
   Markierungen mit).
 
 **Sub-Tasks (Aufwand Schätzung — erst nach Klärung verlässlich):**
-- [ ] **P13-0 Klärung** — die 7 offenen Fragen mit Nutzer klären, Ergebnis
-  hier festhalten. *(S)*
-- [ ] **P13-1** `src/marker.js` Grundgerüst: 4 Farben als CSS-Variablen +
+- [x] **P13-0 Klärung** — **erledigt 2026-12-14**: neun Fragen (7 ursprüngliche
+  + Formeln im Fließtext + Druck) mit dem User geklärt, Ergebnis oben unter
+  „Antworten“. *(S)*
+- [ ] **P13-1** `src/marker.js` Grundgerüst: 6 Farben als CSS-Variablen +
   `.marker`-Styling (styles.css/darkmode.css), side-effect-Import in
   `main.js`, Aktivierungsmodus. *(S–M)*
 - [ ] **P13-2** Wort-Lock: delegierter Klick-Listener, Wortgrenzen,
-  `<mark>`-Einhüllung ohne Strukturzerstörung, globale-vs-lokale Semantik
-  (nach P13-0). *(M)*
+  `<mark>`-Einhüllung ohne Strukturzerstörung; Gesten E1/E2, Reichweite
+  R1/R2 mit Füllwortfilter, Formeln im Fließtext wie Wörter (I1–I3);
+  Bereiche M1–M3. *(M)*
 - [ ] **P13-3** Formel-Lock: Gleichungszeilen-Identifikation via
-  `[data-mml-node="mlabeledtr"]`/eq_tag_map, Wrapper ohne MathML-Eingriff. *(M)*
+  `[data-mml-node="mlabeledtr"]`/eq_tag_map, Wrapper ohne MathML-Eingriff;
+  Gesten Z1/Z2, je Zeile gespeichert; F2 Verweise mitfärben. *(M)*
 - [ ] **P13-4** Persistenz: localStorage-Schema, Re-Apply nach Reload +
   nach `reload_mathjax()` (Hook). *(M)*
-- [ ] **P13-5** Auswahl-UI: Palette (Toolbar oder Kontext) +
-  `data-action`-Einbindung, Entfernen/Überschreiben. *(S–M)*
+- [ ] **P13-5** Auswahl-UI: Markiermodus über Kopfleisten-Taste (B1),
+  Markierleiste mit 6 Farben + Kürzeln, Radierer, Rückgängig (L1, L2, L5,
+  Ü1); schwebende Farbleiste (B2) hinter Schalter; `data-action`. *(S–M)*
 - [ ] **P13-6** Darkmode + A11y (Tastatur, Kontrast Neon vs. bg, kein
   Slider-Konflikt). *(S)*
-- [ ] **P13-7** Druckpfad (erhalten/entfernen nach P13-0). *(S)*
+- [ ] **P13-7** Druckpfad: Schalter „mit Markierungen“ im Druck-Menü
+  (Voreinstellung an), `print-color-adjust: exact`. *(S)*
 - [ ] **P13-8** Verifikation: DOM-Harness (Markierungen verändern
   Seitenzahl/Gl.-Nummern NICHT — kein Regression in numbering.js!) +
   Sicht (Stufe 5, Freigabe „JA"). *(M)*
+- [ ] **P13-9** Einstellungs-Abschnitt „Markieren“ im Popover `#settings`
+  (angelegt 2026-12-14 aus P13-0): Schalter „Reichweite“ (lokal/global),
+  „Farbleiste bei Auswahl“ (aus), „Alle löschen“ mit Bestätigung im
+  Popover, Export/Import als Datei, Liste verwaister Markierungen. *(M)*
 
 ### P13-N — Notizbuch (begleitend zur Markierfunktion)
 
