@@ -253,6 +253,88 @@ bewusst noch roh — Ausarbeitung folgt später (Klärung mit Nutzer).
 8. **Skalierbarkeit:** delegierter Aufbau wie P13 (keine per-Eintrag-
    Listener); Notizbuch erst beim Öffnen aus localStorage rendern.
 
+**Antworten (P13-N0, ab 2026-12-14; Kürzel mit N, Grundsatz wie P13-0:
+mehrere gewählte Varianten werden einstellbar):**
+1. **Übertrag und Kopplung: NA1 + NA3 als Schalter, NK1.**
+   - NA1 jede Markierung erscheint automatisch als Eintrag; das Notizbuch ist
+     die Sammelansicht aller Markierungen (gruppiert nach Abschnitt und
+     Farbe). NA3 Schalter „Ins Notizbuch: alle Farben / ausgewählte Farben“,
+     **Voreinstellung alle** — Farben bekommen auf Wunsch eine Bedeutung.
+   - NK1 verknüpft: der Eintrag folgt der Markierung (Farbe ändern ändert
+     ihn); wird die Markierung gelöscht, verschwindet der Eintrag, außer er
+     trägt eine eigene Notiz — dann bleibt er mit Hinweis stehen.
+   - Folge für P13-4/S2: eine Quelle der Wahrheit — die Markierung wird
+     einmal gespeichert, das Notizbuch ergänzt nur Notizen.
+   - Verworfen: NA2 Übertrag von Hand (NA3 leistet die Auswahl über die
+     Farbe); NK2 unabhängige Kopie (läuft nach Korrekturen auseinander); NK3
+     Verschieben (Markierung ginge im Text verloren).
+2. **Eigene Notizen: NF1, NF2, NF3, NT1 + NT2 — alle immer aktiv.**
+   - NF1 Notiz an einer Markierung; NF2 Randnotiz an einer Stelle ohne
+     Markierung (Absatz, Formel, Abbildung) — im Text ein kleines Symbol am
+     Rand, im Notizbuch ein Eintrag; NF3 freie Notiz ohne Ort (Lernplan,
+     Frage an die Übung).
+   - NT1 reiner Text, NT2 Formeln zwischen `$…$`, gesetzt mit MathJax.
+   - Verworfen (vorerst): NT3 Markdown-Auszeichnung — eigene Darstellungs-
+     und Druckfragen, kleiner Nutzen, später nachrüstbar.
+3. **Eintrag und Sprung: NE1, NE3, NS1, NS2 immer; NE2 als Schalter.**
+   - NE1 Zitat (Wortlaut bzw. Formelzeile wie im Skript gesetzt, in der
+     Markierungsfarbe); NE3 Ort (Abschnittsnummer + Titel).
+   - NE2 Satz um die Markierung grau dazu → Schalter „Satz um die
+     Markierung zeigen“, **Voreinstellung an**.
+   - NS1 Tippen springt zur Stelle (Weg der Querverweise, `scrollToAnchor`),
+     die Stelle leuchtet kurz auf; NS2 Knopf „Zurück zum Notizbuch“ an
+     denselben Eintrag.
+   - NE4 Datum wird gespeichert (Sortierung), aber nicht angezeigt.
+4. **Ort: NO1 + NO3 — beide immer aktiv.**
+   - NO1 Vollbild-Ansicht wie das Inhaltsverzeichnis, Taste „Notizbuch“ in
+     der Kopfleiste, mit Suchfeld (Überblick, Lernen aus dem Notizbuch).
+   - NO3 Notizen zu Markierungen (NF1) und Randnotizen (NF2) als Karten in
+     der rechten Marginalienspalte neben ihrer Stelle, wie `.anmerkung`;
+     unter 1024 px ein Symbol im Text, Tippen öffnet die Notiz.
+   - Verworfen: NO2 Gruppe in der Schiene (doppelt zu NO3, verlängert die
+     Schiene, vgl. P24); NO4 eigene Seitenleiste (Umbau der Breiten-Modi,
+     konkurriert mit der Marginalienspalte).
+5. **Bearbeiten und Ordnen: NB1, NB2; NR1/NR2/NR3 als Umschalter; NR4, NR6.**
+   - NB1 Notiz direkt im Eintrag bearbeiten (Speichern beim Verlassen);
+     NB2 Eintrag löschen — aus einer Markierung löscht er die Markierung mit
+     (NK1), bei reinen Notizen nur die Notiz; Rückgängig wie L5.
+   - Umschalter oben in der Ansicht „Ordnen nach: Ort / Farbe / Datum“
+     (NR1/NR2/NR3), **Voreinstellung Ort**, letzte Wahl gemerkt; freie
+     Notizen (NF3) als eigene Gruppe ganz oben.
+   - NR4 Farbfilter (Farbknöpfe), NR6 Volltextsuche in Zitaten und Notizen
+     (Suchfeld aus NO1) — immer aktiv.
+   - Verworfen: NB3 Handordnung freier Notizen (kollidiert mit den drei
+     Ordnungen); NR5 Kapitelfilter (Ordnung nach Ort mit aufklappbaren
+     Kapiteln leistet dasselbe).
+6. **Export und Druck: NX1 immer, NX2 als Schalter, NX3 als Knopf.**
+   - Die Sicherungsdatei aus S2 enthält die Notizen ohnehin (NK1).
+   - NX1 neuer Umfang „Notizbuch“ im Druck-Menü: druckt die Ansicht in der
+     aktuellen Ordnung und mit dem aktuellen Filter (PDF über „Als PDF
+     sichern“).
+   - NX2 Schalter „mit Notizen“ im Druck-Menü, **Voreinstellung an**:
+     Randnotizen und Notizen zu Markierungen als kleine Kästen unter ihrer
+     Stelle (wie `.anmerkung` im Druck, `restoreMarginalia()`).
+   - NX3 Knopf „Als Markdown exportieren“ in der Notizbuch-Ansicht:
+     Lernzettel mit Abschnittsüberschriften, Zitaten, Notizen, Formeln in TeX.
+   - Verworfen: NX4 Notizbuch als Anhang an den Skriptdruck (NX1 leistet
+     dasselbe als eigenen Druck).
+7. **Speicher und Schutz vor Verlust: NP1, NP3, NP5 immer; NP4 als Schalter.**
+   - NP1 Markierungen und Notizen unter **einem** `localStorage`-Schlüssel
+     mit Versionsnummer (Formatänderungen migrierbar).
+   - NP3 Hinweis ab 80 % Belegung mit Verweis auf den Export.
+   - NP5 `navigator.storage.persist()` anfordern (Chrome/Firefox halten sich
+     daran, Safari nur eingeschränkt).
+   - NP4 Schalter „An Sicherung erinnern“, **Voreinstellung an**: dezenter
+     Hinweis mit Export-Knopf nach 30 Tagen oder 50 neuen Einträgen seit der
+     letzten Sicherung — fängt Safaris Löschung nach sieben Tagen ohne
+     Besuch ab (Semesterferien).
+   - Verworfen: NP2 IndexedDB (Platz reicht, `localStorage` bleibt einfacher).
+8. **Skalierbarkeit: ohne Rückfrage festgelegt** (technische Vorgabe aus dem
+   hard constraint der Wurzel-`CLAUDE.md`, keine Geschmacksfrage): ein
+   delegierter Listener statt einem je Eintrag; die Notizbuch-Ansicht wird
+   erst beim Öffnen aus dem Speicher aufgebaut; Marginalien-Karten (NO3) nur
+   für die aktive Seite.
+
 **Ansatz-Ideen (zur späteren Planung, NICHT umgesetzt):**
 - **Modul:** neues ESM `src/notizbuch.js`, side-effect-importiert von
   `main.js`; nutzt dieselben `data-action`-Binder wie P13 (z. B.
@@ -268,18 +350,22 @@ bewusst noch roh — Ausarbeitung folgt später (Klärung mit Nutzer).
   (wie alle Toolbar-Controls, s. CLAUDE.md); Tastatur bedienbar.
 
 **Sub-Tasks (Aufwand Schätzung — erst nach Klärung verlässlich):**
-- [ ] **P13-N0 Ausarbeitung & Klärung** — die 8 offenen Fragen mit Nutzer
-  klären, Konzept verfestigen, Ergebnis hier festhalten. *(M)*
-- [ ] **P13-N1** `src/notizbuch.js` Grundgerüst + Ansicht (Vollbild wie
-  TOC) + `data-action`-Einbindung + Toolbar-Taste. *(M)*
-- [ ] **P13-N2** Übertrag Markierung → Notizbuch (Eintrag mit Kontext/
-  Quell-Verweis; Semantik nach P13-N0). *(M)*
-- [ ] **P13-N3** Freie Notizen (falls nach P13-N0 gewünscht): Eingabe-
-  Form, Speicherung. *(S–M)*
-- [ ] **P13-N4** Eintrags-Aktionen: zur Quelle springen, bearbeiten,
-  löschen, sortieren/filtern (nach Farbe/Section). *(M)*
-- [ ] **P13-N5** Persistenz + Export (Markdown/Text/PDF); Druckpfad-
-  Erweiterung. *(M)*
+- [x] **P13-N0 Ausarbeitung & Klärung** — **erledigt 2026-12-14**: acht Fragen
+  geklärt (sieben mit dem User, Frage 8 technisch festgelegt), Ergebnis oben
+  unter „Antworten (P13-N0 …)“. *(M)*
+- [ ] **P13-N1** `src/notizbuch.js` Grundgerüst + Vollbild-Ansicht wie TOC
+  (NO1) mit Suchfeld + `data-action`-Einbindung + Taste „Notizbuch“. *(M)*
+- [ ] **P13-N2** Einträge aus Markierungen: automatisch (NA1), Farbauswahl
+  (NA3), verknüpft (NK1); Eintrag mit Zitat, Ort, Satz um die Markierung
+  (NE1–NE3), Sprung + Rückweg (NS1, NS2). *(M)*
+- [ ] **P13-N3** Notizen: an Markierungen (NF1), Randnotizen mit Symbol
+  (NF2), freie Notizen (NF3); Text + Formeln `$…$` (NT1, NT2); Karten in der
+  Marginalienspalte bzw. Symbol unter 1024 px (NO3). *(M)*
+- [ ] **P13-N4** Bearbeiten/Löschen mit Rückgängig (NB1, NB2); Ordnen nach
+  Ort/Farbe/Datum (NR1–NR3), Farbfilter (NR4), Volltextsuche (NR6). *(M)*
+- [ ] **P13-N5** Persistenz (NP1, NP3, NP5, Sicherungserinnerung NP4) +
+  Markdown-Export (NX3); Druck: Umfang „Notizbuch“ (NX1), Schalter „mit
+  Notizen“ (NX2). *(M)*
 - [ ] **P13-N6** Verifikation: DOM-Harness + Sicht (Stufe 5, Freigabe
   „JA"). *(M)*
 
