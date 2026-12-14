@@ -66,7 +66,11 @@ die Bewegung ohnehin in der Nähe endet.
   `.aspekt-figur:not(.aspekt-im-overlay)` mit `scroll-snap-align: start` und
   `scroll-margin-top: calc(var(--kopf-h, 64px) + var(--anker-luft, 12px))`.
   Die Fallbacks greifen nur, falls JS (noch) nicht lief.
-- [ ] **P27-3 Gegenmessung** *(S)* — **teilweise**: gemessen im Browser
+- [x] **P27-3 Gegenmessung** *(S)* — **erledigt 2026-12-14**: `sprung_ziele.mjs`
+  auf v1.68.7 mit Snap und `html.anker-sprung`: **515/515 Sprünge** auf 146
+  Seiten (Schiene + Querverweise) in Toleranz 0..40 px, Selbsttest greift
+  (Exit 0; mehr Sprünge als die 451 vom September, weil Kapitel dazukamen).
+  Davor gemessen im Browser
   (1400×900, Abb. 1.10), Abstand der Figur-Oberkante zur Leistenunterkante nach
   dem Scrollen:
 
@@ -103,7 +107,7 @@ die Bewegung ohnehin in der Nähe endet.
   nicht passiert:** die Figur hält niemanden fest. Beim üblichen Lesefenster
   (1400×900) tritt der Fall nicht auf, die höchste Figur misst dort 812 px.
 
-  **Offen:** `sprung_ziele.mjs` (läuft).
+  ~~**Offen:** `sprung_ziele.mjs` (läuft).~~ Gelaufen 2026-12-14, s. oben.
 
   **Befund 2026-10-20 (beim Stichwortverzeichnis, P12-D3):** das Einrasten
   fing auch **Sprünge** ein. Ein Verweis, dessen Ziel bis ~400 px neben einer
@@ -123,3 +127,8 @@ die Bewegung ohnehin in der Nähe endet.
   und danach nicht neu misst, sieht „nicht eingerastet", wo in Wahrheit die
   Seite unter der Figur gewachsen ist. Erst Ruhe abwarten (~2,5 s), dann messen
   — dieselbe Lehre steht schon im Kopf von `sprung_ziele.mjs`.
+- [ ] **P27-4 Reduzierte Bewegung entscheiden** *(S)* — angelegt 2026-12-14 aus
+  Haken 5 oben, der nie als Sub-Task stand: bei
+  `prefers-reduced-motion: reduce` rastet die Figur heute ebenfalls ein
+  (`styles.css`, P27-Block, keine Ausnahme). Entscheidung des Autors: so lassen
+  (Snap ist kein Effekt) oder dort `scroll-snap-type: none`. Wartet auf den User.
