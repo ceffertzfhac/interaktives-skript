@@ -19,6 +19,14 @@ Mehrere Reviews pro Tag ergeben mehrere Einträge. Jeder Eintrag bleibt
 bei wenigen Zeilen.
 -->
 
+## 2026-12-14 – P13 Textmarker: Klärung, Grundgerüst, Markieren, Speichern
+- Ziel: P13 (Textmarker und Notizbuch) klären und die ersten Sub-Tasks umsetzen.
+- Erledigt: P13-0 und P13-N0 mit dem User geklärt, Varianten einstellbar (`ee8ec63`, `a104893`, `4fd6383`); P13-1 Markiermodus, sechs Farben, v1.69.0 (`d01546e`); P13-2 Wörter und Inline-Formeln lokal/global, v1.70.0 (`8148bf9`); P13-4 Speicherung, v1.71.0 (`7f5e09a`); P25-7/P25-8 angelegt, P25-8 Suchtreffer Teal, v1.70.1 (`2ad234d`, `303c436`); README (`fff7b97`); Design-System `148362d`, `872c32b`; Vault-Notizen „Markierfunktion wie ein Textmarker“, „Notizbuch als Sammelansicht der Markierungen“.
+- Offen/Probleme: Touch/iPad ungeprüft (P13-8); Markierleiste verdeckt bei 1000 px Text (P13-5); Dunkel-Gelb/-Orange trüb (P13-6); Druck-Tab stellt keine Markierungen her (P13-7); `sprung_ziele.mjs` braucht auf diesem Mac `CHROMIUM_PATH`; 9 + 2 Commits nicht gepusht.
+- Nächster Schritt: P13-3 (Formelzeilen markieren).
+- Regelprüfung: Verletzt G5 — dreimal „Womit soll es in P13 … weitergehen?“ ohne Projekt und ohne abgeschlossenen Sub-Task (nach P13-N0, P13-1, P13-2) → nach Freigabe nachgeschärft (claude-skills `93cbf39`). Eingehalten: G1–G4, G6; Nur WIP; kleinschrittig; Push nur nach Freigabe (P27-Stand, Pages-Lauf nicht ausgelöst, live geprüft); Versionierung 1.69.0–1.71.0; README/Drift 7/7; keine Druckabweichung; Backlog je Commit, Datumsfelder; Vault genannt; Design-System nachgezogen, Kollisionen als P25-7/8; kein Item abgeschlossen außer P27 (Review-Frage gestellt).
+- Stand: fff7b97
+
 ## 2026-12-14 – P27 abgeschlossen
 - Ziel: P27-3 (Gegenmessung Scroll-Snap) nachholen und P27 schließen.
 - Erledigt: P27-3 `sprung_ziele.mjs` auf v1.68.7: 515/515 Sprünge auf 146 Seiten in Toleranz (`f07716d`); Haken 5 als P27-4 angelegt und nach Entscheidung des Users „so lassen“ erledigt, P27 4/0 erledigt (`1eab299`); Vault-Notiz „Figuren rasten an, auch bei reduzierter Bewegung“.
