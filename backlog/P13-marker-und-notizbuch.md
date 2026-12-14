@@ -182,9 +182,18 @@ sich als Gesten nicht stören, sind immer aktiv und brauchen keinen Schalter.
 - [x] **P13-0 Klärung** — **erledigt 2026-12-14**: neun Fragen (7 ursprüngliche
   + Formeln im Fließtext + Druck) mit dem User geklärt, Ergebnis oben unter
   „Antworten“. *(S)*
-- [ ] **P13-1** `src/marker.js` Grundgerüst: 6 Farben als CSS-Variablen +
-  `.marker`-Styling (styles.css/darkmode.css), side-effect-Import in
-  `main.js`, Aktivierungsmodus. *(S–M)*
+- [x] **P13-1** `src/marker.js` Grundgerüst: 6 Farben als CSS-Variablen +
+  `.marker`-Styling, Import in `main.js`, Aktivierungsmodus. *(S–M)* —
+  **erledigt 2026-12-14 (v1.69.0):** `src/marker.js` (Farbliste `FARBEN`
+  als einzige Quelle, Modus über `<html data-markier>`, zuletzt gewählte
+  Farbe in `skript_marker_farbe`, der Modus selbst nicht) und
+  `src/marker.css` (Token `--marker-<farbe>` hell/dunkel, `.marker`,
+  Markierleiste) statt Regeln in `styles.css`/`darkmode.css` — eine Datei,
+  über `[data-darkmode="1"]` umgeschaltet. Taste „Markieren“ in der
+  Kopfleiste, Markierleiste mit Kürzeln (K3) und ×, Esc beendet. Kontrast
+  Text/Fläche hell 9,4–14,9, dunkel 6,8–8,1 (im Kopf von `marker.css`).
+  Headless geprüft: an/aus, Farbwahl, Esc, Reload (Farbe gemerkt, Modus
+  aus), keine Konsolenfehler; Sicht hell/dunkel mit allen sechs Farben.
 - [ ] **P13-2** Wort-Lock: delegierter Klick-Listener, Wortgrenzen,
   `<mark>`-Einhüllung ohne Strukturzerstörung; Gesten E1/E2, Reichweite
   R1/R2 mit Füllwortfilter, Formeln im Fließtext wie Wörter (I1–I3);
@@ -197,8 +206,14 @@ sich als Gesten nicht stören, sind immer aktiv und brauchen keinen Schalter.
 - [ ] **P13-5** Auswahl-UI: Markiermodus über Kopfleisten-Taste (B1),
   Markierleiste mit 6 Farben + Kürzeln, Radierer, Rückgängig (L1, L2, L5,
   Ü1); schwebende Farbleiste (B2) hinter Schalter; `data-action`. *(S–M)*
+  Befund aus P13-1: bei 1000 px Fensterbreite verdeckt die Markierleiste
+  (rechts unter der Kopfleiste) das rechte Ende der obersten Textzeile —
+  Lage prüfen (z. B. unten mittig, schmaler, verschiebbar).
 - [ ] **P13-6** Darkmode + A11y (Tastatur, Kontrast Neon vs. bg, kein
   Slider-Konflikt). *(S)*
+  Befund aus P13-1: im Dunkelmodus wirken Gelb (`#4f480a`) und Orange
+  (`#653a0c`) trüb und liegen nah beieinander — Töne nachschärfen, zusammen
+  mit den Reihen je Farbpalette (K2).
 - [ ] **P13-7** Druckpfad: Schalter „mit Markierungen“ im Druck-Menü
   (Voreinstellung an), `print-color-adjust: exact`. *(S)*
 - [ ] **P13-8** Verifikation: DOM-Harness (Markierungen verändern

@@ -48,6 +48,8 @@
              data-palette="deuter|tritan" × data-darkmode="0|1". Normal = kein
              Override (Quellen-Palette bzw. darkmode.css). S. aspekt_paletten.css. -->
         <link rel="stylesheet" href="src/figures/aspekt_paletten.css">
+        <!-- Textmarker (BACKLOG P13): Farben, Markierungen, Markierleiste -->
+        <link rel="stylesheet" href="src/marker.css">
 
         <!-- qrjs2 (QR-Codes im Druckpfad, global window.QRCode) liegt LOKAL unter
              src/vendor/ statt am CDN: der frueher gepinnte integrity-Hash passte
@@ -168,7 +170,7 @@
                  alt="Lehr- und Forschungsgebiet Physik, Fachbereich 8">
             <div id="header_brand">
                 <span id="header_eyebrow">FH Aachen · FB 8 · Physik</span>
-                <span id="span_title">Interaktives <br class="title-narrow-br">Skript <span id="header_version">v1.68.7</span><!-- Deutlich sichtbarer Hinweis, dass Umsetzung UND Inhalte Prototyp sind
+                <span id="span_title">Interaktives <br class="title-narrow-br">Skript <span id="header_version">v1.69.0</span><!-- Deutlich sichtbarer Hinweis, dass Umsetzung UND Inhalte Prototyp sind
                      (Nutzervorgabe). Details im Kontakt-Kasten und in DISCLAIMER.md. --><span id="header_prototyp" title="Prototyp: Umsetzung und Inhalte sind vorlaeufig und ungeprueft">Prototyp</span></span>
                 <span id="header_author">Prof. Dr. rer. nat. C. Effertz</span>
             </div>
@@ -218,6 +220,11 @@
                 <div id="toolbar">
                     <button type="button" class="icon_button" data-action="suche" aria-label="Suchen" data-tip="Suchen" data-tip-desc="Durchsucht das ganze Skript (Strg+K)">
                         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+                    </button>
+                    <!-- Markiermodus (P13, Antwort 3 B1): klappt die Markierleiste
+                         auf (src/marker.js baut sie); Symbol: Textmarker. -->
+                    <button type="button" class="icon_button" data-action="markiermodus" aria-label="Markieren" aria-pressed="false" data-tip="Markieren" data-tip-desc="Textmarker in sechs Farben ein- und ausschalten (Esc beendet)">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
                     </button>
                     <button type="button" class="icon_button" data-action="toggle_print_menu" aria-label="Drucken" data-tip="Drucken" data-tip-desc="Wählt den Umfang: Alles, Themenkomplex, Kapitel oder Abschnitt">
                         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 8V3h10v5M7 18H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 15h10v6H7z"/></svg>

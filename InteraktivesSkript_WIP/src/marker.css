@@ -1,0 +1,126 @@
+/* marker.css — Textmarker (BACKLOG P13), Grundgerüst P13-1.
+   Zu src/marker.js. Eine Datei für Farben, Markierungen und Markierleiste,
+   damit der Marker als Ganzes an- und abklemmbar bleibt.
+
+   ── Farben (Antwort 6: H1 hell, D1 dunkel) ─────────────────────────────────
+   Sechs klassische Textmarkertöne. Hell: kräftige, helle Flächen wie Stabilo
+   auf Papier, der Text bleibt dunkel. Dunkel: dieselben Farbtöne abgedunkelt
+   und entsättigt, damit der helle Text (#ddd) lesbar bleibt.
+
+   Kontrast Text/Fläche (WCAG, gerechnet 2026-12-14):
+     hell  (Text #181b21): gelb 14.9 · orange 10.8 · pink 9.4 · grün 12.9 · blau 11.2 · lila 9.8
+     dunkel (Text #ddd):   gelb 6.8 · orange 7.1 · pink 8.1 · grün 6.8 · blau 8.1 · lila 7.9
+
+   Noch offen (P13-6): eigene Reihen je Farbpalette (data-palette deuter/tritan,
+   Antwort 6, K2) — bis dahin gelten diese Werte für alle Paletten; die
+   Kürzel in der Leiste (K3) tragen die Unterscheidung schon jetzt. */
+:root {
+  --marker-gelb:   #fff176;
+  --marker-orange: #ffc266;
+  --marker-pink:   #ffa3cf;
+  --marker-gruen:  #a6f28a;
+  --marker-blau:   #9ad8ff;
+  --marker-lila:   #d2b6ff;
+}
+:root[data-darkmode="1"] {
+  --marker-gelb:   #4f480a;
+  --marker-orange: #653a0c;
+  --marker-pink:   #6b1f47;
+  --marker-gruen:  #1f5222;
+  --marker-blau:   #123f63;
+  --marker-lila:   #45307a;
+}
+
+/* ── Markierung im Text ──────────────────────────────────────────────────────
+   Gesetzt wird sie ab P13-2/P13-3; die Regel steht schon hier, damit eine
+   Farbe genau eine Stelle hat. clone: über Zeilenumbrüche hinweg bekommt
+   jede Zeile ihre eigenen Ecken, wie ein abgesetzter Marker-Strich. */
+.marker {
+  color: inherit;
+  border-radius: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.marker[data-farbe="gelb"]   { background-color: var(--marker-gelb); }
+.marker[data-farbe="orange"] { background-color: var(--marker-orange); }
+.marker[data-farbe="pink"]   { background-color: var(--marker-pink); }
+.marker[data-farbe="gruen"]  { background-color: var(--marker-gruen); }
+.marker[data-farbe="blau"]   { background-color: var(--marker-blau); }
+.marker[data-farbe="lila"]   { background-color: var(--marker-lila); }
+
+/* ── Markierleiste (Antwort 3, B1) ───────────────────────────────────────────
+   Erscheint, solange der Modus an ist, rechts unter der Kopfleiste — an der
+   Stelle, an der auch die Popover aufgehen, aber OHNE Backdrop: man liest und
+   markiert weiter, die Leiste bleibt stehen. --kopf-h setzt core.js. */
+#markierleiste {
+  position: fixed;
+  top: calc(var(--kopf-h, 64px) + 8px);
+  right: 12px;
+  z-index: 39;                    /* unter den Popovern (40/41) */
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 6px 24px rgba(0,0,0,.18);
+  font-family: var(--font-ui);
+}
+#markierleiste[hidden] { display: none; }
+
+.marker_farbe {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--border-2);
+  border-radius: 50%;
+  color: var(--ink);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.marker_farbe[data-arg="gelb"]   { background-color: var(--marker-gelb); }
+.marker_farbe[data-arg="orange"] { background-color: var(--marker-orange); }
+.marker_farbe[data-arg="pink"]   { background-color: var(--marker-pink); }
+.marker_farbe[data-arg="gruen"]  { background-color: var(--marker-gruen); }
+.marker_farbe[data-arg="blau"]   { background-color: var(--marker-blau); }
+.marker_farbe[data-arg="lila"]   { background-color: var(--marker-lila); }
+/* Aktive Farbe: Ring in Akzentfarbe mit Abstand, damit er sich auch von
+   hellem Gelb und dunklem Lila absetzt. */
+.marker_farbe[aria-pressed="true"] {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+.marker_farbe:focus-visible,
+.marker_ende:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+.marker_ende {
+  width: 30px;
+  height: 30px;
+  margin-left: 2px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.marker_ende:hover { background: var(--surface-3); color: var(--ink); }
+
+/* Kopfleisten-Taste im Modus: wie gedrückt. */
+.icon_button.active[data-action="markiermodus"] {
+  background-color: var(--teal-tint-2);
+  border-color: var(--teal);
+  color: var(--ink);
+}
+
+@media print {
+  #markierleiste { display: none !important; }
+}

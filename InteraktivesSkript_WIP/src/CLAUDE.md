@@ -70,6 +70,9 @@ footnotes.js   Fußnoten als aufklappbare Info-Marker: aus <span class="fussnote
                unter dem Absatz aufklappt. Umwandlung im JS statt im Kapitel-Markup,
                damit sie für jedes künftige Kapitel automatisch gilt (O(1)). Reihenfolge
                in main.js: nach loadChapters()/paginate(), damit die Absätze stehen.
+marker.js      Textmarker (BACKLOG P13): FARBEN (einzige Liste), Markiermodus
+               (<html data-markier="<farbe>">, Esc beendet), Markierleiste an <body>;
+               Farbwerte und Leistenoptik in marker.css. Markieren selbst ab P13-2
 figures/       s. figures/CLAUDE.md
 styles.css     Stile; darkmode.css wird geladen, aber `disabled`, und zur Laufzeit
 darkmode.css   umgeschaltet (toggle_darkmode über den <link id="darkmode_stylesheet">)
