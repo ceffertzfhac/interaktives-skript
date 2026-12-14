@@ -19,6 +19,14 @@ Mehrere Reviews pro Tag ergeben mehrere Einträge. Jeder Eintrag bleibt
 bei wenigen Zeilen.
 -->
 
+## 2026-12-14 – P27 abgeschlossen
+- Ziel: P27-3 (Gegenmessung Scroll-Snap) nachholen und P27 schließen.
+- Erledigt: P27-3 `sprung_ziele.mjs` auf v1.68.7: 515/515 Sprünge auf 146 Seiten in Toleranz (`f07716d`); Haken 5 als P27-4 angelegt und nach Entscheidung des Users „so lassen“ erledigt, P27 4/0 erledigt (`1eab299`); Vault-Notiz „Figuren rasten an, auch bei reduzierter Bewegung“.
+- Offen/Probleme: P21-16 PDF-Neubau nur mit TeX Live 2023 (VM); `sprung_ziele.mjs` lief auf diesem Mac nur mit `CHROMIUM_PATH` auf das installierte Chrome.
+- Nächster Schritt: P13-0 (Klärung der sieben offenen Fragen zu Marker und Notizbuch), das nächste nicht blockierte Item im Index nach P29.
+- Regelprüfung: alle eingehalten (G1–G6; Nur WIP, WIP-Code unverändert, daher keine Versionsstufe; kleinschrittig, P27-4 als Sub-Task desselben Items im Commit von P27-3; kein Push; README/Drift 7/7; keine Druckabweichung; Backlog und Index im selben Commit, Datumsfelder gesetzt; Vault-Notiz geschrieben und genannt; Design-System: keine Gestaltungsänderung; Review-Frage nach P27 gestellt).
+- Stand: 1eab299
+
 ## 2026-12-09 – P28 abgeschlossen
 - Ziel: P28-5 (Design-System `## 4`, Formelsatz in Diagrammen) nachtragen und damit P28 schließen.
 - Erledigt: Design-System Abschnitt „Nachtrag 2026-09-27: Formelsatz in Diagrammen“ (Design-System `9d9e01c`, Schriftangaben am WIP-Code geprüft); P28 erledigt 6/0, Sim-Repo-Teil als I18 an `Projects_InteraktiveSimulation` übergeben (`3c014db`); Vault-Notiz „Formelsatz in Diagrammen per MathJax“.
