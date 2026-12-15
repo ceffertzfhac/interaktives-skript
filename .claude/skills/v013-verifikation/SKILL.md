@@ -242,6 +242,25 @@ Fällig nach jeder Änderung an `core.js::typeset_*`, `chapters.js::typesetAfter
 der MathJax-Konfiguration in `index.html` oder am Seitenwechsel (`pages.js`).
 Selbsttest (Exit-Code 2), **Exit-Code 1** bei jedem Befund.
 
+## Stufe 4f — Textmarker verändert nichts (echter Browser)
+
+```bash
+node .claude/skills/v013-verifikation/scripts/marker_harness.mjs            # jede 5. Seite, ~1 min
+node .claude/skills/v013-verifikation/scripts/marker_harness.mjs --jede=1   # jede Seite
+```
+
+Der Textmarker (BACKLOG P13) greift in gesetzte Seiten ein — `<mark>` um Text
+und Inline-Formeln, `<rect>` in Formel-SVGs, Attribute an Formelverweisen —,
+und `numbering.js` liest Nummern aus genau diesem DOM. Das Skript setzt alle
+Seiten, liest Seitenliste, Gleichungs-, Abbildungs- und Kastennummern,
+Verweistexte, Formelzahl und rohen TeX, markiert dann Wörter und Formelzeilen
+(dazu ein Wort global und eine Formelzeile mit Verweisen), liest erneut, lädt
+neu und liest ein drittes Mal. Alle drei Stände müssen gleich sein, und nach
+dem Neuladen muss jede Markierung wieder dastehen. Fällig nach jeder Änderung
+an `src/marker*.js`, `numbering.js` oder am Seitensatz. **Exit-Code 1** bei
+jedem Befund, 2 bei kaputter Messung. Erstlauf 2026-12-15: 146 Seiten,
+947 Gleichungsnummern, 226 Verweise, 5502 Formeln, 233 Markiervorgänge — gleich.
+
 ## Stufe 5 — Nur im Browser
 
 Diese Punkte kann **kein** Harness abdecken; sie müssen von einem Menschen

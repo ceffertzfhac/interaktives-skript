@@ -346,9 +346,13 @@ sich als Gesten nicht stören, sind immer aktiv und brauchen keinen Schalter.
     des Modus unverändert; mit Finger keine Systemauswahl/kein Kontextmenü
     (`pointer: coarse`). Maus-Wege unverändert (Tests aus P13-3/P13-5
     wiederholt).
-  - [ ] **P13-8b** DOM-Harness → steht als
-    `.claude/skills/v013-verifikation/scripts/marker_harness.mjs` (eigener
-    Commit).
+  - [x] **P13-8b** DOM-Harness:
+    `.claude/skills/v013-verifikation/scripts/marker_harness.mjs` (Stufe 4f
+    des Skills `v013-verifikation`). Lauf `--jede=1` am 2026-12-15 auf
+    v2.2.1: 136 Wort- und 97 Formelzeilen-Markierungen, ein gefärbter
+    Verweis; 146 Seiten, 947 Gleichungsnummern, 226 Verweise, 5502 Formeln,
+    Abbildungs- und Kastennummern mit Markierungen und nach dem Neuladen
+    unverändert, kein roher TeX, alle Markierungen hergestellt.
   - [ ] **P13-8c** Sicht am echten iPad und am Desktop durch den User,
     Freigabe „JA“ (Stufe 5): Markieren per Finger und Stift, Leiste unten,
     Farbleiste bei Auswahl gegen die Systemleiste von iPadOS, Druck.
