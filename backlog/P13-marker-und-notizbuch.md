@@ -336,11 +336,28 @@ sich als Gesten nicht stören, sind immer aktiv und brauchen keinen Schalter.
 - [ ] **P13-8** Verifikation: DOM-Harness (Markierungen verändern
   Seitenzahl/Gl.-Nummern NICHT — kein Regression in numbering.js!) +
   Sicht (Stufe 5, Freigabe „JA"). *(M)*
-- [ ] **P13-9** Einstellungs-Abschnitt „Markieren“ im Popover `#settings`
+- [x] **P13-9** Einstellungs-Abschnitt „Markieren“ im Popover `#settings`
   (angelegt 2026-12-14 aus P13-0): Schalter „Reichweite“ (lokal/global —
   **steht seit P13-2**, v1.70.0),
   „Farbleiste bei Auswahl“ (aus; **steht seit P13-5**, v1.73.0), „Alle löschen“ mit Bestätigung im
-  Popover, Export/Import als Datei, Liste verwaister Markierungen. *(M)*
+  Popover, Export/Import als Datei, Liste verwaister Markierungen. *(M)* —
+  **erledigt 2026-12-15 (v2.2.0):** Bedienung in `src/marker_einstellungen.js`
+  (`data-action="marker_einstellung"` + `data-arg`), Daten in
+  `marker_speicher.js` (`alle_loeschen`, `export_daten`, `importiere`,
+  `entferne_markierung`; jede Änderung als neuer Stand über den Verlauf,
+  also rückgängig; neues Event `markerstand`). Export als
+  `markierungen-interaktives-skript-<Datum>.json` (Speicherformat +
+  `exportiert`). Import **führt zusammen** (gleiche Id: Datei gewinnt;
+  globale Regel mit gleichem Text ersetzt), prüft Version, Farbe und
+  Pflichtfelder; eine unlesbare Datei ändert nichts und wird gemeldet.
+  „Alle Markierungen löschen …“ fragt im Popover mit Anzahl nach (Fokus auf
+  „Löschen“), Meldung mit Hinweis auf Rückgängig. „Nicht mehr gefunden“
+  listet verwaiste Wort- und Formelmarkierungen mit Wortlaut bzw. TeX,
+  Seitentitel, Farbstrich und „Entfernen“; geprüft wird beim Besuch der
+  Seite. Headless geprüft: Export (2 Wörter + 1 Formelzeile), Abbrechen,
+  Löschen, Strg+Z, Import nach Löschen, kaputte Datei, zwei verwaiste
+  Einträge nach Neuladen gelistet, einer entfernt und aus dem Speicher
+  verschwunden, keine Konsolenfehler.
 
 ### P13-N — Notizbuch (begleitend zur Markierfunktion)
 

@@ -25,6 +25,7 @@ import { init_marker_wort } from './marker_wort.js';
 import { init_marker_formel } from './marker_formel.js';
 import { init_marker_speicher, rueckgaengig } from './marker_speicher.js';
 import { init_marker_auswahl, markiere_auswahl } from './marker_auswahl.js';
+import { init_marker_einstellungen, marker_einstellung } from './marker_einstellungen.js';
 import { toggle_aspekt, close_aspekt_overlay, toggle_analyse, toggle_panel_left, buildKreisbahnFig, apply_farbwoerter } from './figures/aspekt_kreisbahn.js';
 import { buildWegZeitFig } from './figures/aspekt_weg_zeit.js';
 import { buildWinkelZeitFig } from './figures/aspekt_winkel_zeit.js';
@@ -378,6 +379,7 @@ function dispatch_click(e) {
         case "marker_reichweite": set_marker_reichweite(el.dataset.arg); break;
         case "marker_farbleiste": set_marker_farbleiste(el.dataset.arg); break;
         case "druck_markierungen": toggle_druck_markierungen(); break;
+        case "marker_einstellung": marker_einstellung(el); break;
         case "marker_rueckgaengig": rueckgaengig(); break;
         case "marker_auswahl": markiere_auswahl(el.dataset.arg); break;
         default: break;
@@ -466,6 +468,7 @@ async function init() {
     init_marker_wort();   // Wort-Lock: Ziehen/Tippen markiert (P13-2)
     init_marker_speicher();   // laden/speichern, je gesetzter Seite herstellen (P13-4)
     init_marker_auswahl();    // Farbleiste bei Auswahl (B2) + Enter im Modus (P13-5/6)
+    init_marker_einstellungen();  // Sichern, Alle löschen, verwaiste (P13-9)
     // Kapitel-Fragmente holen + injizieren + flachen, BEVOR irgendetwas auf
     // den Kapitel-DOM loslaeuft (highlight boxes, paginate, toc, shell,
     // figure panels, numbering). await, damit die Injektion steht.

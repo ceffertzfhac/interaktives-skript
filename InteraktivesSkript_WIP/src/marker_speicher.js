@@ -41,8 +41,15 @@
 // der Markierleiste und Strg/Cmd+Z (außer in Eingabefeldern). Der Verlauf
 // gilt nur für die Sitzung.
 //
-// Noch nicht hier: Export/Import (S2, P13-9), Platzwarnung und Erinnerung
-// (NP3/NP4, P13-N5).
+// Für den Einstellungs-Abschnitt (P13-9, Bedienung in marker_einstellungen.js):
+// Alle löschen, Export/Import als JSON-Datei (S2) und Entfernen einzelner
+// verwaister Einträge. Alles läuft als neuer Stand über den Verlauf, ist also
+// rückgängig zu machen. Import FÜHRT ZUSAMMEN (gleiche Id: die Datei gewinnt),
+// statt zu ersetzen: eine Sicherung einzuspielen soll nie still Markierungen
+// kosten, die seitdem dazukamen. Jede Änderung des Stands meldet das Event
+// "markerstand" auf document.
+//
+// Noch nicht hier: Platzwarnung und Erinnerung (NP3/NP4, P13-N5).
 //
 // DRUCK-TAB (P13-7): dort wird nichts gespeichert und kein Verlauf geführt.
 // Ist „Mit Markierungen“ an (marker.js), stellt er die Markierungen nur im
@@ -54,7 +61,7 @@
 
 import { inline_formel, markierbar, wickle, globale_regeln, setze_regeln, wende_regeln_an, entferne_alle } from './marker_wort.js';
 import { formel_eintraege, stelle_formeln_her, stelle_verweise_her, entferne_alle_formeln } from './marker_formel.js';
-import { druck_mit_markierungen } from './marker.js';
+import { druck_mit_markierungen, FARBEN } from './marker.js';
 
 const SPEICHER_KEY = "skript_markierungen";
 const VERSION = 1;
@@ -165,13 +172,47 @@ function plane_speichern() {
     zeitgeber = setTimeout(speichere, 300);
 }
 
-function bei_aenderung() {
+function melde_stand() { document.dispatchEvent(new CustomEvent("markerstand")); }
+
+function merke_vorher() {
     verlauf.push(letzter || kopie());
     if (verlauf.length > VERLAUF_MAX) verlauf.shift();
+}
+
+function bei_aenderung() {
+    merke_vorher();
     erfasse();
     letzter = kopie();
     zeige_verlauf();
     plane_speichern();
+    melde_stand();
+}
+
+// Entfernt alle Markierungen aus dem DOM und stellt jede gesetzte Seite aus
+// den Listen neu her — derselbe Weg wie nach dem Neuladen.
+function stelle_alles_neu_her() {
+    const paper = document.getElementById("paper");
+    if (paper) { entferne_alle(paper); entferne_alle_formeln(paper); }
+    fertig.clear();
+    document.querySelectorAll('#paper .chapter-page[data-typeset="1"]').forEach(stelle_her);
+}
+
+function setze_stand(st) {
+    lokal = st.lokal;
+    formeln = st.formeln;
+    setze_regeln(st.global);
+    stelle_alles_neu_her();
+    letzter = kopie();
+    zeige_verlauf();
+    plane_speichern();
+    melde_stand();
+}
+
+// Neuer Stand mit Verlaufseintrag (Löschen, Import, Entfernen).
+function neuer_stand(st) {
+    erfasse();
+    merke_vorher();
+    setze_stand(st);
 }
 
 function zeige_verlauf() {
@@ -181,17 +222,61 @@ function zeige_verlauf() {
 // Letzte Markierung bzw. Löschung zurücknehmen (L5).
 export function rueckgaengig() {
     if (!verlauf.length) return;
-    const st = verlauf.pop();
-    lokal = st.lokal;
-    formeln = st.formeln;
-    setze_regeln(st.global);
-    const paper = document.getElementById("paper");
-    if (paper) { entferne_alle(paper); entferne_alle_formeln(paper); }
-    fertig.clear();
-    document.querySelectorAll('#paper .chapter-page[data-typeset="1"]').forEach(stelle_her);
-    letzter = kopie();
-    zeige_verlauf();
-    plane_speichern();
+    setze_stand(verlauf.pop());
+}
+
+// ── Einstellungs-Abschnitt (P13-9) ──────────────────────────────────────────
+export function anzahl_markierungen() {
+    erfasse();
+    return lokal.length + formeln.length + globale_regeln().length;
+}
+
+export function alle_loeschen() {
+    neuer_stand({ lokal: [], global: [], formeln: [] });
+}
+
+export function entferne_markierung(id) {
+    erfasse();
+    const st = kopie();
+    st.lokal = st.lokal.filter(e => e.id !== id);
+    st.formeln = st.formeln.filter(e => e.id !== id);
+    st.global = st.global.filter(e => e.id !== id);
+    neuer_stand(st);
+}
+
+// Inhalt der Exportdatei: derselbe Aufbau wie im Speicher, plus Zeitstempel.
+export function export_daten() {
+    erfasse();
+    return { v: VERSION, exportiert: new Date().toISOString(), ...kopie() };
+}
+
+const FARB_IDS = FARBEN.map(f => f.id);
+function gueltig(e) { return e && typeof e.id === "string" && FARB_IDS.includes(e.farbe); }
+
+// Führt eine Exportdatei mit dem aktuellen Stand zusammen. Liefert die Zahl
+// der übernommenen Einträge; wirft bei einer unlesbaren Datei.
+export function importiere(text) {
+    const d = JSON.parse(text);
+    if (!d || d.v !== VERSION) throw new Error("unbekannte Version " + (d && d.v));
+    const neu = {
+        lokal: (Array.isArray(d.lokal) ? d.lokal : []).filter(e => gueltig(e) && typeof e.text === "string" && typeof e.seite === "string"),
+        global: (Array.isArray(d.global) ? d.global : []).filter(e => gueltig(e) && typeof e.text === "string"),
+        formeln: (Array.isArray(d.formeln) ? d.formeln : []).filter(e => gueltig(e) && typeof e.tex === "string" && typeof e.seite === "string"),
+    };
+    erfasse();
+    const st = kopie();
+    const mische = (alt, dazu) => {
+        const m = new Map(alt.map(e => [e.id, e]));
+        dazu.forEach(e => m.set(e.id, e));
+        return Array.from(m.values()).sort(nach_alter);
+    };
+    st.lokal = mische(st.lokal, neu.lokal);
+    st.formeln = mische(st.formeln, neu.formeln);
+    // global: gleicher Text in anderer Id ersetzt die alte Regel (wie beim Markieren)
+    const texte = new Set(neu.global.map(g => g.text.toLowerCase()));
+    st.global = mische(st.global.filter(g => !texte.has(g.text.toLowerCase())), neu.global);
+    neuer_stand(st);
+    return neu.lokal.length + neu.global.length + neu.formeln.length;
 }
 
 function bei_taste(e) {
@@ -251,6 +336,7 @@ function stelle_her(seite) {
     wende_regeln_an(seite);
     stelle_formeln_her(seite, formeln.filter(e => e.seite === id));
     stelle_verweise_her(seite, formeln);
+    melde_stand();   // verwaist-Marken können sich geändert haben
 }
 
 // Teilt die Textknoten an den Rändern eines Bereichs, sodass Start und Ende
@@ -319,6 +405,7 @@ export function init_marker_speicher() {
 }
 
 // Für P13-9 (Liste im Einstellungs-Abschnitt): die verwaisten Einträge.
+// Geprüft wird eine Markierung erst, wenn ihre Seite gesetzt wird.
 export function verwaiste_markierungen() {
     return [...lokal, ...formeln].filter(e => e.verwaist).map(e => ({ ...e }));
 }

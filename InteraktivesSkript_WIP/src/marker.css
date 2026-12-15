@@ -263,6 +263,46 @@
   font-weight: 600;
 }
 
+/* Sichern/Löschen/verwaiste (P13-9). Ohne Warnfarbe — die Palette hat
+   keine, und die Rückfrage im Popover trägt die Vorsicht. */
+.marker_loeschen { width: 100%; margin-top: 10px; flex: none; }
+.marker_loeschen_ja { font-weight: 600; color: var(--ink); border-color: var(--border-2); }
+.marker_frage { margin-top: 10px; }
+.marker_frage .settings_hint { margin: 0 0 6px; color: var(--ink-2); }
+#marker_meldung:empty { display: none; }
+.marker_verwaist_liste {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  max-height: 180px;
+  overflow-y: auto;
+  font-size: 12px;
+}
+.marker_verwaist_liste li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 8px;
+  align-items: center;
+  padding: 6px 0;
+  border-top: 1px solid var(--border);
+}
+.marker_verwaist_text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-left: 4px solid transparent;
+  padding-left: 6px;
+  color: var(--ink);
+}
+.marker_verwaist_text[data-farbe="gelb"]   { border-left-color: var(--marker-gelb); }
+.marker_verwaist_text[data-farbe="orange"] { border-left-color: var(--marker-orange); }
+.marker_verwaist_text[data-farbe="pink"]   { border-left-color: var(--marker-pink); }
+.marker_verwaist_text[data-farbe="gruen"]  { border-left-color: var(--marker-gruen); }
+.marker_verwaist_text[data-farbe="blau"]   { border-left-color: var(--marker-blau); }
+.marker_verwaist_text[data-farbe="lila"]   { border-left-color: var(--marker-lila); }
+.marker_verwaist_seite { grid-column: 1; padding-left: 10px; color: var(--ink-3); }
+.marker_verwaist_liste .marker_wahl { grid-column: 2; grid-row: 1 / span 2; flex: none; min-height: 26px; font-size: 12px; }
+
 /* Im Modus sollen Links Text bleiben: Ziehen über einen Verweis wählt aus,
    statt den Link als Ganzes zu ziehen. */
 :root[data-markier] #paper a { -webkit-user-drag: none; }

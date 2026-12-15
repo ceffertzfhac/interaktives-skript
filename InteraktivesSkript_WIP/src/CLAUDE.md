@@ -89,6 +89,9 @@ marker_speicher.js Speicherung (P13-4): ein localStorage-Schlüssel mit Version;
                im Druck-Tab nur Herstellen im Klon beim Event "allesgesetzt" (core.js)
 marker_auswahl.js schwebende Farbleiste an einer Textauswahl außerhalb des Modus
                (B2, Einstellung) und Enter markiert eine Auswahl im Modus
+marker_einstellungen.js Abschnitt „Markieren“ im Popover: Export/Import (JSON,
+               zusammenführen), Alle löschen mit Rückfrage, verwaiste Markierungen;
+               Daten in marker_speicher.js, Aktualisierung über Event "markerstand"
 figures/       s. figures/CLAUDE.md
 styles.css     Stile; darkmode.css wird geladen, aber `disabled`, und zur Laufzeit
 darkmode.css   umgeschaltet (toggle_darkmode über den <link id="darkmode_stylesheet">)

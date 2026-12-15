@@ -170,7 +170,7 @@
                  alt="Lehr- und Forschungsgebiet Physik, Fachbereich 8">
             <div id="header_brand">
                 <span id="header_eyebrow">FH Aachen · FB 8 · Physik</span>
-                <span id="span_title">Interaktives <br class="title-narrow-br">Skript <span id="header_version">v2.1.0</span><!-- Deutlich sichtbarer Hinweis, dass Umsetzung UND Inhalte Prototyp sind
+                <span id="span_title">Interaktives <br class="title-narrow-br">Skript <span id="header_version">v2.2.0</span><!-- Deutlich sichtbarer Hinweis, dass Umsetzung UND Inhalte Prototyp sind
                      (Nutzervorgabe). Details im Kontakt-Kasten und in DISCLAIMER.md. --><span id="header_prototyp" title="Prototyp: Umsetzung und Inhalte sind vorlaeufig und ungeprueft">Prototyp</span></span>
                 <span id="header_author">Prof. Dr. rer. nat. C. Effertz</span>
             </div>
@@ -267,7 +267,7 @@
                     </div>
                     <p class="settings_hint">Farb-Nennungen und Einfärbungen der interaktiven Bildunterschriften folgen der gewählten Palette; statische Druckabbildungen (Raster-PNGs) werden nicht umgefärbt.</p>
                 </div>
-                <!-- Textmarker (P13): weitere Schalter (Alle löschen, Export/Import) folgen mit P13-9 -->
+                <!-- Textmarker (P13): Schalter in marker.js, Sichern/Löschen/verwaiste in marker_einstellungen.js (P13-9) -->
                 <div class="settings_section">
                     <div class="settings_section_label">Markieren</div>
                     <div class="marker_wahl_gruppe" role="group" aria-label="Reichweite der Markierung">
@@ -281,6 +281,27 @@
                         <button type="button" class="marker_wahl" data-action="marker_farbleiste" data-arg="an" aria-pressed="false">An</button>
                     </div>
                     <p class="settings_hint">Zeigt auch ohne Markiermodus über ausgewähltem Text eine kleine Farbleiste.</p>
+                    <div class="marker_wahl_titel">Sichern</div>
+                    <div class="marker_wahl_gruppe">
+                        <button type="button" class="marker_wahl" data-action="marker_einstellung" data-arg="export">Exportieren</button>
+                        <button type="button" class="marker_wahl" data-action="marker_einstellung" data-arg="import">Importieren</button>
+                    </div>
+                    <input type="file" id="marker_import_datei" accept="application/json,.json" hidden>
+                    <p class="settings_hint">Die Markierungen liegen nur in diesem Browser. Eine Datei bringt sie auf ein anderes Gerät oder sichert sie vor dem Löschen der Browserdaten; Importieren ergänzt die vorhandenen.</p>
+                    <button type="button" id="marker_loeschen_knopf" class="marker_wahl marker_loeschen" data-action="marker_einstellung" data-arg="loeschen">Alle Markierungen löschen …</button>
+                    <div id="marker_loeschen_frage" class="marker_frage" hidden>
+                        <p id="marker_loeschen_text" class="settings_hint"></p>
+                        <div class="marker_wahl_gruppe">
+                            <button type="button" class="marker_wahl marker_loeschen_ja" data-action="marker_einstellung" data-arg="loeschen_ja">Löschen</button>
+                            <button type="button" class="marker_wahl" data-action="marker_einstellung" data-arg="loeschen_nein">Abbrechen</button>
+                        </div>
+                    </div>
+                    <p id="marker_meldung" class="settings_hint" aria-live="polite"></p>
+                    <div id="marker_verwaist" hidden>
+                        <div class="marker_wahl_titel">Nicht mehr gefunden</div>
+                        <p class="settings_hint">Der Text dieser Markierungen hat sich im Skript geändert. Sie bleiben gespeichert und erscheinen wieder, falls der Text zurückkehrt. Geprüft wird beim Besuch der Seite.</p>
+                        <ul id="marker_verwaist_liste" class="marker_verwaist_liste"></ul>
+                    </div>
                 </div>
                 <div class="settings_section">
                     <div class="settings_section_label">Textgröße</div>
