@@ -356,6 +356,18 @@ sich als Gesten nicht stören, sind immer aktiv und brauchen keinen Schalter.
   - [ ] **P13-8c** Sicht am echten iPad und am Desktop durch den User,
     Freigabe „JA“ (Stufe 5): Markieren per Finger und Stift, Leiste unten,
     Farbleiste bei Auswahl gegen die Systemleiste von iPadOS, Druck.
+    Erster Test des Users am iPad 2026-12-15 (v2.2.1): „Funktionalität ist
+    da, nur fühlt sich das Markieren auf dem iPad nicht wirklich responsiv
+    an“ → P13-8d; Freigabe steht aus.
+  - [ ] **P13-8d** *(angelegt 2026-12-15 aus P13-8c)* Markieren reagiert
+    am iPad träge. Messung (headless, 1024×768, Seite 1.1.7): das Färben
+    selbst < 1 ms; die Speicher-/Rückgängig-Logik danach läuft SYNCHRON vor
+    dem Zeichnen (`marker_speicher.js::bei_aenderung` → `erfasse()` liest
+    die Lesefassung JEDER hergestellten Seite neu, dazu `kopie()` als JSON):
+    14 ms normal, 57 ms bei CPU ×4, 114 ms bei CPU ×4 nach zehn besuchten
+    Seiten — wächst mit der Sitzung. Möglicher zweiter Anteil: beim Ziehen
+    keine sichtbare Vorschau, Farbe erst nach dem Loslassen. Welcher Anteil
+    gemeint ist, klärt Claude mit dem User, bevor umgebaut wird.
 - [x] **P13-9** Einstellungs-Abschnitt „Markieren“ im Popover `#settings`
   (angelegt 2026-12-14 aus P13-0): Schalter „Reichweite“ (lokal/global —
   **steht seit P13-2**, v1.70.0),
