@@ -86,6 +86,9 @@ marker_speicher.js Speicherung (P13-4): ein localStorage-Schlüssel mit Version;
                lokale Stellen über Wortlaut + Kontext der „Lesefassung“, verwaiste
                bleiben; Herstellen je Seite beim Event "seitegesetzt" (core.js);
                Rückgängig (Verlauf der Stände, Strg/Cmd+Z) stellt daraus neu her;
+               eingelesen wird NACH dem Zeichnen und nur für detail.seiten von
+               "markerchange"; "markervorher" (marker_wort.js::vorher) liest eine
+               offene Änderung ein, bevor die nächste ins DOM kommt (P13-8d);
                im Druck-Tab nur Herstellen im Klon beim Event "allesgesetzt" (core.js)
 marker_auswahl.js schwebende Farbleiste an einer Textauswahl außerhalb des Modus
                (B2, Einstellung) und Enter markiert eine Auswahl im Modus
