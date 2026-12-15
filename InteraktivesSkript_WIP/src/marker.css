@@ -7,13 +7,24 @@
    auf Papier, der Text bleibt dunkel. Dunkel: dieselben Farbtöne abgedunkelt
    und entsättigt, damit der helle Text (#ddd) lesbar bleibt.
 
-   Kontrast Text/Fläche (WCAG, gerechnet 2026-12-14):
-     hell  (Text #181b21): gelb 14.9 · orange 10.8 · pink 9.4 · grün 12.9 · blau 11.2 · lila 9.8
-     dunkel (Text #ddd):   gelb 6.8 · orange 7.1 · pink 8.1 · grün 6.8 · blau 8.1 · lila 7.9
-
-   Noch offen (P13-6): eigene Reihen je Farbpalette (data-palette deuter/tritan,
-   Antwort 6, K2) — bis dahin gelten diese Werte für alle Paletten; die
-   Kürzel in der Leiste (K3) tragen die Unterscheidung schon jetzt. */
+   Kontrast Text/Fläche (WCAG) und Unterscheidbarkeit (ΔE76 in CIELAB,
+   unter der Farbsehschwäche der Palette simuliert, Matrizen wie
+   .claude/skills/interaktive-aspekt-figur/scripts/cvd_check.mjs; dort
+   gilt < 10 als grenzwertig, < 5 als zu nah), gerechnet 2026-12-15:
+     hell   normal  ΔE ≥ 26,4   Text ≥ 9,4   (unverändert seit P13-1)
+     hell   deuter  ΔE ≥ 23,7   Text ≥ 8,8   (vorher unter Deuter. 5,0)
+     hell   tritan  ΔE ≥ 22,9   Text ≥ 8,9
+     dunkel normal  ΔE ≥ 30,5   Text ≥ 4,6   (vorher 20,0; Gelb/Orange trüb und nah, P13-6)
+     dunkel deuter  ΔE ≥ 17,8   Text ≥ 4,7   (vorher 0,9: zwei Töne gleich)
+     dunkel tritan  ΔE ≥ 23,6   Text ≥ 4,6
+   Dunkel bewusst mit Kontrast ≥ 4,5 (WCAG AA) statt der früheren ≥ 6,8:
+   ein dunkles Gelb, das noch gelb aussieht und nicht oliv, braucht
+   Helligkeit (OKLCH L ≈ 0,49), und der helle Text verliert dabei Kontrast.
+   Je Palette (Antwort 6, K2) eigene Reihen über <html data-palette>; Name,
+   Reihenfolge und Kürzel in der Leiste (K3) bleiben, nur die Töne rücken so,
+   dass sie unter der jeweiligen Sehschwäche auseinanderliegen. Gesucht per
+   Optimierung über OKLCH mit Farbtonbändern je Name (Grün bleibt grün,
+   Lila bleibt lila), Mindestsättigung und Mindestabstand zum Papier. */
 :root {
   --marker-gelb:   #fff176;
   --marker-orange: #ffc266;
@@ -23,12 +34,45 @@
   --marker-lila:   #d2b6ff;
 }
 :root[data-darkmode="1"] {
-  --marker-gelb:   #4f480a;
-  --marker-orange: #653a0c;
-  --marker-pink:   #6b1f47;
-  --marker-gruen:  #1f5222;
-  --marker-blau:   #123f63;
-  --marker-lila:   #45307a;
+  --marker-gelb:   #725f02;
+  --marker-orange: #8e4208;
+  --marker-pink:   #97175a;
+  --marker-gruen:  #0b6903;
+  --marker-blau:   #0b5c98;
+  --marker-lila:   #6d329f;
+}
+:root[data-palette="deuter"] {
+  --marker-gelb:   #f7f622;
+  --marker-orange: #f9a782;
+  --marker-pink:   #ff9cb3;
+  --marker-gruen:  #a4fd6b;
+  --marker-blau:   #4eceff;
+  --marker-lila:   #f0cffc;
+}
+:root[data-palette="tritan"] {
+  --marker-gelb:   #e9f01a;
+  --marker-orange: #fea92f;
+  --marker-pink:   #feb6ee;
+  --marker-gruen:  #b0f657;
+  --marker-blau:   #29e0ff;
+  --marker-lila:   #ccb1fe;
+}
+/* dunkel + Palette: drei Attribute, schlägt beide Regeln darüber */
+:root[data-darkmode="1"][data-palette="deuter"] {
+  --marker-gelb:   #725e00;
+  --marker-orange: #67310d;
+  --marker-pink:   #9e2265;
+  --marker-gruen:  #046739;
+  --marker-blau:   #235681;
+  --marker-lila:   #5c2492;
+}
+:root[data-darkmode="1"][data-palette="tritan"] {
+  --marker-gelb:   #67630c;
+  --marker-orange: #894a0a;
+  --marker-pink:   #9f194c;
+  --marker-gruen:  #294d0d;
+  --marker-blau:   #1756ba;
+  --marker-lila:   #4d2696;
 }
 
 /* ── Markierung im Text ──────────────────────────────────────────────────────

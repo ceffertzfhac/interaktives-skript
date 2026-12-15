@@ -296,12 +296,25 @@ sich als Gesten nicht stören, sind immer aktiv und brauchen keinen Schalter.
   1.1.7): Lage, Radierer auf Wort und über drei Formelzeilen, Radierer auf
   leerer Zeile färbt nicht, Rückgängig per Knopf, Strg+Z, Cmd+Z und über das
   Neuladen hinaus, Pfeiltasten, Enter, B2 an/aus, keine Konsolenfehler.
-- [ ] **P13-6** Darkmode + A11y (Tastatur, Kontrast Neon vs. bg, kein
+- [x] **P13-6** Darkmode + A11y (Tastatur, Kontrast Neon vs. bg, kein
   Slider-Konflikt). *(S)* *(Tastatur der Markierleiste und Enter schon mit
   P13-5, v1.73.0)*
   Befund aus P13-1: im Dunkelmodus wirken Gelb (`#4f480a`) und Orange
   (`#653a0c`) trüb und liegen nah beieinander — Töne nachschärfen, zusammen
-  mit den Reihen je Farbpalette (K2).
+  mit den Reihen je Farbpalette (K2). — **erledigt 2026-12-15 (v2.0.1):**
+  sechs Farbreihen in `marker.css` (hell/dunkel × normal/deuter/tritan, über
+  `<html data-palette>` und `data-darkmode`), gesucht per Optimierung über
+  OKLCH (Farbtonband je Name, Mindestsättigung, Abstand zum Papier),
+  bewertet mit ΔE76 unter derselben CVD-Simulation wie `cvd_check.mjs`.
+  Ergebnis min. ΔE (simuliert): hell normal 26,4 (unverändert), deuter
+  23,7 (vorher 5,0), tritan 22,9; dunkel normal 30,5 (vorher 20,0, Gelb
+  jetzt Goldgelb `#725f02` statt Oliv, Orange `#8e4208`), deuter 17,8
+  (vorher 0,9), tritan 23,6. Entscheidung: dunkel Textkontrast ≥ 4,5 (WCAG
+  AA, erreicht 4,6) statt ≥ 6,8 — ein dunkles Gelb, das gelb aussieht,
+  braucht Helligkeit. Kein Slider-Konflikt: im Modus lässt sich ein
+  Figurenregler ziehen (0 → 1,17), es entsteht keine Markierung; Tippen in
+  die Figur markiert nichts. Sicht: sechs Wörter in allen sechs Reihen
+  fotografiert, berechnete Werte im DOM bestätigt.
 - [ ] **P13-7** Druckpfad: Schalter „mit Markierungen“ im Druck-Menü
   (Voreinstellung an), `print-color-adjust: exact`. *(S)* Seit P13-4:
   der Druck-Tab (`?print=true`) stellt nichts her — dort setzt
