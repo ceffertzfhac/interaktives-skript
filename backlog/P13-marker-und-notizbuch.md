@@ -523,8 +523,25 @@ mehrere gewählte Varianten werden einstellbar):**
 - [x] **P13-N0 Ausarbeitung & Klärung** — **erledigt 2026-12-14**: acht Fragen
   geklärt (sieben mit dem User, Frage 8 technisch festgelegt), Ergebnis oben
   unter „Antworten (P13-N0 …)“. *(M)*
-- [ ] **P13-N1** `src/notizbuch.js` Grundgerüst + Vollbild-Ansicht wie TOC
-  (NO1) mit Suchfeld + `data-action`-Einbindung + Taste „Notizbuch“. *(M)*
+- [x] **P13-N1** `src/notizbuch.js` Grundgerüst + Vollbild-Ansicht wie TOC
+  (NO1) mit Suchfeld + `data-action`-Einbindung + Taste „Notizbuch“. *(M)* —
+  **erledigt 2026-12-15 (v2.3.0):** Taste „Notizbuch“ (Lucide „notebook-pen“)
+  neben „Markieren“; Ansicht `#notizbuch_container` teilt Rahmen, Animation
+  und Dunkelmodus mit dem TOC (Selektoren in `styles.css`/`darkmode.css`
+  ergänzt, nicht kopiert), eigene Inhaltsoptik in `src/notizbuch.css`;
+  `body.notizbuch-open` blendet `#header` aus; Esc/✕ schließt, Fokus zurück
+  an die Taste. Inhalt beim Öffnen aus `marker_speicher.js::export_daten`
+  (keine eigene Kopie, NK1): global zuerst, dann Abschnitte in
+  Skript-Reihenfolge, je Abschnitt nach Entstehen; Eintrag = Zitat auf der
+  Markerfarbe + Farbstrich + Zeile „Farbe · im ganzen Skript / Formel, Zeile
+  n / im Text nicht mehr gefunden“; Suchfeld filtert nach Wortlaut, Zähler
+  „n von m“, Leerzustand. Vorgezogen aus N2: NA1 (alle Markierungen
+  erscheinen automatisch), NE3 (Ort). **Bewusst noch nicht:** Formelzeile
+  gesetzt statt als TeX — das zweite Setzen einer nummerierten Formel
+  verschöbe MathJax' laufende Nummern (`eq_run_index`), braucht Umbau auf
+  `*`-Umgebung ohne `\label` (→ N2). Headless geprüft: Leerzustand, Esc,
+  vier Einträge in zwei Gruppen in richtiger Reihenfolge, Suche, ✕, hell und
+  dunkel, keine Konsolenfehler.
 - [ ] **P13-N2** Einträge aus Markierungen: automatisch (NA1), Farbauswahl
   (NA3), verknüpft (NK1); Eintrag mit Zitat, Ort, Satz um die Markierung
   (NE1–NE3), Sprung + Rückweg (NS1, NS2). *(M)*

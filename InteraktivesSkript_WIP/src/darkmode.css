@@ -204,7 +204,8 @@ img.foto {
 #kontakt {
     background-color: var(--bg);
 }
-#toc_content {
+#toc_content,
+#notizbuch_content {
     background-color: #222;
     box-shadow: 0px 15px 18px #000;
 }
@@ -254,8 +255,8 @@ input[type="range"]::-moz-range-track {
 .chapter-pagenav button:hover:not(:disabled) { background-color: #222; }
 #chapter_drawer_panel { background-color: #1b1b1b; }
 /* TOC-Vollbild-Screen (v2.1) */
-#toc_screen { background-color: var(--bg); box-shadow: 0 20px 50px rgba(0,0,0,.5); }
-#toc_screen_bar { background-color: #1b1b1b; border-bottom-color: #444; }
+#toc_screen, #notizbuch_screen { background-color: var(--bg); box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+#toc_screen_bar, #notizbuch_screen_bar { background-color: #1b1b1b; border-bottom-color: #444; }
 .toc_screen_heading { color: #eee; }
 .toc_position { color: #999; }
 .toc_search { background-color: #262626; border-color: #444; color: #eee; }

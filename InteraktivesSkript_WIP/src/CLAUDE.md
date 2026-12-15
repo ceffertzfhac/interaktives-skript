@@ -92,6 +92,9 @@ marker_auswahl.js schwebende Farbleiste an einer Textauswahl außerhalb des Modu
 marker_einstellungen.js Abschnitt „Markieren“ im Popover: Export/Import (JSON,
                zusammenführen), Alle löschen mit Rückfrage, verwaiste Markierungen;
                Daten in marker_speicher.js, Aktualisierung über Event "markerstand"
+notizbuch.js   Notizbuch (P13-N): Vollbild-Ansicht wie das TOC (Rahmen geteilt, Inhalt
+               in notizbuch.css), Taste „Notizbuch“, Suchfeld; baut beim Öffnen aus
+               marker_speicher.js::export_daten (keine eigene Kopie der Markierungen)
 figures/       s. figures/CLAUDE.md
 styles.css     Stile; darkmode.css wird geladen, aber `disabled`, und zur Laufzeit
 darkmode.css   umgeschaltet (toggle_darkmode über den <link id="darkmode_stylesheet">)
