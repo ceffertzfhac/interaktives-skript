@@ -42,10 +42,19 @@
 // gilt nur für die Sitzung.
 //
 // Noch nicht hier: Export/Import (S2, P13-9), Platzwarnung und Erinnerung
-// (NP3/NP4, P13-N5), Wiederherstellen im Druck-Tab (P13-7).
+// (NP3/NP4, P13-N5).
+//
+// DRUCK-TAB (P13-7): dort wird nichts gespeichert und kein Verlauf geführt.
+// Ist „Mit Markierungen“ an (marker.js), stellt er die Markierungen nur im
+// Druckklon #print_container her, sobald MathJax dort alles gesetzt hat
+// (Event "allesgesetzt", core.js::reload_mathjax). Der Klon trägt dieselben
+// Seiten-Ids wie das versteckte Original, daher strikt auf den Klon begrenzt.
+// MathJax läuft im Druck-Tab mehr als einmal und ersetzt dabei die Formeln:
+// bei jedem Signal wird alles entfernt und neu hergestellt.
 
 import { inline_formel, markierbar, wickle, globale_regeln, setze_regeln, wende_regeln_an, entferne_alle } from './marker_wort.js';
 import { formel_eintraege, stelle_formeln_her, stelle_verweise_her, entferne_alle_formeln } from './marker_formel.js';
+import { druck_mit_markierungen } from './marker.js';
 
 const SPEICHER_KEY = "skript_markierungen";
 const VERSION = 1;
@@ -261,6 +270,15 @@ function fixiere(r) {
     return neu;
 }
 
+function stelle_druck_her() {
+    const pc = document.getElementById("print_container");
+    if (!pc) return;
+    entferne_alle(pc);
+    entferne_alle_formeln(pc);
+    fertig.clear();
+    pc.querySelectorAll(".chapter-page").forEach(stelle_her);
+}
+
 // ── Start ───────────────────────────────────────────────────────────────────
 function lade() {
     let roh = null;
@@ -283,9 +301,14 @@ function lade() {
 }
 
 export function init_marker_speicher() {
-    // Der Druck-Tab stellt (noch) nichts her und speichert nie: er ist ein
-    // Klon des Skripts, kein Lesevorgang (P13-7 regelt den Druck).
-    if (new URLSearchParams(location.search).get("print") === "true") return;
+    // Der Druck-Tab speichert nie: er ist ein Klon des Skripts, kein
+    // Lesevorgang. Er stellt nur her (s. Kopf, P13-7).
+    if (new URLSearchParams(location.search).get("print") === "true") {
+        if (!druck_mit_markierungen()) return;
+        lade();
+        document.addEventListener("allesgesetzt", stelle_druck_her);
+        return;
+    }
     lade();
     document.addEventListener("seitegesetzt", e => stelle_her(e.detail.el));
     document.addEventListener("markerchange", bei_aenderung);

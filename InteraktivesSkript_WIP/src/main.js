@@ -20,7 +20,7 @@ import { loadChapters, typesetAfterLoad } from './chapters.js';
 import { init_center } from './center.js';
 import { init_footnotes, toggle_footnote } from './footnotes.js';
 import { init_tooltips } from './tooltip.js';
-import { init_marker, toggle_markiermodus, beende_markiermodus, set_marker_farbe, set_marker_reichweite, set_marker_farbleiste } from './marker.js';
+import { init_marker, toggle_markiermodus, beende_markiermodus, set_marker_farbe, set_marker_reichweite, set_marker_farbleiste, toggle_druck_markierungen } from './marker.js';
 import { init_marker_wort } from './marker_wort.js';
 import { init_marker_formel } from './marker_formel.js';
 import { init_marker_speicher, rueckgaengig } from './marker_speicher.js';
@@ -377,6 +377,7 @@ function dispatch_click(e) {
         case "marker_farbe": set_marker_farbe(el.dataset.arg); break;
         case "marker_reichweite": set_marker_reichweite(el.dataset.arg); break;
         case "marker_farbleiste": set_marker_farbleiste(el.dataset.arg); break;
+        case "druck_markierungen": toggle_druck_markierungen(); break;
         case "marker_rueckgaengig": rueckgaengig(); break;
         case "marker_auswahl": markiere_auswahl(el.dataset.arg); break;
         default: break;

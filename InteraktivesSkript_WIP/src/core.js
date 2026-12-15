@@ -323,6 +323,9 @@ export function reload_mathjax(){
         // Formelverweise (<a data-ref-eq>) zeigen erst nach dem Typeset die
         // richtige Nummer -- MathJax vergibt sie beim Rendern.
         if (window.resolve_eq_refs) window.resolve_eq_refs();
+        // Signal "alles gesetzt" -- der Druck-Tab stellt daran die Textmarker
+        // im Druckklon her (marker_speicher.js, P13-7). Event statt Import.
+        document.dispatchEvent(new CustomEvent("allesgesetzt"));
     });
 }
 export function toggle_darkmode(){

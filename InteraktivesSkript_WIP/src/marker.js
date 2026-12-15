@@ -175,6 +175,27 @@ export function set_marker_reichweite(w, persist = true) {
     });
 }
 
+// Druck mit Markierungen (Antwort 9, P3): Schalter im Druck-Menü,
+// Voreinstellung an, letzte Wahl gemerkt; gelesen vom Druck-Tab
+// (marker_speicher.js), der dieselbe Herkunft und damit denselben Speicher hat.
+const DRUCK_STORAGE_KEY = "skript_druck_markierungen";
+
+export function druck_mit_markierungen() {
+    try { return localStorage.getItem(DRUCK_STORAGE_KEY) !== "aus"; } catch (_) { return true; }
+}
+
+function zeige_druck_schalter() {
+    const an_ = druck_mit_markierungen();
+    document.querySelectorAll('[data-action="druck_markierungen"]').forEach(el => {
+        el.setAttribute("aria-checked", String(an_));
+    });
+}
+
+export function toggle_druck_markierungen() {
+    try { localStorage.setItem(DRUCK_STORAGE_KEY, druck_mit_markierungen() ? "aus" : "an"); } catch (_) {}
+    zeige_druck_schalter();
+}
+
 export function farbleiste_bei_auswahl() { return farbleiste; }
 
 export function set_marker_farbleiste(an_, persist = true) {
@@ -193,6 +214,7 @@ export function init_marker() {
     let fl = false;
     try { fl = localStorage.getItem(FARBLEISTE_STORAGE_KEY) === "an"; } catch (_) {}
     set_marker_farbleiste(fl, false);
+    zeige_druck_schalter();
     let w = "lokal";
     try {
         const s = localStorage.getItem(REICHWEITE_STORAGE_KEY);

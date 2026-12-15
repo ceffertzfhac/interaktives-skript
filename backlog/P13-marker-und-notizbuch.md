@@ -315,11 +315,24 @@ sich als Gesten nicht stören, sind immer aktiv und brauchen keinen Schalter.
   Figurenregler ziehen (0 → 1,17), es entsteht keine Markierung; Tippen in
   die Figur markiert nichts. Sicht: sechs Wörter in allen sechs Reihen
   fotografiert, berechnete Werte im DOM bestätigt.
-- [ ] **P13-7** Druckpfad: Schalter „mit Markierungen“ im Druck-Menü
+- [x] **P13-7** Druckpfad: Schalter „mit Markierungen“ im Druck-Menü
   (Voreinstellung an), `print-color-adjust: exact`. *(S)* Seit P13-4:
   der Druck-Tab (`?print=true`) stellt nichts her — dort setzt
   `reload_mathjax` alle Seiten ohne `seitegesetzt`-Event, und der Klon in
-  `#print_container` trägt dieselben Seiten-Ids ein zweites Mal.
+  `#print_container` trägt dieselben Seiten-Ids ein zweites Mal. —
+  **erledigt 2026-12-15 (v2.1.0):** Umschalter „Mit Markierungen“
+  (`role="switch"`, Kästchen mit Haken) oben im Druck-Menü, Wahl in
+  `skript_druck_markierungen` (`marker.js`). `core.js::reload_mathjax`
+  meldet nach dem Voll-Lauf das neue Event `allesgesetzt`; der Druck-Tab
+  lädt die Markierungen (speichert nie, kein Verlauf) und stellt sie bei
+  jedem Signal nur im Klon `#print_container` neu her — vorher alles
+  entfernen, weil MathJax dort mehr als einmal läuft und die Formeln
+  ersetzt. Druckfarben: der Druck-Tab ist immer hell, die Töne folgen der
+  gewählten Palette; `.marker`/`.marker_zeile` mit `print-color-adjust:
+  exact`. Headless geprüft (Abschnittsdruck 1.1.7): an → Wort, Formelzeile
+  und Verweis (1.1.6) im Klon, Druckmedium `exact` mit Hellton; aus → keine
+  Markierung; Speicher durch den Druck-Tab unverändert; keine
+  Konsolenfehler.
 - [ ] **P13-8** Verifikation: DOM-Harness (Markierungen verändern
   Seitenzahl/Gl.-Nummern NICHT — kein Regression in numbering.js!) +
   Sicht (Stufe 5, Freigabe „JA"). *(M)*
