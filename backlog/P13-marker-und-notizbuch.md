@@ -269,14 +269,36 @@ sich als Gesten nicht stören, sind immer aktiv und brauchen keinen Schalter.
   Herstellen ihn wieder in der alten Farbe; (2) ändert sich eine
   Seiten-Id (neues Kapitel davor), wird die Stelle nur auf der alten
   Seite gesucht und verwaist.
-- [ ] **P13-5** *(L2 und Ü1 schon mit P13-2, v1.70.0)* Auswahl-UI: Markiermodus über Kopfleisten-Taste (B1),
+- [x] **P13-5** *(L2 und Ü1 schon mit P13-2, v1.70.0)* Auswahl-UI: Markiermodus über Kopfleisten-Taste (B1),
   Markierleiste mit 6 Farben + Kürzeln, Radierer, Rückgängig (L1, L2, L5,
   Ü1); schwebende Farbleiste (B2) hinter Schalter; `data-action`. *(S–M)*
   Befund aus P13-1: bei 1000 px Fensterbreite verdeckt die Markierleiste
   (rechts unter der Kopfleiste) das rechte Ende der obersten Textzeile —
-  Lage prüfen (z. B. unten mittig, schmaler, verschiebbar).
+  Lage prüfen (z. B. unten mittig, schmaler, verschiebbar). —
+  **erledigt 2026-12-15 (v1.73.0):** Markierleiste jetzt **unten mittig**
+  (verdeckt bei 1000 px keine Lesezeile mehr), dahinter Trenner, Radierer,
+  Rückgängig, ×. Radierer (L1) = Werkzeug `radierer` statt einer Farbe
+  (`<html data-markier="radierer">`, nicht gemerkt): Tippen bzw. Ziehen hebt
+  jede berührte Wort- oder Formelmarkierung **als Ganzes** auf (kein
+  Teil-Radieren; eine globale Regel fällt damit überall). Rückgängig (L5) in
+  `marker_speicher.js`: nach jeder Änderung liegt der Stand davor auf einem
+  Verlauf (50 Schritte, nur Sitzung); Rückgängig entfernt alle Markierungen
+  und stellt jede gesetzte Seite aus dem älteren Stand neu her — derselbe
+  Weg wie nach dem Neuladen. Knopf (gesperrt bei leerem Verlauf) und
+  Strg/Cmd+Z außer in Eingabefeldern. Schwebende Farbleiste (B2) in
+  `marker_auswahl.js`: außerhalb des Modus über einer Textauswahl, sechs
+  Farben + Radierer, Schalter „Farbleiste bei Auswahl“ (Aus/An, Voreinstellung
+  aus) im Abschnitt „Markieren“ vorgezogen aus P13-9; nicht für Formelzeilen
+  (lassen sich nicht auswählen). Mit erledigt aus P13-6 (Tastatur): die
+  Markierleiste ist ein Tab-Halt mit Pfeiltasten/Pos1/Ende, Enter markiert
+  im Modus eine vorhandene Auswahl, Esc gibt den Fokus an die
+  Kopfleisten-Taste zurück. Headless geprüft (1000×800 und 1400×900, Seite
+  1.1.7): Lage, Radierer auf Wort und über drei Formelzeilen, Radierer auf
+  leerer Zeile färbt nicht, Rückgängig per Knopf, Strg+Z, Cmd+Z und über das
+  Neuladen hinaus, Pfeiltasten, Enter, B2 an/aus, keine Konsolenfehler.
 - [ ] **P13-6** Darkmode + A11y (Tastatur, Kontrast Neon vs. bg, kein
-  Slider-Konflikt). *(S)*
+  Slider-Konflikt). *(S)* *(Tastatur der Markierleiste und Enter schon mit
+  P13-5, v1.73.0)*
   Befund aus P13-1: im Dunkelmodus wirken Gelb (`#4f480a`) und Orange
   (`#653a0c`) trüb und liegen nah beieinander — Töne nachschärfen, zusammen
   mit den Reihen je Farbpalette (K2).
@@ -291,7 +313,7 @@ sich als Gesten nicht stören, sind immer aktiv und brauchen keinen Schalter.
 - [ ] **P13-9** Einstellungs-Abschnitt „Markieren“ im Popover `#settings`
   (angelegt 2026-12-14 aus P13-0): Schalter „Reichweite“ (lokal/global —
   **steht seit P13-2**, v1.70.0),
-  „Farbleiste bei Auswahl“ (aus), „Alle löschen“ mit Bestätigung im
+  „Farbleiste bei Auswahl“ (aus; **steht seit P13-5**, v1.73.0), „Alle löschen“ mit Bestätigung im
   Popover, Export/Import als Datei, Liste verwaister Markierungen. *(M)*
 
 ### P13-N — Notizbuch (begleitend zur Markierfunktion)

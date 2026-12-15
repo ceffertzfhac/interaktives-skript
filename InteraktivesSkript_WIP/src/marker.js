@@ -1,18 +1,21 @@
 // marker.js — Textmarker für Studierende (BACKLOG P13), Grundgerüst (P13-1).
 //
 // Was hier steht: die sechs Farben, der Markiermodus (Antwort 3, B1) und die
-// Markierleiste, die ihn bedient, dazu die Einstellung „Reichweite“. Das
-// Markieren steht in marker_wort.js (Wörter, P13-2) und marker_formel.js
-// (Formelzeilen, P13-3), die Speicherung in marker_speicher.js (P13-4). Was
-// noch NICHT steht: Radierer/Rückgängig/schwebende Leiste (P13-5) und die
-// Farbwerte je Farbpalette (P13-6). Alle Entscheidungen dazu: backlog/P13-marker-und-notizbuch.md,
+// Markierleiste, die ihn bedient (Farben, Radierer, Rückgängig, P13-5), dazu
+// die Einstellungen „Reichweite“ und „Farbleiste bei Auswahl“. Das Markieren
+// steht in marker_wort.js (Wörter, P13-2) und marker_formel.js (Formelzeilen,
+// P13-3), die Speicherung und das Rückgängig in marker_speicher.js (P13-4/5),
+// die schwebende Farbleiste in marker_auswahl.js (B2). Alle Entscheidungen dazu: backlog/P13-marker-und-notizbuch.md,
 // Abschnitt „Antworten (P13-0 …)“.
 //
 // Warum ein Modus: Tippen markiert ein ganzes Wort (E2, Z1). Wäre das immer
 // scharf, setzte jedes Tippen beim Lesen eine Farbe und überdeckte die
 // Querverweise. Solange der Modus aus ist, tut das Modul also nichts.
 //
-// Signal für CSS und für die späteren Teilmodule: <html data-markier="<farbe>">,
+// Werkzeug: eine der Farben oder der Radierer (L1). aktive_markerfarbe()
+// liefert dann "radierer"; die Teilmodule heben damit Markierungen auf.
+//
+// Signal für CSS und für die Teilmodule: <html data-markier="<farbe>">,
 // solange der Modus an ist; fehlt das Attribut, ist er aus. Wie bei
 // data-palette/data-darkmode wird nur über dieses Wurzel-Attribut selektiert.
 //
@@ -32,6 +35,7 @@ export const FARBEN = [
     { id: "lila",   name: "Lila",   kurz: "L"  },
 ];
 const FARB_IDS = FARBEN.map(f => f.id);
+export const RADIERER = "radierer";
 
 // Gemerkt wird nur die zuletzt gewählte Farbe, nicht der Modus selbst: nach
 // einem Neuladen liest man zuerst, statt versehentlich zu markieren.
@@ -43,8 +47,29 @@ const FARBE_STORAGE_KEY = "skript_marker_farbe";
 const REICHWEITE_STORAGE_KEY = "skript_marker_reichweite";
 const REICHWEITEN = ["lokal", "global"];
 
-let farbe = "gelb";
+// Farbleiste bei Auswahl (Antwort 3, B2): außerhalb des Modus erscheint an
+// einer Textauswahl eine schwebende Farbleiste. Voreinstellung aus.
+const FARBLEISTE_STORAGE_KEY = "skript_marker_farbleiste";
+
+let farbe = "gelb";         // zuletzt gewählte Farbe (gemerkt)
+let werkzeug = "gelb";      // Farbe oder RADIERER (nicht gemerkt)
 let weite = "lokal";
+let farbleiste = false;
+
+// Kleine Strichsymbole (Lucide „eraser“, „undo-2“), Stil wie .icon_button.
+const SYMBOL_RADIERER = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>';
+const SYMBOL_ZURUECK = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>';
+
+function knopf(klasse, action, label, tip, desc) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = klasse;
+    b.dataset.action = action;
+    b.setAttribute("aria-label", label);
+    b.dataset.tip = tip;
+    if (desc) b.dataset.tipDesc = desc;
+    return b;
+}
 
 function lies_farbe() {
     try {
@@ -82,15 +107,41 @@ function baue_leiste() {
         b.appendChild(k);
         leiste.appendChild(b);
     }
-    const ende = document.createElement("button");
-    ende.type = "button";
-    ende.className = "marker_ende";
-    ende.dataset.action = "markiermodus";
-    ende.setAttribute("aria-label", "Markieren beenden");
-    ende.dataset.tip = "Markieren beenden";
-    ende.dataset.tipDesc = "Auch mit Esc";
+    const trenner = () => { const t = document.createElement("span"); t.className = "marker_trenner"; return t; };
+    leiste.appendChild(trenner());
+    const rad = knopf("marker_werkzeug", "marker_farbe", "Radierer", "Radierer",
+                      "Tippen oder Ziehen hebt Markierungen auf");
+    rad.dataset.arg = RADIERER;
+    rad.setAttribute("aria-pressed", "false");
+    rad.innerHTML = SYMBOL_RADIERER;
+    leiste.appendChild(rad);
+    const zur = knopf("marker_werkzeug marker_rueckgaengig", "marker_rueckgaengig", "Rückgängig",
+                      "Rückgängig", "Letzte Markierung oder Löschung (Strg/Cmd+Z)");
+    zur.disabled = true;
+    zur.innerHTML = SYMBOL_ZURUECK;
+    leiste.appendChild(zur);
+    leiste.appendChild(trenner());
+    const ende = knopf("marker_ende", "markiermodus", "Markieren beenden", "Markieren beenden", "Auch mit Esc");
     ende.textContent = "×";
     leiste.appendChild(ende);
+    // Tastatur (P13-6): eine Leiste ist EIN Tab-Halt; Pfeiltasten, Pos1 und
+    // Ende wandern zwischen ihren Knöpfen (WAI-ARIA-Muster „toolbar“, mit
+    // wanderndem tabindex: der zuletzt fokussierte Knopf ist der Tab-Halt).
+    leiste.querySelectorAll("button").forEach(b => { b.tabIndex = -1; });
+    leiste.addEventListener("focusin", e => {
+        if (e.target.tagName !== "BUTTON") return;
+        leiste.querySelectorAll("button").forEach(b => { b.tabIndex = b === e.target ? 0 : -1; });
+    });
+    leiste.addEventListener("keydown", e => {
+        const knoepfe = Array.from(leiste.querySelectorAll("button:not([disabled])"));
+        const i = knoepfe.indexOf(document.activeElement);
+        if (i < 0) return;
+        const ziel = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1,
+                       Home: 0, End: knoepfe.length - 1 }[e.key];
+        if (ziel === undefined) return;
+        e.preventDefault();
+        knoepfe[(ziel + knoepfe.length) % knoepfe.length].focus();
+    });
     document.body.appendChild(leiste);
 }
 
@@ -98,9 +149,14 @@ function zeige_zustand() {
     const an = markiermodus_an();
     const leiste = ge("markierleiste");
     if (leiste) leiste.hidden = !an;
-    document.querySelectorAll('[data-action="marker_farbe"]').forEach(el => {
-        el.setAttribute("aria-pressed", String(el.dataset.arg === farbe));
+    document.querySelectorAll('#markierleiste [data-action="marker_farbe"]').forEach(el => {
+        el.setAttribute("aria-pressed", String(el.dataset.arg === werkzeug));
     });
+    // Tab-Halt der Leiste: das aktive Werkzeug, solange der Fokus nicht in ihr ist.
+    if (leiste && !leiste.contains(document.activeElement))
+        leiste.querySelectorAll("button").forEach(b => {
+            b.tabIndex = b.dataset.action === "marker_farbe" && b.dataset.arg === werkzeug ? 0 : -1;
+        });
     document.querySelectorAll('[data-action="markiermodus"].icon_button').forEach(el => {
         el.setAttribute("aria-pressed", String(an));
         el.classList.toggle("active", an);
@@ -119,8 +175,24 @@ export function set_marker_reichweite(w, persist = true) {
     });
 }
 
+export function farbleiste_bei_auswahl() { return farbleiste; }
+
+export function set_marker_farbleiste(an_, persist = true) {
+    farbleiste = an_ === true || an_ === "an";
+    if (persist) { try { localStorage.setItem(FARBLEISTE_STORAGE_KEY, farbleiste ? "an" : "aus"); } catch (_) {} }
+    document.querySelectorAll('[data-action="marker_farbleiste"]').forEach(el => {
+        const an2 = (el.dataset.arg === "an") === farbleiste;
+        el.classList.toggle("active", an2);
+        el.setAttribute("aria-pressed", String(an2));
+    });
+}
+
 export function init_marker() {
     farbe = lies_farbe();
+    werkzeug = farbe;
+    let fl = false;
+    try { fl = localStorage.getItem(FARBLEISTE_STORAGE_KEY) === "an"; } catch (_) {}
+    set_marker_farbleiste(fl, false);
     let w = "lokal";
     try {
         const s = localStorage.getItem(REICHWEITE_STORAGE_KEY);
@@ -135,27 +207,40 @@ export function init_marker() {
 export function toggle_markiermodus() {
     if (markiermodus_an()) beende_markiermodus();
     else {
-        document.documentElement.dataset.markier = farbe;
+        document.documentElement.dataset.markier = werkzeug;
         zeige_zustand();
     }
 }
 
 export function beende_markiermodus() {
     if (!markiermodus_an()) return;
+    // Lag der Fokus in der Leiste, die gleich verschwindet: zurück an die
+    // Kopfleisten-Taste — sonst bliebe er (und sein Tooltip) im Nichts.
+    const leiste = ge("markierleiste");
+    const zurueck = leiste && leiste.contains(document.activeElement);
     delete document.documentElement.dataset.markier;
     zeige_zustand();
+    if (zurueck) {
+        const t = document.querySelector('.icon_button[data-action="markiermodus"]');
+        if (t) t.focus(); else document.activeElement.blur();
+    }
 }
 
-// Farbe wählen; schaltet den Modus mit ein, falls er aus war.
+// Farbe oder Radierer wählen; schaltet den Modus mit ein, falls er aus war.
+// Gemerkt wird nur eine Farbe: nach dem Neuladen beginnt man nie mit dem Radierer.
 export function set_marker_farbe(id) {
-    if (!FARB_IDS.includes(id)) return;
-    farbe = id;
-    try { localStorage.setItem(FARBE_STORAGE_KEY, id); } catch (_) {}
-    document.documentElement.dataset.markier = farbe;
+    if (id !== RADIERER && !FARB_IDS.includes(id)) return;
+    werkzeug = id;
+    if (id !== RADIERER) {
+        farbe = id;
+        try { localStorage.setItem(FARBE_STORAGE_KEY, id); } catch (_) {}
+    }
+    document.documentElement.dataset.markier = werkzeug;
     zeige_zustand();
 }
 
-// Für marker_wort.js und marker_formel.js: die gerade aktive Farbe (null, wenn der Modus aus ist).
+// Für marker_wort.js und marker_formel.js: das aktive Werkzeug — eine Farbe
+// oder RADIERER —, null, wenn der Modus aus ist.
 export function aktive_markerfarbe() {
-    return markiermodus_an() ? farbe : null;
+    return markiermodus_an() ? werkzeug : null;
 }

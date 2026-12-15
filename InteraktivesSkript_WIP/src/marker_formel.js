@@ -6,7 +6,8 @@
 // Jede Zeile ist eine eigene Markierung (Antwort 2: „gespeichert wird immer je
 // Zeile“). Tippen auf eine Zeile in der aktiven Farbe hebt sie auf (L2), eine
 // andere Farbe übermalt (Ü1). Bei Reichweite „global“ färbt die Markierung
-// zusätzlich alle Verweise auf die Gleichungsnummer im Text (F2).
+// zusätzlich alle Verweise auf die Gleichungsnummer im Text (F2). Der
+// Radierer (L1) hebt die Markierungen der getippten bzw. gezogenen Zeilen auf.
 //
 // Was eine ZEILE ist: steht direkt unter <math> eine Tabelle (equation mit
 // Nummer, align, align*), ist jede ihrer Zeilen (mlabeledtr/mtr) eine Zeile —
@@ -28,7 +29,7 @@
 // sobald davor eine Gleichung dazukommt. Ändert sich der Quelltext, wird die
 // Markierung verwaist (wie bei Wörtern, Antwort 5, V2).
 
-import { aktive_markerfarbe, reichweite } from './marker.js';
+import { aktive_markerfarbe, reichweite, RADIERER } from './marker.js';
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 // Abgesetzte Formeln, die NICHT markierbar sind: laufende Figuren (M5),
@@ -171,6 +172,15 @@ function male(mj, z, k, farbe, mid, verweise) {
 function markiere(mj, a, b, farbe) {
     const z = zeilen(mj);
     if (!z.length) return;
+    if (farbe === RADIERER) {
+        let weg = 0;
+        for (let k = a; k <= b; k++) {
+            const alt = markierung_von(z[k]);
+            if (alt) { hebe_auf(alt.dataset.mid); weg++; }
+        }
+        if (weg) melde();
+        return;
+    }
     if (a === b) {
         const alt = markierung_von(z[a]);
         if (alt && alt.dataset.farbe === farbe) { hebe_auf(alt.dataset.mid); melde(); return; }   // L2
@@ -181,6 +191,17 @@ function markiere(mj, a, b, farbe) {
 }
 
 // ── Für marker_speicher.js ──────────────────────────────────────────────────
+// Rückgängig: alle Zeilenflächen und gefärbten Verweise entfernen.
+export function entferne_alle_formeln(wurzel) {
+    wurzel.querySelectorAll('rect.marker_zeile').forEach(r => r.remove());
+    wurzel.querySelectorAll('a.marker[data-art="verweis"]').forEach(a => {
+        a.classList.remove("marker");
+        delete a.dataset.farbe;
+        delete a.dataset.mid;
+        delete a.dataset.art;
+    });
+}
+
 // Einträge { id, farbe, seite, tex, nr, zeile, etikett?, verweise? } aus dem DOM
 // einer gesetzten Seite.
 export function formel_eintraege(seite) {

@@ -67,14 +67,16 @@
   cursor: pointer;
 }
 
-/* ── Markierleiste (Antwort 3, B1)───────────────────────────────────────────
-   Erscheint, solange der Modus an ist, rechts unter der Kopfleiste — an der
-   Stelle, an der auch die Popover aufgehen, aber OHNE Backdrop: man liest und
-   markiert weiter, die Leiste bleibt stehen. --kopf-h setzt core.js. */
-#markierleiste {
+/* ── Markierleiste (Antwort 3, B1) ───────────────────────────────────────────
+   Erscheint, solange der Modus an ist, unten mittig im Fenster, OHNE
+   Backdrop: man liest und markiert weiter, die Leiste bleibt stehen. Bis
+   v1.72.0 saß sie rechts unter der Kopfleiste und verdeckte bei 1000 px
+   Fensterbreite das Ende der obersten Textzeile (P13-5); unten verdeckt sie
+   höchstens eine Zeile, die man gerade nicht liest, und liegt wie eine
+   Werkzeugleiste unter der Hand. */
+#markierleiste,
+#markier_auswahl {
   position: fixed;
-  top: calc(var(--kopf-h, 64px) + 8px);
-  right: 12px;
   z-index: 39;                    /* unter den Popovern (40/41) */
   display: flex;
   align-items: center;
@@ -86,7 +88,59 @@
   box-shadow: 0 6px 24px rgba(0,0,0,.18);
   font-family: var(--font-ui);
 }
-#markierleiste[hidden] { display: none; }
+#markierleiste {
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+#markierleiste[hidden],
+#markier_auswahl[hidden] { display: none; }
+
+/* Schwebende Farbleiste an einer Auswahl (B2, marker_auswahl.js setzt
+   top/left); kompakter als die Markierleiste. */
+#markier_auswahl { padding: 4px 6px; gap: 4px; }
+#markier_auswahl .marker_farbe,
+#markier_auswahl .marker_werkzeug { width: 26px; height: 26px; }
+
+.marker_trenner {
+  width: 1px;
+  align-self: stretch;
+  margin: 2px 2px;
+  background: var(--border);
+}
+
+/* Radierer und Rückgängig: Symbol im Stil der Kopfleisten-Knöpfe. */
+.marker_werkzeug {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.marker_werkzeug svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.marker_werkzeug:hover:not([disabled]) { background: var(--surface-3); color: var(--ink); }
+.marker_werkzeug[aria-pressed="true"] {
+  background: var(--teal-tint-2);
+  color: var(--ink);
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+.marker_werkzeug[disabled] { opacity: .4; cursor: default; }
+.marker_werkzeug:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 
 .marker_farbe {
   width: 30px;
@@ -133,6 +187,14 @@
 }
 .marker_ende:hover { background: var(--surface-3); color: var(--ink); }
 
+/* Untertitel im Einstellungs-Abschnitt „Markieren“ (zweiter Schalter). */
+.marker_wahl_titel {
+  margin: 12px 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
 /* Einstellungs-Abschnitt „Markieren“: Reichweite (Antwort 1, R1/R2). Eigene
    Klasse statt .width_mode_button, weil diese im schmalen Header ihren Text
    gegen S/M/L tauscht. */
@@ -169,5 +231,5 @@
 }
 
 @media print {
-  #markierleiste { display: none !important; }
+  #markierleiste, #markier_auswahl { display: none !important; }
 }

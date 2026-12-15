@@ -33,11 +33,19 @@
 // jeder gesetzten Seite gefärbt, auch wenn die Formel selbst auf einer noch
 // nicht besuchten Seite steht.
 //
+// RÜCKGÄNGIG (L5, P13-5) lebt ebenfalls hier, weil es denselben Stand
+// braucht: nach jeder Änderung wird der Stand davor auf einen Verlauf gelegt
+// (höchstens VERLAUF_MAX); Rückgängig nimmt den obersten, entfernt alle
+// Markierungen aus dem DOM und stellt jede gesetzte Seite daraus neu her —
+// derselbe Weg wie nach dem Neuladen, also kein zweiter Färbe-Code. Knopf in
+// der Markierleiste und Strg/Cmd+Z (außer in Eingabefeldern). Der Verlauf
+// gilt nur für die Sitzung.
+//
 // Noch nicht hier: Export/Import (S2, P13-9), Platzwarnung und Erinnerung
 // (NP3/NP4, P13-N5), Wiederherstellen im Druck-Tab (P13-7).
 
-import { inline_formel, markierbar, wickle, globale_regeln, setze_regeln, wende_regeln_an } from './marker_wort.js';
-import { formel_eintraege, stelle_formeln_her, stelle_verweise_her } from './marker_formel.js';
+import { inline_formel, markierbar, wickle, globale_regeln, setze_regeln, wende_regeln_an, entferne_alle } from './marker_wort.js';
+import { formel_eintraege, stelle_formeln_her, stelle_verweise_her, entferne_alle_formeln } from './marker_formel.js';
 
 const SPEICHER_KEY = "skript_markierungen";
 const VERSION = 1;
@@ -48,6 +56,9 @@ let lokal = [];                    // alle lokalen Einträge (auch nicht geladen
 let formeln = [];                  // alle Formelzeilen (ebenso)
 const fertig = new Set();          // Seiten-Ids, die in dieser Sitzung wiederhergestellt sind
 let zeitgeber = null;
+const VERLAUF_MAX = 50;
+const verlauf = [];                // Stände VOR den letzten Änderungen (Rückgängig)
+let letzter = null;                // Stand nach der letzten Änderung
 
 // ── Lesefassung einer Seite ─────────────────────────────────────────────────
 // text: die Zeichenkette; karte[i]: woher Zeichen i stammt
@@ -113,8 +124,9 @@ function eintraege_der_seite(seite) {
 // Reihenfolge des Entstehens: die Id beginnt mit der Zeit (marker_wort.js::neue_id).
 function nach_alter(a, b) { return a.id < b.id ? -1 : a.id > b.id ? 1 : 0; }
 
-function speichere() {
-    zeitgeber = null;
+// Liest die Einträge der in dieser Sitzung hergestellten Seiten aus dem DOM
+// und übernimmt die übrigen unverändert.
+function erfasse() {
     const behalte = e => !fertig.has(e.seite) || e.verwaist;
     const neu = lokal.filter(behalte);
     const neuF = formeln.filter(behalte);
@@ -125,14 +137,61 @@ function speichere() {
     });
     lokal = neu.sort(nach_alter);
     formeln = neuF.sort(nach_alter);
+}
+
+function kopie() {
+    return JSON.parse(JSON.stringify({ lokal, global: globale_regeln(), formeln }));
+}
+
+function speichere() {
+    zeitgeber = null;
+    erfasse();
     const daten = { v: VERSION, lokal, global: globale_regeln(), formeln };
     try { localStorage.setItem(SPEICHER_KEY, JSON.stringify(daten)); }
     catch (err) { console.warn("[marker] Speichern fehlgeschlagen:", err); }
 }
 
-function bei_aenderung() {
+function plane_speichern() {
     if (zeitgeber) clearTimeout(zeitgeber);
     zeitgeber = setTimeout(speichere, 300);
+}
+
+function bei_aenderung() {
+    verlauf.push(letzter || kopie());
+    if (verlauf.length > VERLAUF_MAX) verlauf.shift();
+    erfasse();
+    letzter = kopie();
+    zeige_verlauf();
+    plane_speichern();
+}
+
+function zeige_verlauf() {
+    document.querySelectorAll('[data-action="marker_rueckgaengig"]').forEach(b => { b.disabled = !verlauf.length; });
+}
+
+// Letzte Markierung bzw. Löschung zurücknehmen (L5).
+export function rueckgaengig() {
+    if (!verlauf.length) return;
+    const st = verlauf.pop();
+    lokal = st.lokal;
+    formeln = st.formeln;
+    setze_regeln(st.global);
+    const paper = document.getElementById("paper");
+    if (paper) { entferne_alle(paper); entferne_alle_formeln(paper); }
+    fertig.clear();
+    document.querySelectorAll('#paper .chapter-page[data-typeset="1"]').forEach(stelle_her);
+    letzter = kopie();
+    zeige_verlauf();
+    plane_speichern();
+}
+
+function bei_taste(e) {
+    if (!(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey || (e.key || "").toLowerCase() !== "z") return;
+    const t = e.target;
+    if (t && t.closest && t.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"]')) return;
+    if (!verlauf.length) return;
+    e.preventDefault();
+    rueckgaengig();
 }
 
 // ── Einträge → DOM ──────────────────────────────────────────────────────────
@@ -230,6 +289,8 @@ export function init_marker_speicher() {
     lade();
     document.addEventListener("seitegesetzt", e => stelle_her(e.detail.el));
     document.addEventListener("markerchange", bei_aenderung);
+    document.addEventListener("keydown", bei_taste);
+    letzter = kopie();
     // Ungespeicherte Änderung beim Verlassen nicht verlieren.
     window.addEventListener("pagehide", () => { if (zeitgeber) { clearTimeout(zeitgeber); speichere(); } });
 }

@@ -9,7 +9,9 @@
 // Füllwörtern und Stellen mit Formeln — die bleiben lokal.
 // Mit erledigt, weil sie dieselbe Färbe-Logik brauchen: Ü1 (andere Farbe
 // übermalt) und L2 (Tippen auf eine Markierung in der aktiven Farbe hebt sie
-// auf). Alle Entscheidungen: backlog/P13-marker-und-notizbuch.md, „Antworten“.
+// auf). Der Radierer (L1, P13-5) hebt jede getippte bzw. vom Ziehen
+// berührte Markierung als Ganzes auf. Alle Entscheidungen:
+// backlog/P13-marker-und-notizbuch.md, „Antworten“.
 //
 // DOM-Modell: eine Markierung ist eine Menge von <mark class="marker"
 // data-farbe data-mid data-art>, die alle dieselbe data-mid tragen. Jedes
@@ -27,7 +29,7 @@
 // Signal "seitegesetzt" auf einer Seite nach (wende_regeln_an).
 
 import { ge } from './core.js';
-import { aktive_markerfarbe, reichweite } from './marker.js';
+import { aktive_markerfarbe, reichweite, RADIERER } from './marker.js';
 
 // Markierbare Blöcke (Antwort 7: M1 Fließtext/Listen/Fußnoten, M2 Kästen —
 // deren Absätze sind <p>/<li> —, M3 Bildunterschriften).
@@ -199,6 +201,17 @@ function hebe_auf(mid) {
     });
 }
 
+// Für marker_speicher.js (Rückgängig): alle Markierungen unter einer Wurzel
+// entfernen, ohne die globalen Regeln anzufassen.
+export function entferne_alle(wurzel) {
+    wurzel.querySelectorAll('mark.marker').forEach(m => {
+        const p = m.parentNode;
+        while (m.firstChild) p.insertBefore(m.firstChild, m);
+        p.removeChild(m);
+        p.normalize();
+    });
+}
+
 // ── Global ──────────────────────────────────────────────────────────────────
 function normal(text) { return text.replace(/\s+/g, ' ').trim(); }
 
@@ -244,9 +257,23 @@ function gesetzte_seiten() {
 }
 
 // ── Markieren ───────────────────────────────────────────────────────────────
-function markiere_bereich(r, farbe) {
+// Radierer: jede Markierung, die der Bereich berührt, als Ganzes aufheben.
+function radiere_bereich(r) {
+    const mids = new Set();
+    const innen = element_von(r.startContainer).closest('mark.marker');
+    if (innen) mids.add(innen.dataset.mid);
+    element_von(r.commonAncestorContainer).querySelectorAll('mark.marker').forEach(m => {
+        if (r.intersectsNode(m)) mids.add(m.dataset.mid);
+    });
+    mids.forEach(hebe_auf);
+    if (mids.size) melde();
+}
+
+// Auch für marker_auswahl.js (schwebende Farbleiste, B2).
+export function markiere_bereich(r, farbe) {
     auf_wortgrenzen(r);
     if (r.collapsed) return;
+    if (farbe === RADIERER) { radiere_bereich(r); return; }
     const text = normal(r.toString());
     let mid = neue_id(), art = "lokal", regel = null;
     if (reichweite() === "global" && global_erlaubt(r, text)) {
@@ -275,7 +302,8 @@ function caret_bei(x, y) {
 
 function tippen(e, farbe) {
     const alt = e.target.closest('mark.marker');
-    if (alt && alt.dataset.farbe === farbe) { hebe_auf(alt.dataset.mid); melde(); return; }   // L2
+    if (alt && (alt.dataset.farbe === farbe || farbe === RADIERER)) { hebe_auf(alt.dataset.mid); melde(); return; }   // L2, L1
+    if (farbe === RADIERER) return;
     const r = document.createRange();
     const mj = inline_formel(e.target);
     if (mj) {

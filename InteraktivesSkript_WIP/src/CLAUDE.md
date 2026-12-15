@@ -71,8 +71,10 @@ footnotes.js   Fußnoten als aufklappbare Info-Marker: aus <span class="fussnote
                damit sie für jedes künftige Kapitel automatisch gilt (O(1)). Reihenfolge
                in main.js: nach loadChapters()/paginate(), damit die Absätze stehen.
 marker.js      Textmarker (BACKLOG P13): FARBEN (einzige Liste), Markiermodus
-               (<html data-markier="<farbe>">, Esc beendet), Markierleiste an <body>;
-               Farbwerte und Leistenoptik in marker.css; Einstellung Reichweite
+               (<html data-markier="<farbe>|radierer">, Esc beendet), Markierleiste an
+               <body> unten mittig (Farben, Radierer, Rückgängig; ein Tab-Halt,
+               Pfeiltasten); Farbwerte und Leistenoptik in marker.css; Einstellungen
+               Reichweite und Farbleiste bei Auswahl
 marker_wort.js Wort-Lock (P13-2): Ziehen/Tippen im Modus färbt Wörter und Inline-
                Formeln (<mark class="marker" data-mid> um je EINEN Knoten), lokal
                oder global; nur auf gesetzten Seiten; meldet "markerchange"
@@ -82,7 +84,10 @@ marker_formel.js Formel-Lock (P13-3): Tippen/Ziehen in abgesetzten Formeln hinte
                F2 färbt <a data-ref-eq> per Attribut; vor marker_wort registrieren
 marker_speicher.js Speicherung (P13-4): ein localStorage-Schlüssel mit Version;
                lokale Stellen über Wortlaut + Kontext der „Lesefassung“, verwaiste
-               bleiben; Herstellen je Seite beim Event "seitegesetzt" (core.js)
+               bleiben; Herstellen je Seite beim Event "seitegesetzt" (core.js);
+               Rückgängig (Verlauf der Stände, Strg/Cmd+Z) stellt daraus neu her
+marker_auswahl.js schwebende Farbleiste an einer Textauswahl außerhalb des Modus
+               (B2, Einstellung) und Enter markiert eine Auswahl im Modus
 figures/       s. figures/CLAUDE.md
 styles.css     Stile; darkmode.css wird geladen, aber `disabled`, und zur Laufzeit
 darkmode.css   umgeschaltet (toggle_darkmode über den <link id="darkmode_stylesheet">)

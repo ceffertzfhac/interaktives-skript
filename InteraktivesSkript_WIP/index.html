@@ -170,7 +170,7 @@
                  alt="Lehr- und Forschungsgebiet Physik, Fachbereich 8">
             <div id="header_brand">
                 <span id="header_eyebrow">FH Aachen · FB 8 · Physik</span>
-                <span id="span_title">Interaktives <br class="title-narrow-br">Skript <span id="header_version">v1.72.0</span><!-- Deutlich sichtbarer Hinweis, dass Umsetzung UND Inhalte Prototyp sind
+                <span id="span_title">Interaktives <br class="title-narrow-br">Skript <span id="header_version">v1.73.0</span><!-- Deutlich sichtbarer Hinweis, dass Umsetzung UND Inhalte Prototyp sind
                      (Nutzervorgabe). Details im Kontakt-Kasten und in DISCLAIMER.md. --><span id="header_prototyp" title="Prototyp: Umsetzung und Inhalte sind vorlaeufig und ungeprueft">Prototyp</span></span>
                 <span id="header_author">Prof. Dr. rer. nat. C. Effertz</span>
             </div>
@@ -267,14 +267,20 @@
                     </div>
                     <p class="settings_hint">Farb-Nennungen und Einfärbungen der interaktiven Bildunterschriften folgen der gewählten Palette; statische Druckabbildungen (Raster-PNGs) werden nicht umgefärbt.</p>
                 </div>
-                <!-- Textmarker (P13): weitere Schalter folgen mit P13-9 -->
+                <!-- Textmarker (P13): weitere Schalter (Alle löschen, Export/Import) folgen mit P13-9 -->
                 <div class="settings_section">
                     <div class="settings_section_label">Markieren</div>
                     <div class="marker_wahl_gruppe" role="group" aria-label="Reichweite der Markierung">
                         <button type="button" class="marker_wahl" data-action="marker_reichweite" data-arg="lokal" aria-pressed="true">Nur die Stelle</button>
                         <button type="button" class="marker_wahl" data-action="marker_reichweite" data-arg="global" aria-pressed="false">Im ganzen Skript</button>
                     </div>
-                    <p class="settings_hint">„Im ganzen Skript“ färbt dasselbe Wort bzw. dieselbe Wortgruppe überall; Füllwörter und Stellen mit Formeln bleiben auf die Stelle beschränkt.</p>
+                    <p class="settings_hint">„Im ganzen Skript“ färbt dasselbe Wort bzw. dieselbe Wortgruppe überall, bei Formelzeilen auch die Verweise auf ihre Nummer; Füllwörter und Stellen mit Formeln bleiben auf die Stelle beschränkt.</p>
+                    <div class="marker_wahl_titel">Farbleiste bei Auswahl</div>
+                    <div class="marker_wahl_gruppe" role="group" aria-label="Farbleiste bei Auswahl">
+                        <button type="button" class="marker_wahl" data-action="marker_farbleiste" data-arg="aus" aria-pressed="true">Aus</button>
+                        <button type="button" class="marker_wahl" data-action="marker_farbleiste" data-arg="an" aria-pressed="false">An</button>
+                    </div>
+                    <p class="settings_hint">Zeigt auch ohne Markiermodus über ausgewähltem Text eine kleine Farbleiste.</p>
                 </div>
                 <div class="settings_section">
                     <div class="settings_section_label">Textgröße</div>
