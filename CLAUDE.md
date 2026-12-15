@@ -99,7 +99,8 @@ python3 -m http.server 8000
   `MAJOR.MINOR.PATCH` (alle drei Stellen werden geschrieben, auch die `0`).
   **Neuer Abschnitt / größeres Feature → MINOR +1, PATCH auf 0**
   (`1.15.2 → 1.16.0 → 1.17.0 …`); **Kleinänderung (Fix, Text/Optik-Anpassung,
-  Doku) → PATCH +1** (`1.16.0 → 1.16.1 …`). MAJOR bleibt vorerst `1`. Die Version
+  Doku) → PATCH +1** (`1.16.0 → 1.16.1 …`). **MAJOR +1 nur auf Ansage des
+  Users**, MINOR und PATCH dann auf 0 (Textmarker → `2.0.0`, 2026-12-15). Die Version
   steht als einzige Quelle in `index.html` (`#header_version`) und wird pro
   Commit-Einheit passend zur Änderungsart mitgezogen. (Historisch bis v1.15 wurde
   die MINOR-Stelle auch für Kleinänderungen genutzt und zweistellig geschrieben;
