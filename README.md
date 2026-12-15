@@ -61,8 +61,9 @@ mitlaufen. Entstanden für die Physik-Vorlesung im Fachbereich 8 der
   (seit v1.72.0, auf Wunsch samt allen Verweisen auf ihre Nummer), im Browser
   gespeichert; mit Radierer, Rückgängig und auf Wunsch einer Farbleiste an
   jeder Textauswahl (v1.73.0), Farbtöne passend zur gewählten Farbpalette
-  (v2.0.1). Mit dem Textmarker ist das Skript bei Version 2. Druck und ein
-  Notizbuch folgen (`BACKLOG.md`, P13).
+  (v2.0.1). Markierungen lassen sich mitdrucken (v2.1.0) und als Datei
+  sichern und wieder einspielen (v2.2.0). Mit dem Textmarker ist das Skript
+  bei Version 2. Das Notizbuch folgt (`BACKLOG.md`, P13).
 - **Gemeinsame Gestaltung mit dem gedruckten Skript** (seit v1.48.0): dieselben
   Schriften wie im LaTeX-Satz (TeX Gyre Pagella und Heros — die OpenType-
   Fassungen von Palatino und Helvetica, selbst gehostet, kein Fremd-CDN), die
