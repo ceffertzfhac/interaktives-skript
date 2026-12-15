@@ -57,8 +57,10 @@ mitlaufen. Entstanden für die Physik-Vorlesung im Fachbereich 8 der
   Farbpaletten (auch CVD).
 - **Textmarker** (im Aufbau, seit v1.69.0): Wörter, Wortgruppen und Formeln im
   Fließtext in sechs Textmarkerfarben markieren — nur an der Stelle oder für
-  dasselbe Wort im ganzen Skript —, im Browser gespeichert; Formelzeilen,
-  Radierer/Rückgängig, Druck und ein Notizbuch folgen (`BACKLOG.md`, P13).
+  dasselbe Wort im ganzen Skript —, dazu einzelne Zeilen abgesetzter Formeln
+  (seit v1.72.0, auf Wunsch samt allen Verweisen auf ihre Nummer), im Browser
+  gespeichert; Radierer/Rückgängig, Druck und ein Notizbuch folgen
+  (`BACKLOG.md`, P13).
 - **Gemeinsame Gestaltung mit dem gedruckten Skript** (seit v1.48.0): dieselben
   Schriften wie im LaTeX-Satz (TeX Gyre Pagella und Heros — die OpenType-
   Fassungen von Palatino und Helvetica, selbst gehostet, kein Fremd-CDN), die
