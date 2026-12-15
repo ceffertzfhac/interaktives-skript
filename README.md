@@ -63,7 +63,9 @@ mitlaufen. Entstanden für die Physik-Vorlesung im Fachbereich 8 der
   jeder Textauswahl (v1.73.0), Farbtöne passend zur gewählten Farbpalette
   (v2.0.1). Markierungen lassen sich mitdrucken (v2.1.0) und als Datei
   sichern und wieder einspielen (v2.2.0). Mit dem Textmarker ist das Skript
-  bei Version 2. Das Notizbuch folgt (`BACKLOG.md`, P13).
+  bei Version 2. Ein **Notizbuch** (seit v2.3.0, im Aufbau) zeigt alle
+  Markierungen als Vollbild-Ansicht mit Suche, nach Abschnitt geordnet;
+  Sprung zur Stelle und eigene Notizen folgen (`BACKLOG.md`, P13-N).
 - **Gemeinsame Gestaltung mit dem gedruckten Skript** (seit v1.48.0): dieselben
   Schriften wie im LaTeX-Satz (TeX Gyre Pagella und Heros — die OpenType-
   Fassungen von Palatino und Helvetica, selbst gehostet, kein Fremd-CDN), die
