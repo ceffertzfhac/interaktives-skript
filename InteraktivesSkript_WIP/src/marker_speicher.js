@@ -4,7 +4,10 @@
 // Browser des Lesers (Antwort 5, S1). Format:
 //   { v: 1,
 //     lokal:  [{ id, farbe, seite, text, vor, nach, verwaist? }],
-//     global: [{ id, farbe, text }] }
+//     global: [{ id, farbe, text }],
+//     formeln: [{ id, farbe, seite, tex, nr, zeile, etikett?, verweise?, verwaist? }] }
+// `formeln` (P13-3) kam ohne Versionssprung dazu: ein Stand ohne den Schlüssel
+// liest sich als leere Liste.
 //
 // LOKALE Markierungen werden über ihren Wortlaut wiedergefunden, nicht über
 // DOM-Pfade: `text` ist der markierte Text, `vor`/`nach` je bis zu 32 Zeichen
@@ -25,10 +28,16 @@
 // die in dieser Sitzung noch nicht gesetzt wurden, stehen nicht im DOM — ihre
 // Einträge werden unverändert aus dem Speicher übernommen.
 //
+// FORMELZEILEN findet marker_formel.js wieder (Quelltext + wievielte Formel
+// mit diesem Quelltext auf der Seite + Zeile); ihre Verweise (F2) werden auf
+// jeder gesetzten Seite gefärbt, auch wenn die Formel selbst auf einer noch
+// nicht besuchten Seite steht.
+//
 // Noch nicht hier: Export/Import (S2, P13-9), Platzwarnung und Erinnerung
 // (NP3/NP4, P13-N5), Wiederherstellen im Druck-Tab (P13-7).
 
 import { inline_formel, markierbar, wickle, globale_regeln, setze_regeln, wende_regeln_an } from './marker_wort.js';
+import { formel_eintraege, stelle_formeln_her, stelle_verweise_her } from './marker_formel.js';
 
 const SPEICHER_KEY = "skript_markierungen";
 const VERSION = 1;
@@ -36,6 +45,7 @@ const KONTEXT = 32;
 const FORMEL = "￼";   // Platzhalter einer Inline-Formel in der Lesefassung
 
 let lokal = [];                    // alle lokalen Einträge (auch nicht geladener Seiten)
+let formeln = [];                  // alle Formelzeilen (ebenso)
 const fertig = new Set();          // Seiten-Ids, die in dieser Sitzung wiederhergestellt sind
 let zeitgeber = null;
 
@@ -105,12 +115,17 @@ function nach_alter(a, b) { return a.id < b.id ? -1 : a.id > b.id ? 1 : 0; }
 
 function speichere() {
     zeitgeber = null;
-    const neu = lokal.filter(e => !fertig.has(e.seite) || e.verwaist);
+    const behalte = e => !fertig.has(e.seite) || e.verwaist;
+    const neu = lokal.filter(behalte);
+    const neuF = formeln.filter(behalte);
     document.querySelectorAll('#paper .chapter-page[data-typeset="1"]').forEach(seite => {
-        if (fertig.has(seite.dataset.pageId)) neu.push(...eintraege_der_seite(seite));
+        if (!fertig.has(seite.dataset.pageId)) return;
+        neu.push(...eintraege_der_seite(seite));
+        neuF.push(...formel_eintraege(seite));
     });
     lokal = neu.sort(nach_alter);
-    const daten = { v: VERSION, lokal, global: globale_regeln() };
+    formeln = neuF.sort(nach_alter);
+    const daten = { v: VERSION, lokal, global: globale_regeln(), formeln };
     try { localStorage.setItem(SPEICHER_KEY, JSON.stringify(daten)); }
     catch (err) { console.warn("[marker] Speichern fehlgeschlagen:", err); }
 }
@@ -166,6 +181,8 @@ function stelle_her(seite) {
         bereiche.forEach(x => { if (x) wickle(x.r, x.e.farbe, x.e.id, "lokal"); });
     }
     wende_regeln_an(seite);
+    stelle_formeln_her(seite, formeln.filter(e => e.seite === id));
+    stelle_verweise_her(seite, formeln);
 }
 
 // Teilt die Textknoten an den Rändern eines Bereichs, sodass Start und Ende
@@ -195,12 +212,14 @@ function lade() {
         if (!d || d.v !== VERSION) throw new Error("Version " + (d && d.v));
         lokal = Array.isArray(d.lokal) ? d.lokal : [];
         setze_regeln(Array.isArray(d.global) ? d.global : []);
+        formeln = Array.isArray(d.formeln) ? d.formeln : [];
     } catch (err) {
         // Nichts überschreiben, was sich nicht lesen ließ: zur Seite legen,
         // damit es von Hand (oder von einer späteren Version) zu retten ist.
         console.warn("[marker] Gespeicherte Markierungen unlesbar, zur Seite gelegt:", err);
         try { localStorage.setItem(SPEICHER_KEY + "_unlesbar", roh); } catch (_) {}
         lokal = [];
+        formeln = [];
     }
 }
 
@@ -216,4 +235,6 @@ export function init_marker_speicher() {
 }
 
 // Für P13-9 (Liste im Einstellungs-Abschnitt): die verwaisten Einträge.
-export function verwaiste_markierungen() { return lokal.filter(e => e.verwaist).map(e => ({ ...e })); }
+export function verwaiste_markierungen() {
+    return [...lokal, ...formeln].filter(e => e.verwaist).map(e => ({ ...e }));
+}

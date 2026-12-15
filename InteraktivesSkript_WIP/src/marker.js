@@ -2,10 +2,10 @@
 //
 // Was hier steht: die sechs Farben, der Markiermodus (Antwort 3, B1) und die
 // Markierleiste, die ihn bedient, dazu die Einstellung „Reichweite“. Das
-// Markieren von Wörtern steht in marker_wort.js (P13-2). Was noch NICHT
-// steht: Formelzeilen (P13-3), die Speicherung
-// (P13-4), Radierer/Rückgängig/schwebende Leiste (P13-5) und die Farbwerte je
-// Farbpalette (P13-6). Alle Entscheidungen dazu: backlog/P13-marker-und-notizbuch.md,
+// Markieren steht in marker_wort.js (Wörter, P13-2) und marker_formel.js
+// (Formelzeilen, P13-3), die Speicherung in marker_speicher.js (P13-4). Was
+// noch NICHT steht: Radierer/Rückgängig/schwebende Leiste (P13-5) und die
+// Farbwerte je Farbpalette (P13-6). Alle Entscheidungen dazu: backlog/P13-marker-und-notizbuch.md,
 // Abschnitt „Antworten (P13-0 …)“.
 //
 // Warum ein Modus: Tippen markiert ein ganzes Wort (E2, Z1). Wäre das immer
@@ -155,7 +155,7 @@ export function set_marker_farbe(id) {
     zeige_zustand();
 }
 
-// Für marker_wort.js und P13-3: die gerade aktive Farbe (null, wenn der Modus aus ist).
+// Für marker_wort.js und marker_formel.js: die gerade aktive Farbe (null, wenn der Modus aus ist).
 export function aktive_markerfarbe() {
     return markiermodus_an() ? farbe : null;
 }

@@ -48,7 +48,26 @@
 .marker[data-farbe="blau"]   { background-color: var(--marker-blau); }
 .marker[data-farbe="lila"]   { background-color: var(--marker-lila); }
 
-/* ── Markierleiste (Antwort 3, B1) ───────────────────────────────────────────
+/* Formelzeile (P13-3): ein <rect> hinter der Zeile im MathJax-SVG, gefüllt
+   mit denselben Tönen. Verweise auf die Gleichung (F2) sind <a class="marker">
+   und nutzen die Regeln oben. */
+.marker_zeile { fill: transparent; }
+.marker_zeile[data-farbe="gelb"]   { fill: var(--marker-gelb); }
+.marker_zeile[data-farbe="orange"] { fill: var(--marker-orange); }
+.marker_zeile[data-farbe="pink"]   { fill: var(--marker-pink); }
+.marker_zeile[data-farbe="gruen"]  { fill: var(--marker-gruen); }
+.marker_zeile[data-farbe="blau"]   { fill: var(--marker-blau); }
+.marker_zeile[data-farbe="lila"]   { fill: var(--marker-lila); }
+
+/* Im Modus beginnt in einer abgesetzten Formel keine Textauswahl: Ziehen
+   wählt dort Zeilen (Z2), nicht den umgebenden Text. */
+:root[data-markier] #paper mjx-container[display="true"] {
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: pointer;
+}
+
+/* ── Markierleiste (Antwort 3, B1)───────────────────────────────────────────
    Erscheint, solange der Modus an ist, rechts unter der Kopfleiste — an der
    Stelle, an der auch die Popover aufgehen, aber OHNE Backdrop: man liest und
    markiert weiter, die Leiste bleibt stehen. --kopf-h setzt core.js. */

@@ -216,9 +216,34 @@ sich als Gesten nicht stören, sind immer aktiv und brauchen keinen Schalter.
   Aufheben, Ziehen mit Einrasten, Inline-Formel, Link im Modus, global 29
   Treffer + Nachholen auf der Folgeseite, Füllwort „die“ bleibt lokal,
   Formeln intakt, keine Konsolenfehler. Noch offen für P13-8: Touch/iPad.
-- [ ] **P13-3** Formel-Lock: Gleichungszeilen-Identifikation via
+- [x] **P13-3** Formel-Lock: Gleichungszeilen-Identifikation via
   `[data-mml-node="mlabeledtr"]`/eq_tag_map, Wrapper ohne MathML-Eingriff;
-  Gesten Z1/Z2, je Zeile gespeichert; F2 Verweise mitfärben. *(M)*
+  Gesten Z1/Z2, je Zeile gespeichert; F2 Verweise mitfärben. *(M)* —
+  **erledigt 2026-12-15 (v1.72.0):** `src/marker_formel.js`. Zeile = jede
+  Zeile (mlabeledtr/mtr) einer Tabelle direkt unter `<math>` (equation mit
+  Nummer, align, align*); innere Tabellen (split, aligned, Matrizen) gehören
+  zu ihrer Zeile, sonst ist die ganze Formel eine Zeile. Hinterlegt wird per
+  `<rect class="marker_zeile">` als erstem Kind der Zeile im MathJax-SVG, in
+  Zeilenkoordinaten (`getBBox`) — wächst mit Textgröße und Breite mit, kein
+  Eingriff in den Satz. Gespeichert unter `formeln` im selben Schlüssel
+  (`{id, farbe, seite, tex, nr, zeile, etikett?, verweise?}`, ohne
+  Versionssprung): wiedergefunden über den TeX-Quelltext (aus MathJax'
+  MathItem), das wievielte Vorkommen dieses Quelltexts auf der Seite und die
+  Zeile — nicht über die Gleichungsnummer, die sich beim Einfügen einer
+  Gleichung davor verschiebt; sonst verwaist (V2). F2 bei Reichweite
+  „global“: `<a data-ref-eq>` bekommt `class="marker"` + `data-farbe`
+  (Attribut statt `<mark>`, weil `resolve_eq_refs` den Linktext bei jedem
+  Seitensatz neu schreibt), auf jeder gesetzten Seite hergestellt, auch für
+  Formeln noch nicht besuchter Seiten. Im Modus beginnt in abgesetzten
+  Formeln keine Textauswahl (`user-select: none`). Headless geprüft
+  (1400×900, Seite 1.1.7): Tippen, Ziehen über drei Zeilen und über das
+  Blockende hinaus, Aufheben, Übermalen, F2 mit Verweis (1.1.6), Neuladen
+  identisch, Gleichungsnummern und Verweistexte unverändert, Wort-Tippen und
+  Ziehen von Text in eine Formel (nur Wörter) unverändert, hell/dunkel, keine
+  Konsolenfehler; über alle 146 Seiten 1001 abgesetzte Formeln, jede mit
+  Quelltext, Zahl der nummerierten Zeilen = Zahl der Nummern. Grenze: die
+  Gleichungsnummer selbst wird nicht hinterlegt (liegt in eigener
+  MathJax-Gruppe).
 - [x] **P13-4** Persistenz: localStorage-Schema, Re-Apply nach Reload +
   nach `reload_mathjax()` (Hook). *(M)* — **erledigt 2026-12-14 (v1.71.0):**
   `src/marker_speicher.js`, Schlüssel `skript_markierungen` =

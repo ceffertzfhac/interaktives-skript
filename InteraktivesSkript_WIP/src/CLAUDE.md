@@ -76,6 +76,10 @@ marker.js      Textmarker (BACKLOG P13): FARBEN (einzige Liste), Markiermodus
 marker_wort.js Wort-Lock (P13-2): Ziehen/Tippen im Modus färbt Wörter und Inline-
                Formeln (<mark class="marker" data-mid> um je EINEN Knoten), lokal
                oder global; nur auf gesetzten Seiten; meldet "markerchange"
+marker_formel.js Formel-Lock (P13-3): Tippen/Ziehen in abgesetzten Formeln hinterlegt
+               Zeilen (<rect class="marker_zeile"> als erstes Kind der Zeile im
+               MathJax-SVG); Wiederfinden über TeX-Quelltext + Vorkommen + Zeile;
+               F2 färbt <a data-ref-eq> per Attribut; vor marker_wort registrieren
 marker_speicher.js Speicherung (P13-4): ein localStorage-Schlüssel mit Version;
                lokale Stellen über Wortlaut + Kontext der „Lesefassung“, verwaiste
                bleiben; Herstellen je Seite beim Event "seitegesetzt" (core.js)
