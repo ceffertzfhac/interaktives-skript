@@ -335,7 +335,23 @@ sich als Gesten nicht stören, sind immer aktiv und brauchen keinen Schalter.
   Konsolenfehler.
 - [ ] **P13-8** Verifikation: DOM-Harness (Markierungen verändern
   Seitenzahl/Gl.-Nummern NICHT — kein Regression in numbering.js!) +
-  Sicht (Stufe 5, Freigabe „JA"). *(M)*
+  Sicht (Stufe 5, Freigabe „JA"). *(M)* — **Stand 2026-12-15:**
+  - [x] **P13-8a** Touch: emuliert (1024×768, CDP-Touch) markierte Tippen
+    Wort und Formelzeile, aber Ziehen scrollte nur (E1, Z2 auf dem iPad
+    tot). Behoben v2.2.1: im Modus `touch-action: pan-y pinch-zoom` auf
+    `#paper` und `pinch-zoom` auf abgesetzten Formeln; ein waagerechter
+    Finger-Strich markiert von Wortgrenze zu Wortgrenze
+    (`marker_wort.js`, Zeigerbewegung statt Textauswahl), in Formeln
+    markiert jeder Strich Zeilen; senkrecht im Text scrollt weiter, außerhalb
+    des Modus unverändert; mit Finger keine Systemauswahl/kein Kontextmenü
+    (`pointer: coarse`). Maus-Wege unverändert (Tests aus P13-3/P13-5
+    wiederholt).
+  - [ ] **P13-8b** DOM-Harness → steht als
+    `.claude/skills/v013-verifikation/scripts/marker_harness.mjs` (eigener
+    Commit).
+  - [ ] **P13-8c** Sicht am echten iPad und am Desktop durch den User,
+    Freigabe „JA“ (Stufe 5): Markieren per Finger und Stift, Leiste unten,
+    Farbleiste bei Auswahl gegen die Systemleiste von iPadOS, Druck.
 - [x] **P13-9** Einstellungs-Abschnitt „Markieren“ im Popover `#settings`
   (angelegt 2026-12-14 aus P13-0): Schalter „Reichweite“ (lokal/global —
   **steht seit P13-2**, v1.70.0),

@@ -55,6 +55,7 @@ const WORTZEICHEN = /[\p{L}\p{N}_'’-]/u;
 const regeln = [];          // globale Markierungen: { id, text, farbe }
 let zaehler = 0;
 let gezogen = false;        // diese Geste hat per Ziehen markiert: ihren Klick schlucken
+let finger = null;          // Touch-/Stift-Geste: { x, y, weit } (P13-8)
 
 function neue_id() { return "m" + Date.now().toString(36) + (zaehler++).toString(36); }
 
@@ -332,9 +333,38 @@ function uebernimmt(ziel) {
     return markierbar(ziel);
 }
 
-function bei_pointerup() {
+// TOUCH (P13-8): ein Finger erzeugt beim Ziehen keine Textauswahl, er
+// scrollt. Im Modus lässt marker.css auf dem Text darum nur senkrechtes
+// Scrollen und Zoomen zu (touch-action: pan-y pinch-zoom); ein waagerechter
+// Strich kommt so als Zeigerbewegung an und markiert von der Wortgrenze am
+// Startpunkt bis zu der am Endpunkt. Ein senkrechter Strich scrollt weiter
+// (der Browser meldet pointercancel). Tippen läuft wie mit der Maus über click.
+function strich_ende(e, farbe) {
+    const a = caret_bei(finger.x, finger.y), z = caret_bei(e.clientX, e.clientY);
+    if (!a || !z || !markierbar(a.knoten) || !markierbar(z.knoten)) return;
+    const r = document.createRange();
+    r.setStart(a.knoten, a.offset);
+    r.setEnd(a.knoten, a.offset);
+    const z_r = document.createRange();
+    z_r.setStart(z.knoten, z.offset);
+    if (r.compareBoundaryPoints(Range.START_TO_START, z_r) <= 0) r.setEnd(z.knoten, z.offset);
+    else { r.setStart(z.knoten, z.offset); r.setEnd(a.knoten, a.offset); }
+    if (!r.collapsed) markiere_bereich(r, farbe);
+}
+
+function bei_pointermove(e) {
+    if (finger && Math.hypot(e.clientX - finger.x, e.clientY - finger.y) > 8) finger.weit = true;
+}
+
+function bei_pointerup(e) {
     const farbe = aktive_markerfarbe();
     if (!farbe) return;
+    if (finger) {
+        const weit = finger.weit;
+        if (weit) { strich_ende(e, farbe); gezogen = true; }
+        finger = null;
+        if (weit) return;
+    }
     const sel = window.getSelection();
     if (!sel || sel.isCollapsed || !sel.rangeCount) return;
     const r = sel.getRangeAt(0).cloneRange();
@@ -346,7 +376,12 @@ function bei_pointerup() {
 
 // Jede neue Geste beginnt ohne geschluckten Klick — auch wenn auf ein Ziehen
 // über Elementgrenzen gar kein Klick folgte.
-function bei_pointerdown() { gezogen = false; }
+function bei_pointerdown(e) {
+    gezogen = false;
+    finger = null;
+    if (e.pointerType !== "mouse" && aktive_markerfarbe() && uebernimmt(e.target))
+        finger = { x: e.clientX, y: e.clientY, weit: false };
+}
 
 function bei_klick(e) {
     const farbe = aktive_markerfarbe();
@@ -360,6 +395,8 @@ function bei_klick(e) {
 
 export function init_marker_wort() {
     document.addEventListener("pointerdown", bei_pointerdown, true);
+    document.addEventListener("pointermove", bei_pointermove, true);
     document.addEventListener("pointerup", bei_pointerup, true);
+    document.addEventListener("pointercancel", () => { finger = null; }, true);
     document.addEventListener("click", bei_klick, true);
 }

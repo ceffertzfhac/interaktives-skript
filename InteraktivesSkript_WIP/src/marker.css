@@ -111,6 +111,22 @@
   cursor: pointer;
 }
 
+/* Touch im Modus (P13-8): ein Finger scrollt sonst nur. Auf dem Text bleibt
+   senkrechtes Scrollen und Zoomen, ein waagerechter Strich markiert
+   (marker_wort.js); in abgesetzten Formeln markiert jeder Strich Zeilen
+   (marker_formel.js), Scrollen geht daneben. Mausbedienung bleibt unberührt
+   (touch-action wirkt nur auf Touch). Mit Finger keine Systemauswahl und kein
+   Kontextmenü, die das Markieren überlagern würden. */
+:root[data-markier] #paper { touch-action: pan-y pinch-zoom; }
+:root[data-markier] #paper mjx-container[display="true"] { touch-action: pinch-zoom; }
+@media (pointer: coarse) {
+  :root[data-markier] #paper {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+
 /* ── Markierleiste (Antwort 3, B1) ───────────────────────────────────────────
    Erscheint, solange der Modus an ist, unten mittig im Fenster, OHNE
    Backdrop: man liest und markiert weiter, die Leiste bleibt stehen. Bis

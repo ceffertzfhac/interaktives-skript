@@ -274,6 +274,7 @@ function bei_klick(e) {
 }
 
 export function init_marker_formel() {
+    document.addEventListener("pointercancel", () => { start = null; }, true);
     document.addEventListener("pointerdown", bei_pointerdown, true);
     document.addEventListener("pointerup", bei_pointerup, true);
     document.addEventListener("click", bei_klick, true);
