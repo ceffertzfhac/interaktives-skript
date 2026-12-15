@@ -141,13 +141,16 @@ function eintraege_der_seite(seite) {
 function nach_alter(a, b) { return a.id < b.id ? -1 : a.id > b.id ? 1 : 0; }
 
 // Liest die Einträge der in dieser Sitzung hergestellten Seiten aus dem DOM
-// und übernimmt die übrigen unverändert.
-function erfasse() {
-    const behalte = e => !fertig.has(e.seite) || e.verwaist;
+// und übernimmt die übrigen unverändert. Mit `ids` nur diese Seiten (P13-8d:
+// eine Markierung ändert eine Seite; alle neu zu lesen kostete mit jeder
+// besuchten Seite mehr — 114 ms bei CPU ×4 nach zehn Seiten).
+function erfasse(ids) {
+    const neu_lesen = id => fertig.has(id) && (!ids || ids.has(id));
+    const behalte = e => !neu_lesen(e.seite) || e.verwaist;
     const neu = lokal.filter(behalte);
     const neuF = formeln.filter(behalte);
     document.querySelectorAll('#paper .chapter-page[data-typeset="1"]').forEach(seite => {
-        if (!fertig.has(seite.dataset.pageId)) return;
+        if (!neu_lesen(seite.dataset.pageId)) return;
         neu.push(...eintraege_der_seite(seite));
         neuF.push(...formel_eintraege(seite));
     });
@@ -161,7 +164,8 @@ function kopie() {
 
 function speichere() {
     zeitgeber = null;
-    erfasse();
+    nachziehen_sofort();
+    if (zeitgeber) { clearTimeout(zeitgeber); zeitgeber = null; }   // nachziehen plante neu
     const daten = { v: VERSION, lokal, global: globale_regeln(), formeln };
     try { localStorage.setItem(SPEICHER_KEY, JSON.stringify(daten)); }
     catch (err) { console.warn("[marker] Speichern fehlgeschlagen:", err); }
@@ -179,9 +183,33 @@ function merke_vorher() {
     if (verlauf.length > VERLAUF_MAX) verlauf.shift();
 }
 
-function bei_aenderung() {
+// P13-8d: die Farbe soll sofort stehen. Darum läuft nach einer Änderung im
+// selben Takt nur das Billige (Stand davor auf den Verlauf — der liegt schon
+// fertig in `letzter`); Einlesen, Kopie, Speichern folgen erst NACH dem
+// nächsten Zeichnen und nur für die gemeldeten Seiten (detail.seiten von
+// marker_wort.js/marker_formel.js). Wer den Stand braucht (Speichern,
+// Rückgängig, Export, Löschen …), zieht vorher nach (nachziehen_sofort).
+let offen = null;                  // Seiten-Ids mit ungelesener Änderung, null = keine
+
+function bei_aenderung(e) {
+    // Eine noch offene frühere Änderung hat das Signal "markervorher"
+    // (marker_wort.js::vorher) schon eingelesen, BEVOR diese ins DOM kam.
+    // Fehlte das Signal, verschmelzen beide zu EINEM Rückgängig-Schritt —
+    // lieber einen Schritt zu grob als einen falschen „Stand davor“.
+    const ids = e && e.detail && e.detail.seiten;
+    const neu = ids && ids.length ? ids : ["*"];
+    if (offen) { neu.forEach(id => offen.add(id)); return; }
     merke_vorher();
-    erfasse();
+    offen = new Set(neu);
+    zeige_verlauf();
+    requestAnimationFrame(() => setTimeout(nachziehen_sofort, 0));
+}
+
+function nachziehen_sofort() {
+    if (!offen) return;
+    const ids = offen.has("*") ? null : offen;
+    offen = null;
+    erfasse(ids);
     letzter = kopie();
     zeige_verlauf();
     plane_speichern();
@@ -210,7 +238,7 @@ function setze_stand(st) {
 
 // Neuer Stand mit Verlaufseintrag (Löschen, Import, Entfernen).
 function neuer_stand(st) {
-    erfasse();
+    nachziehen_sofort();
     merke_vorher();
     setze_stand(st);
 }
@@ -221,13 +249,14 @@ function zeige_verlauf() {
 
 // Letzte Markierung bzw. Löschung zurücknehmen (L5).
 export function rueckgaengig() {
+    nachziehen_sofort();
     if (!verlauf.length) return;
     setze_stand(verlauf.pop());
 }
 
 // ── Einstellungs-Abschnitt (P13-9) ──────────────────────────────────────────
 export function anzahl_markierungen() {
-    erfasse();
+    nachziehen_sofort();
     return lokal.length + formeln.length + globale_regeln().length;
 }
 
@@ -236,7 +265,7 @@ export function alle_loeschen() {
 }
 
 export function entferne_markierung(id) {
-    erfasse();
+    nachziehen_sofort();
     const st = kopie();
     st.lokal = st.lokal.filter(e => e.id !== id);
     st.formeln = st.formeln.filter(e => e.id !== id);
@@ -246,7 +275,7 @@ export function entferne_markierung(id) {
 
 // Inhalt der Exportdatei: derselbe Aufbau wie im Speicher, plus Zeitstempel.
 export function export_daten() {
-    erfasse();
+    nachziehen_sofort();
     return { v: VERSION, exportiert: new Date().toISOString(), ...kopie() };
 }
 
@@ -263,7 +292,7 @@ export function importiere(text) {
         global: (Array.isArray(d.global) ? d.global : []).filter(e => gueltig(e) && typeof e.text === "string"),
         formeln: (Array.isArray(d.formeln) ? d.formeln : []).filter(e => gueltig(e) && typeof e.tex === "string" && typeof e.seite === "string"),
     };
-    erfasse();
+    nachziehen_sofort();
     const st = kopie();
     const mische = (alt, dazu) => {
         const m = new Map(alt.map(e => [e.id, e]));
@@ -398,10 +427,11 @@ export function init_marker_speicher() {
     lade();
     document.addEventListener("seitegesetzt", e => stelle_her(e.detail.el));
     document.addEventListener("markerchange", bei_aenderung);
+    document.addEventListener("markervorher", nachziehen_sofort);
     document.addEventListener("keydown", bei_taste);
     letzter = kopie();
     // Ungespeicherte Änderung beim Verlassen nicht verlieren.
-    window.addEventListener("pagehide", () => { if (zeitgeber) { clearTimeout(zeitgeber); speichere(); } });
+    window.addEventListener("pagehide", () => { if (zeitgeber || offen) { clearTimeout(zeitgeber); speichere(); } });
 }
 
 // Für P13-9 (Liste im Einstellungs-Abschnitt): die verwaisten Einträge.

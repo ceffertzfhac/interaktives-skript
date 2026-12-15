@@ -30,6 +30,7 @@
 // Markierung verwaist (wie bei Wörtern, Antwort 5, V2).
 
 import { aktive_markerfarbe, reichweite, RADIERER } from './marker.js';
+import { vorher } from './marker_wort.js';
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 // Abgesetzte Formeln, die NICHT markierbar sind: laufende Figuren (M5),
@@ -41,11 +42,15 @@ const AUS_SEL = '.aspekt-figur, .eb, .stichwortverzeichnis, .titelblock';
 const RAND_X = 180, RAND_Y = 90, ECKE = 60;
 
 let zaehler = 0;
-let start = null;           // { mj, i }: Zeile, auf der die Geste begann
+let start = null;           // { mj, i, j }: Zeile, auf der die Geste begann, und die letzte unter dem Zeiger
 
 function neue_id() { return "f" + Date.now().toString(36) + (zaehler++).toString(36); }
 
-function melde() { document.dispatchEvent(new CustomEvent("markerchange")); }
+// detail.seiten: die Seite der Formel — marker_speicher.js liest nur sie neu (P13-8d).
+function melde(mj) {
+    const s = mj && mj.closest('.chapter-page');
+    document.dispatchEvent(new CustomEvent("markerchange", { detail: { seiten: s ? [s.dataset.pageId] : [] } }));
+}
 
 function knoten_art(el) { return el.getAttribute && el.getAttribute("data-mml-node"); }
 
@@ -172,22 +177,23 @@ function male(mj, z, k, farbe, mid, verweise) {
 function markiere(mj, a, b, farbe) {
     const z = zeilen(mj);
     if (!z.length) return;
+    vorher();                       // s. marker_wort.js::vorher
     if (farbe === RADIERER) {
         let weg = 0;
         for (let k = a; k <= b; k++) {
             const alt = markierung_von(z[k]);
             if (alt) { hebe_auf(alt.dataset.mid); weg++; }
         }
-        if (weg) melde();
+        if (weg) melde(mj);
         return;
     }
     if (a === b) {
         const alt = markierung_von(z[a]);
-        if (alt && alt.dataset.farbe === farbe) { hebe_auf(alt.dataset.mid); melde(); return; }   // L2
+        if (alt && alt.dataset.farbe === farbe) { hebe_auf(alt.dataset.mid); melde(mj); return; }   // L2
     }
     const verweise = reichweite() === "global";
     for (let k = a; k <= b; k++) male(mj, z, k, farbe, neue_id(), verweise);
-    melde();
+    melde(mj);
 }
 
 // ── Für marker_speicher.js ──────────────────────────────────────────────────
@@ -246,17 +252,56 @@ export function stelle_verweise_her(wurzel, eintraege) {
 // Muss VOR marker_wort.js registriert werden (main.js): pointerup einer
 // Formelgeste stoppt die übrigen Listener, damit marker_wort.js eine
 // Auswahl, die über den Formelrand hinausreicht, nicht als Wortgruppe färbt.
+// VORSCHAU während des Ziehens (P13-8d): die überstrichenen Zeilen bekommen
+// sofort eine halbtransparente Fläche (rect.marker_vorschau, eigene Klasse,
+// damit formel_eintraege sie nie für eine Markierung hält). Neu gezeichnet
+// nur, wenn sich die Zeile unter dem Zeiger ändert.
+function entferne_vorschau() {
+    document.querySelectorAll("rect.marker_vorschau").forEach(r => r.remove());
+}
+
+function zeige_vorschau(mj, a, b) {
+    entferne_vorschau();
+    const z = zeilen(mj);
+    const werkzeug = aktive_markerfarbe();
+    for (let k = Math.min(a, b); k <= Math.max(a, b); k++) {
+        const alt = markierung_von(z[k]);
+        const bb = alt ? null : z[k].getBBox();
+        const r = document.createElementNS(SVG_NS, "rect");
+        r.setAttribute("class", "marker_vorschau");
+        r.setAttribute("x", alt ? alt.getAttribute("x") : bb.x - RAND_X);
+        r.setAttribute("y", alt ? alt.getAttribute("y") : bb.y - RAND_Y);
+        r.setAttribute("width", alt ? alt.getAttribute("width") : bb.width + 2 * RAND_X);
+        r.setAttribute("height", alt ? alt.getAttribute("height") : bb.height + 2 * RAND_Y);
+        r.setAttribute("rx", ECKE);
+        r.dataset.farbe = werkzeug;
+        z[k].insertBefore(r, alt ? alt.nextSibling : z[k].firstChild);
+    }
+}
+
 function bei_pointerdown(e) {
     start = null;
     if (!aktive_markerfarbe() || e.button) return;
     const mj = abgesetzte_formel(e.target);
-    if (mj) start = { mj, i: zeile_bei(zeilen(mj), e.clientY) };
+    if (!mj) return;
+    const i = zeile_bei(zeilen(mj), e.clientY);
+    start = { mj, i, j: i };
+    zeige_vorschau(mj, i, i);
+}
+
+function bei_pointermove(e) {
+    if (!start) return;
+    const j = zeile_bei(zeilen(start.mj), e.clientY);
+    if (j === start.j) return;
+    start.j = j;
+    zeige_vorschau(start.mj, start.i, j);
 }
 
 function bei_pointerup(e) {
     if (!start) return;
     const { mj, i } = start;
     start = null;
+    entferne_vorschau();
     const farbe = aktive_markerfarbe();
     if (!farbe || !mj.isConnected) return;
     e.stopImmediatePropagation();
@@ -274,8 +319,9 @@ function bei_klick(e) {
 }
 
 export function init_marker_formel() {
-    document.addEventListener("pointercancel", () => { start = null; }, true);
+    document.addEventListener("pointercancel", () => { start = null; entferne_vorschau(); }, true);
     document.addEventListener("pointerdown", bei_pointerdown, true);
+    document.addEventListener("pointermove", bei_pointermove, true);
     document.addEventListener("pointerup", bei_pointerup, true);
     document.addEventListener("click", bei_klick, true);
 }

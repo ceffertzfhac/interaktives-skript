@@ -59,7 +59,23 @@ let finger = null;          // Touch-/Stift-Geste: { x, y, weit } (P13-8)
 
 function neue_id() { return "m" + Date.now().toString(36) + (zaehler++).toString(36); }
 
-function melde() { document.dispatchEvent(new CustomEvent("markerchange")); }
+// detail.seiten: die Seiten-Ids, deren lokale Markierungen sich geändert
+// haben — marker_speicher.js liest nur diese neu (P13-8d).
+function seite_von(n) {
+    if (typeof n === "string") return n;
+    const el = element_von(n);
+    const s = el && el.closest('.chapter-page');
+    return s ? s.dataset.pageId : null;
+}
+// VOR jeder Änderung am DOM: marker_speicher.js liest eine noch offene
+// frühere Änderung jetzt ein — danach stünde die neue schon mit im DOM
+// und gelangte in den „Stand davor“ (Rückgängig spränge eine zu weit).
+export function vorher() { document.dispatchEvent(new CustomEvent("markervorher")); }
+
+function melde(...knoten) {
+    const seiten = [...new Set(knoten.map(seite_von).filter(Boolean))];
+    document.dispatchEvent(new CustomEvent("markerchange", { detail: { seiten } }));
+}
 
 // ── Was darf gefärbt werden? ────────────────────────────────────────────────
 function element_von(n) { return n && (n.nodeType === 1 ? n : n.parentElement); }
@@ -266,14 +282,18 @@ function radiere_bereich(r) {
     element_von(r.commonAncestorContainer).querySelectorAll('mark.marker').forEach(m => {
         if (r.intersectsNode(m)) mids.add(m.dataset.mid);
     });
+    // Seiten vor dem Aufheben merken: danach hängen die <mark> nicht mehr im DOM
+    const seiten = [];
+    mids.forEach(mid => document.querySelectorAll('mark.marker[data-mid="' + mid + '"]').forEach(m => seiten.push(seite_von(m))));
     mids.forEach(hebe_auf);
-    if (mids.size) melde();
+    if (mids.size) melde(...seiten);
 }
 
 // Auch für marker_auswahl.js (schwebende Farbleiste, B2).
 export function markiere_bereich(r, farbe) {
     auf_wortgrenzen(r);
     if (r.collapsed) return;
+    vorher();
     if (farbe === RADIERER) { radiere_bereich(r); return; }
     const text = normal(r.toString());
     let mid = neue_id(), art = "lokal", regel = null;
@@ -284,9 +304,10 @@ export function markiere_bereich(r, farbe) {
         regeln.push(regel);
         art = "global";
     }
+    const start = r.startContainer, ende = r.endContainer;
     if (!wickle(r, farbe, mid, art) && !regel) return;
     if (regel) gesetzte_seiten().forEach(s => wende_an(s, regel));
-    melde();
+    melde(start, ende);
 }
 
 function caret_bei(x, y) {
@@ -303,7 +324,13 @@ function caret_bei(x, y) {
 
 function tippen(e, farbe) {
     const alt = e.target.closest('mark.marker');
-    if (alt && (alt.dataset.farbe === farbe || farbe === RADIERER)) { hebe_auf(alt.dataset.mid); melde(); return; }   // L2, L1
+    if (alt && (alt.dataset.farbe === farbe || farbe === RADIERER)) {   // L2, L1
+        const seiten = Array.from(document.querySelectorAll('mark.marker[data-mid="' + alt.dataset.mid + '"]'), seite_von);
+        vorher();
+        hebe_auf(alt.dataset.mid);
+        melde(...seiten);
+        return;
+    }
     if (farbe === RADIERER) return;
     const r = document.createRange();
     const mj = inline_formel(e.target);
@@ -339,9 +366,10 @@ function uebernimmt(ziel) {
 // Strich kommt so als Zeigerbewegung an und markiert von der Wortgrenze am
 // Startpunkt bis zu der am Endpunkt. Ein senkrechter Strich scrollt weiter
 // (der Browser meldet pointercancel). Tippen läuft wie mit der Maus über click.
-function strich_ende(e, farbe) {
-    const a = caret_bei(finger.x, finger.y), z = caret_bei(e.clientX, e.clientY);
-    if (!a || !z || !markierbar(a.knoten) || !markierbar(z.knoten)) return;
+// Bereich vom Startpunkt des Strichs bis (x, y), an Wortgrenzen eingerastet.
+function strich_bereich(x, y) {
+    const a = caret_bei(finger.x, finger.y), z = caret_bei(x, y);
+    if (!a || !z || !markierbar(a.knoten) || !markierbar(z.knoten)) return null;
     const r = document.createRange();
     r.setStart(a.knoten, a.offset);
     r.setEnd(a.knoten, a.offset);
@@ -349,17 +377,55 @@ function strich_ende(e, farbe) {
     z_r.setStart(z.knoten, z.offset);
     if (r.compareBoundaryPoints(Range.START_TO_START, z_r) <= 0) r.setEnd(z.knoten, z.offset);
     else { r.setStart(z.knoten, z.offset); r.setEnd(a.knoten, a.offset); }
-    if (!r.collapsed) markiere_bereich(r, farbe);
+    auf_wortgrenzen(r);
+    return r.collapsed ? null : r;
+}
+
+function strich_ende(e, farbe) {
+    const r = strich_bereich(e.clientX, e.clientY);
+    if (r) markiere_bereich(r, farbe);
+}
+
+// VORSCHAU während des Strichs (P13-8d): der Finger sieht sonst nichts, bis
+// er loslässt — die Maus hat dafür die (in marker.css eingefärbte) Auswahl.
+// Über die CSS Custom Highlight API wie die Suche (suche.js): kein Eingriff
+// ins DOM, also nichts aufzuräumen, falls die Geste abbricht. Höchstens ein
+// Neuberechnen je Bild. Ohne die API (Safari < 17.2) bleibt es beim Ergebnis
+// nach dem Loslassen.
+const VORSCHAU = "marker-vorschau";
+const HAT_HIGHLIGHT = typeof CSS !== "undefined" && CSS.highlights && typeof Highlight === "function";
+let vorschau_bild = 0;
+
+function vorschau(r) {
+    if (!HAT_HIGHLIGHT) return;
+    if (r) CSS.highlights.set(VORSCHAU, new Highlight(r));
+    else CSS.highlights.delete(VORSCHAU);
+}
+
+function vorschau_ende() {
+    cancelAnimationFrame(vorschau_bild);
+    vorschau_bild = 0;
+    vorschau(null);
 }
 
 function bei_pointermove(e) {
-    if (finger && Math.hypot(e.clientX - finger.x, e.clientY - finger.y) > 8) finger.weit = true;
+    if (!finger) return;
+    if (!finger.weit && Math.hypot(e.clientX - finger.x, e.clientY - finger.y) > 8) finger.weit = true;
+    if (!finger.weit || !HAT_HIGHLIGHT) return;
+    finger.bx = e.clientX;
+    finger.by = e.clientY;
+    if (vorschau_bild) return;
+    vorschau_bild = requestAnimationFrame(() => {
+        vorschau_bild = 0;
+        if (finger) vorschau(strich_bereich(finger.bx, finger.by));
+    });
 }
 
 function bei_pointerup(e) {
     const farbe = aktive_markerfarbe();
-    if (!farbe) return;
+    if (!farbe) { finger = null; vorschau_ende(); return; }
     if (finger) {
+        vorschau_ende();
         const weit = finger.weit;
         if (weit) { strich_ende(e, farbe); gezogen = true; }
         finger = null;
@@ -397,6 +463,6 @@ export function init_marker_wort() {
     document.addEventListener("pointerdown", bei_pointerdown, true);
     document.addEventListener("pointermove", bei_pointermove, true);
     document.addEventListener("pointerup", bei_pointerup, true);
-    document.addEventListener("pointercancel", () => { finger = null; }, true);
+    document.addEventListener("pointercancel", () => { finger = null; vorschau_ende(); }, true);
     document.addEventListener("click", bei_klick, true);
 }

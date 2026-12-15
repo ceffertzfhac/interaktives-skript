@@ -359,7 +359,7 @@ sich als Gesten nicht stören, sind immer aktiv und brauchen keinen Schalter.
     Erster Test des Users am iPad 2026-12-15 (v2.2.1): „Funktionalität ist
     da, nur fühlt sich das Markieren auf dem iPad nicht wirklich responsiv
     an“ → P13-8d; Freigabe steht aus.
-  - [ ] **P13-8d** *(angelegt 2026-12-15 aus P13-8c)* Markieren reagiert
+  - [x] **P13-8d** *(angelegt 2026-12-15 aus P13-8c)* Markieren reagiert
     am iPad träge. Messung (headless, 1024×768, Seite 1.1.7): das Färben
     selbst < 1 ms; die Speicher-/Rückgängig-Logik danach läuft SYNCHRON vor
     dem Zeichnen (`marker_speicher.js::bei_aenderung` → `erfasse()` liest
@@ -367,7 +367,25 @@ sich als Gesten nicht stören, sind immer aktiv und brauchen keinen Schalter.
     14 ms normal, 57 ms bei CPU ×4, 114 ms bei CPU ×4 nach zehn besuchten
     Seiten — wächst mit der Sitzung. Möglicher zweiter Anteil: beim Ziehen
     keine sichtbare Vorschau, Farbe erst nach dem Loslassen. Welcher Anteil
-    gemeint ist, klärt Claude mit dem User, bevor umgebaut wird.
+    gemeint ist, klärt Claude mit dem User, bevor umgebaut wird. — Der User
+    nannte beide. **Erledigt 2026-12-15 (v2.3.1):** (A) nach einer Änderung
+    läuft im selben Takt nur das Ablegen des schon fertigen Stands auf den
+    Verlauf; Einlesen, Kopie und Speichern folgen nach dem nächsten Zeichnen
+    und nur für die gemeldeten Seiten (`markerchange` trägt
+    `detail.seiten`). Vor jeder DOM-Änderung meldet `marker_wort.js::vorher`
+    das Event `markervorher`, damit eine noch offene Änderung eingelesen ist,
+    bevor die nächste im DOM steht (sonst sprang Rückgängig einen Schritt zu
+    weit — beim Bau gefunden). Synchron vor dem Zeichnen jetzt 0,8 / 2,4 /
+    3,6 ms statt 14 / 57 / 114 ms (normal / CPU ×4 / CPU ×4 nach zehn
+    Seiten). (B) Vorschau während der Geste in der aktiven Farbe: Finger im
+    Text über die CSS Custom Highlight API (`marker-vorschau`, kein
+    DOM-Eingriff; Safari ab 17.2), Maus über die eingefärbte `::selection`,
+    Formelzeilen als halbtransparente `rect.marker_vorschau`; Radierer grau
+    mit Durchstreichung. Geprüft: Vorschau während des Strichs da, danach
+    weg, beim Scrollen keine; fünf Markierungen im selben Takt → fünf
+    Rückgängig-Schritte; alle Tests aus P13-3/5/9/7/N1 und `marker_harness`
+    über alle Seiten grün. Ob es sich am iPad jetzt flüssig anfühlt, zeigt
+    P13-8c.
 - [x] **P13-9** Einstellungs-Abschnitt „Markieren“ im Popover `#settings`
   (angelegt 2026-12-14 aus P13-0): Schalter „Reichweite“ (lokal/global —
   **steht seit P13-2**, v1.70.0),

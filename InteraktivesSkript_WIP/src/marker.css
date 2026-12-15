@@ -103,6 +103,29 @@
 .marker_zeile[data-farbe="blau"]   { fill: var(--marker-blau); }
 .marker_zeile[data-farbe="lila"]   { fill: var(--marker-lila); }
 
+/* VORSCHAU während einer Geste (P13-8d): was gleich markiert wird, zeigt
+   sich schon beim Ziehen in der aktiven Farbe — Maus: die Textauswahl
+   selbst, Finger: ein Highlight (marker_wort.js), Formelzeilen: halbtrans-
+   parente Fläche (marker_formel.js). Der Radierer zeigt Grau mit Strich. */
+.marker_vorschau { opacity: .55; fill: var(--ink-4); }
+.marker_vorschau[data-farbe="gelb"]   { fill: var(--marker-gelb); }
+.marker_vorschau[data-farbe="orange"] { fill: var(--marker-orange); }
+.marker_vorschau[data-farbe="pink"]   { fill: var(--marker-pink); }
+.marker_vorschau[data-farbe="gruen"]  { fill: var(--marker-gruen); }
+.marker_vorschau[data-farbe="blau"]   { fill: var(--marker-blau); }
+.marker_vorschau[data-farbe="lila"]   { fill: var(--marker-lila); }
+:root[data-markier="gelb"]   #paper ::selection, :root[data-markier="gelb"]   ::highlight(marker-vorschau) { background-color: var(--marker-gelb); }
+:root[data-markier="orange"] #paper ::selection, :root[data-markier="orange"] ::highlight(marker-vorschau) { background-color: var(--marker-orange); }
+:root[data-markier="pink"]   #paper ::selection, :root[data-markier="pink"]   ::highlight(marker-vorschau) { background-color: var(--marker-pink); }
+:root[data-markier="gruen"]  #paper ::selection, :root[data-markier="gruen"]  ::highlight(marker-vorschau) { background-color: var(--marker-gruen); }
+:root[data-markier="blau"]   #paper ::selection, :root[data-markier="blau"]   ::highlight(marker-vorschau) { background-color: var(--marker-blau); }
+:root[data-markier="lila"]   #paper ::selection, :root[data-markier="lila"]   ::highlight(marker-vorschau) { background-color: var(--marker-lila); }
+:root[data-markier="radierer"] #paper ::selection,
+:root[data-markier="radierer"] ::highlight(marker-vorschau) {
+  background-color: var(--surface-3);
+  text-decoration: line-through;
+}
+
 /* Im Modus beginnt in einer abgesetzten Formel keine Textauswahl: Ziehen
    wählt dort Zeilen (Z2), nicht den umgebenden Text. */
 :root[data-markier] #paper mjx-container[display="true"] {
