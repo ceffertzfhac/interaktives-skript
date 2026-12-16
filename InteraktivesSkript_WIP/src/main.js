@@ -26,7 +26,7 @@ import { init_marker_formel } from './marker_formel.js';
 import { init_marker_speicher, rueckgaengig } from './marker_speicher.js';
 import { init_marker_auswahl, markiere_auswahl } from './marker_auswahl.js';
 import { init_marker_einstellungen, marker_einstellung } from './marker_einstellungen.js';
-import { init_notizbuch, toggle_notizbuch, schliesse_notizbuch } from './notizbuch.js';
+import { init_notizbuch, toggle_notizbuch, schliesse_notizbuch, notizbuch_aktion } from './notizbuch.js';
 import { toggle_aspekt, close_aspekt_overlay, toggle_analyse, toggle_panel_left, buildKreisbahnFig, apply_farbwoerter } from './figures/aspekt_kreisbahn.js';
 import { buildWegZeitFig } from './figures/aspekt_weg_zeit.js';
 import { buildWinkelZeitFig } from './figures/aspekt_winkel_zeit.js';
@@ -382,6 +382,12 @@ function dispatch_click(e) {
         case "druck_markierungen": toggle_druck_markierungen(); break;
         case "marker_einstellung": marker_einstellung(el); break;
         case "notizbuch": toggle_notizbuch(); break;
+        case "notizbuch_eintrag":
+        case "notizbuch_zurueck":
+        case "notizbuch_zurueck_weg":
+        case "notizbuch_farben":
+        case "notizbuch_farbe":
+        case "notizbuch_satz": notizbuch_aktion(el); break;
         case "marker_rueckgaengig": rueckgaengig(); break;
         case "marker_auswahl": markiere_auswahl(el.dataset.arg); break;
         default: break;

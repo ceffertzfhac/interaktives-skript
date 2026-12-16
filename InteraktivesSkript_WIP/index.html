@@ -172,7 +172,7 @@
                  alt="Lehr- und Forschungsgebiet Physik, Fachbereich 8">
             <div id="header_brand">
                 <span id="header_eyebrow">FH Aachen · FB 8 · Physik</span>
-                <span id="span_title">Interaktives <br class="title-narrow-br">Skript <span id="header_version">v2.3.2</span><!-- Deutlich sichtbarer Hinweis, dass Umsetzung UND Inhalte Prototyp sind
+                <span id="span_title">Interaktives <br class="title-narrow-br">Skript <span id="header_version">v2.4.0</span><!-- Deutlich sichtbarer Hinweis, dass Umsetzung UND Inhalte Prototyp sind
                      (Nutzervorgabe). Details im Kontakt-Kasten und in DISCLAIMER.md. --><span id="header_prototyp" title="Prototyp: Umsetzung und Inhalte sind vorlaeufig und ungeprueft">Prototyp</span></span>
                 <span id="header_author">Prof. Dr. rer. nat. C. Effertz</span>
             </div>
@@ -310,6 +310,23 @@
                         <ul id="marker_verwaist_liste" class="marker_verwaist_liste"></ul>
                     </div>
                 </div>
+                <!-- Notizbuch (P13-N2): Schalter NA3 und NE2, Bedienung in src/notizbuch.js -->
+                <div class="settings_section">
+                    <div class="settings_section_label">Notizbuch</div>
+                    <div class="marker_wahl_titel">Ins Notizbuch</div>
+                    <div class="marker_wahl_gruppe" role="group" aria-label="Welche Farben ins Notizbuch gehen">
+                        <button type="button" class="marker_wahl" data-action="notizbuch_farben" data-arg="alle" aria-pressed="true">Alle Farben</button>
+                        <button type="button" class="marker_wahl" data-action="notizbuch_farben" data-arg="auswahl" aria-pressed="false">Ausgewählte Farben</button>
+                    </div>
+                    <div id="nb_farbwahl" class="nb_farbwahl" role="group" aria-label="Farben im Notizbuch" hidden></div>
+                    <p class="settings_hint">Mit ausgewählten Farben bekommen die Farben eine Bedeutung, etwa Grün für Definitionen; die übrigen Markierungen bleiben im Text, erscheinen aber nicht im Notizbuch.</p>
+                    <div class="marker_wahl_titel">Satz um die Markierung</div>
+                    <div class="marker_wahl_gruppe" role="group" aria-label="Satz um die Markierung zeigen">
+                        <button type="button" class="marker_wahl" data-action="notizbuch_satz" data-arg="an" aria-pressed="true">An</button>
+                        <button type="button" class="marker_wahl" data-action="notizbuch_satz" data-arg="aus" aria-pressed="false">Aus</button>
+                    </div>
+                    <p class="settings_hint">Zeigt im Notizbuch den Satz, in dem ein markiertes Wort steht, grau um die Markierung.</p>
+                </div>
                 <div class="settings_section">
                     <div class="settings_section_label">Textgröße</div>
                     <div id="text_size_controls" aria-label="Textgröße">
@@ -400,6 +417,14 @@
                 </div>
                 <div id="notizbuch_content"></div>
             </div>
+        </div>
+        <!-- Rueckweg nach einem Sprung aus dem Notizbuch (P13-N2, NS2), src/notizbuch_sprung.js -->
+        <div id="nb_rueckweg" hidden>
+            <button type="button" class="nb_rueckweg_knopf" data-action="notizbuch_zurueck">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                Zurück zum Notizbuch
+            </button>
+            <button type="button" class="nb_rueckweg_weg" data-action="notizbuch_zurueck_weg" aria-label="Rückweg ausblenden" data-tip="Ausblenden">✕</button>
         </div>
         <div id="kontakt" class="hidden">
             <!-- Das Emblem ein zweites Mal, groesser, ueber dem Kontakttext

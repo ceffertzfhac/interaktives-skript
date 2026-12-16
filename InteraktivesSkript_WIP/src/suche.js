@@ -167,6 +167,55 @@ function markiere(el, anfrage) {
     CSS.highlights.set('suchtreffer', new Highlight(...bereiche));
 }
 
+// ── Satz um eine Markierung (Notizbuch, P13-N2, NE2) ───────────────────────
+// Der Index kennt jeden Textblock jeder Seite, auch nie besuchter — darum
+// sucht das Notizbuch den Satz hier statt im DOM. Gewählt wird unter allen
+// Vorkommen von `text` auf der Seite das mit dem besten Kontext (`vor`/`nach`
+// aus dem Speicher des Textmarkers), dann bis zu den Satzgrenzen erweitert.
+// Satzende: . ! ? vor Leerzeichen und Großbuchstabe, nicht nach einer
+// Abkürzung („z. B. Die“, „Abb. 1.4“ zählen nicht).
+const ABKUERZUNG = /(?:^|[\s(])(?:z|B|d|h|bzw|vgl|Abb|Gl|Tab|ca|u|a|s|i|e|o|usw|evtl|ggf|bspw|Nr|S|Kap|Abschn|Bsp|etc)$/;
+const SATZ_MAX = 220;
+function satzanfang(t, pos) {
+    for (let i = pos - 1; i > 0; i--) {
+        if (/[.!?]/.test(t[i - 1]) && t[i] === ' ' && /[A-ZÄÖÜ„]/.test(t[i + 1] || '') &&
+            !ABKUERZUNG.test(t.slice(Math.max(0, i - 9), i - 1))) return i + 1;
+    }
+    return 0;
+}
+function satzende(t, pos) {
+    for (let i = pos; i < t.length; i++) {
+        if (/[.!?]/.test(t[i]) && (i + 1 === t.length || (t[i + 1] === ' ' && /[A-ZÄÖÜ„]/.test(t[i + 2] || ''))) &&
+            !ABKUERZUNG.test(t.slice(Math.max(0, i - 8), i))) return i + 1;
+    }
+    return t.length;
+}
+function endung(a, b) { let n = 0; while (n < a.length && n < b.length && a[a.length - 1 - n] === b[b.length - 1 - n]) n++; return n; }
+function anfang(a, b) { let n = 0; while (n < a.length && n < b.length && a[n] === b[n]) n++; return n; }
+
+// Liefert { vor, nach } (Satzteile vor und nach `text`, ggf. mit „…“
+// gekürzt) oder null, wenn der Text auf der Seite nicht im Index steht.
+export function satz_um(seiten_id, text, vor, nach) {
+    if (!text) return null;
+    let beste = null, wert = -1;
+    index.forEach(b => {
+        if (b.seite.id !== seiten_id) return;
+        for (let i = b.text.indexOf(text); i >= 0; i = b.text.indexOf(text, i + 1)) {
+            const w = endung(b.text.slice(Math.max(0, i - 40), i), vor || '') +
+                      anfang(b.text.slice(i + text.length), nach || '');
+            if (w > wert) { wert = w; beste = { t: b.text, i }; }
+        }
+    });
+    if (!beste) return null;
+    const { t, i } = beste;
+    const a = satzanfang(t, i), e = satzende(t, i + text.length);
+    let v = t.slice(a, i), n = t.slice(i + text.length, e);
+    // Sehr lange Sätze an Wortgrenzen kürzen, die Markierung bleibt in der Mitte.
+    if (v.length > SATZ_MAX / 2) { v = v.slice(v.length - SATZ_MAX / 2); v = '… ' + v.slice(v.indexOf(' ') + 1); }
+    if (n.length > SATZ_MAX / 2) { n = n.slice(0, SATZ_MAX / 2); n = n.slice(0, n.lastIndexOf(' ')) + ' …'; }
+    return { vor: v, nach: n };
+}
+
 export function markierung_loeschen() {
     if (window.CSS && CSS.highlights) CSS.highlights.delete('suchtreffer');
 }

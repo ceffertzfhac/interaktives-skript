@@ -61,6 +61,7 @@ suche.js       Volltextsuche: init_suche() indiziert nach der Nummerierung und V
                Suchfeld des Inhaltsverzeichnisses (ui.js::toc_filter). Oeffnen per
                Lupe/Strg+K/„/" in ui.js::suche_oeffnen; Markierung an der Fundstelle
                ueber die CSS Custom Highlight API (kein DOM-Eingriff)
+               satz_um() liefert dem Notizbuch den Satz um eine Markierung aus dem Index
 stichworte.js  init_stichwortverzeichnis() — baut nach paginate() das Register
                (ch_Z_stichwortverzeichnis.html) aus allen [data-stichwort] der
                Kapitel (\point/\mar der Quelle, gesetzt von stichworte.py);
@@ -97,7 +98,13 @@ marker_einstellungen.js Abschnitt „Markieren“ im Popover: Export/Import (JSO
                Daten in marker_speicher.js, Aktualisierung über Event "markerstand"
 notizbuch.js   Notizbuch (P13-N): Vollbild-Ansicht wie das TOC (Rahmen geteilt, Inhalt
                in notizbuch.css), Taste „Notizbuch“, Suchfeld; baut beim Öffnen aus
-               marker_speicher.js::export_daten (keine eigene Kopie der Markierungen)
+               marker_speicher.js::export_daten (keine eigene Kopie der Markierungen);
+               Formelzeilen per MathJax.tex2svgPromise OHNE Nummer (eq_run_index bleibt
+               unberührt), Satz um ein Wort aus suche.js::satz_um; Schalter „Ins
+               Notizbuch“/„Satz um die Markierung“ im Popover-Abschnitt „Notizbuch“
+notizbuch_sprung.js Sprung aus dem Notizbuch zur Markierung (showPage + typeset_seite +
+               scrollToAnchor, Aufleuchten .nb-ziel), globale Markierung → Volltextsuche;
+               Rückweg-Taste #nb_rueckweg; importiert notizbuch.js nicht (zyklenfrei)
 figures/       s. figures/CLAUDE.md
 styles.css     Stile; darkmode.css wird geladen, aber `disabled`, und zur Laufzeit
 darkmode.css   umgeschaltet (toggle_darkmode über den <link id="darkmode_stylesheet">)

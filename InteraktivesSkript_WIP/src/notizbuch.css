@@ -70,3 +70,108 @@
 .nb_eintrag[data-farbe="gruen"]  .nb_zitat { background: var(--marker-gruen); }
 .nb_eintrag[data-farbe="blau"]   .nb_zitat { background: var(--marker-blau); }
 .nb_eintrag[data-farbe="lila"]   .nb_zitat { background: var(--marker-lila); }
+
+/* ── Einträge aus Markierungen (P13-N2) ──────────────────────────────────────
+   Der Eintrag ist ein Knopf (Sprung zur Stelle, NS1); verwaiste Einträge
+   haben keine Stelle und sind ein div. */
+.nb_knopf {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+button.nb_knopf { cursor: pointer; }
+.nb_eintrag:has(button.nb_knopf:hover) { border-color: var(--border-2); background: var(--surface-2); }
+button.nb_knopf:focus-visible { outline: 2px solid var(--teal); outline-offset: 6px; border-radius: 4px; }
+
+/* NE2: der Satz um die Markierung grau, die Markierung darin wie im Text. */
+.nb_satz {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+.nb_satz .nb_zitat { padding: 0 2px; }
+
+/* NE1: Formelzeile gesetzt; die Fläche in Markerfarbe umschließt sie wie
+   die Zeilenfläche im Text. Breite Formeln scrollen im Eintrag. */
+.nb_formel_gesetzt {
+  font-family: inherit;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 2px 10px;
+  border-radius: 4px;
+}
+.nb_formel_gesetzt mjx-container[display="true"] { margin: 0 !important; text-align: left !important; }
+
+/* NS1: die angesprungene Markierung leuchtet kurz auf — ein Ring in der
+   Akzentfarbe, weil die Fläche selbst die Markerfarbe trägt (vgl. .sw-ziel). */
+@keyframes nb-aufleuchten {
+  0%, 35% { box-shadow: 0 0 0 3px var(--teal); }
+  100%    { box-shadow: 0 0 0 3px transparent; }
+}
+@keyframes nb-aufleuchten-svg {
+  0%, 35% { stroke: var(--teal); }
+  100%    { stroke: transparent; }
+}
+mark.marker.nb-ziel { animation: nb-aufleuchten 2.4s ease-out; }
+rect.marker_zeile.nb-ziel { stroke-width: 70; animation: nb-aufleuchten-svg 2.4s ease-out; }
+@keyframes nb-zurueck { from { background: var(--teal-tint-2); } to { background: var(--surface); } }
+.nb_eintrag.nb-zurueck { animation: nb-zurueck 2.4s ease-out; }
+
+/* NS2: „Zurück zum Notizbuch“ unten links, im Stil der Markierleiste
+   (marker.css), die unten mittig sitzt — beide können zugleich stehen. */
+#nb_rueckweg {
+  position: fixed;
+  z-index: 39;
+  left: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 6px 24px rgba(0,0,0,.18);
+  font-family: var(--font-ui);
+}
+#nb_rueckweg[hidden] { display: none; }
+.nb_rueckweg_knopf,
+.nb_rueckweg_weg {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 4px 10px;
+  border: none;
+  border-radius: 7px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.nb_rueckweg_weg { padding: 4px 8px; color: var(--ink-3); font-weight: 400; }
+.nb_rueckweg_knopf:hover,
+.nb_rueckweg_weg:hover { background: var(--surface-3); }
+.nb_rueckweg_knopf:focus-visible,
+.nb_rueckweg_weg:focus-visible { outline: 2px solid var(--teal); outline-offset: 1px; }
+
+/* NA3: Farbknöpfe im Einstellungs-Abschnitt „Notizbuch“ (Stil .marker_farbe). */
+.nb_farbwahl { display: flex; gap: 8px; margin: 8px 0 2px; }
+.nb_farbwahl[hidden] { display: none; }
+.nb_farbwahl .marker_farbe[aria-pressed="false"] { opacity: .35; }
+
+@media print {
+  #nb_rueckweg { display: none !important; }
+}

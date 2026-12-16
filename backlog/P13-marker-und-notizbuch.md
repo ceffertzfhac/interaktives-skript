@@ -572,9 +572,41 @@ mehrere gewählte Varianten werden einstellbar):**
   `*`-Umgebung ohne `\label` (→ N2). Headless geprüft: Leerzustand, Esc,
   vier Einträge in zwei Gruppen in richtiger Reihenfolge, Suche, ✕, hell und
   dunkel, keine Konsolenfehler.
-- [ ] **P13-N2** Einträge aus Markierungen: automatisch (NA1), Farbauswahl
+- [x] **P13-N2** Einträge aus Markierungen: automatisch (NA1), Farbauswahl
   (NA3), verknüpft (NK1); Eintrag mit Zitat, Ort, Satz um die Markierung
-  (NE1–NE3), Sprung + Rückweg (NS1, NS2). *(M)*
+  (NE1–NE3), Sprung + Rückweg (NS1, NS2). *(M)* — **erledigt 2026-12-16
+  (v2.4.0):** NE1 Formelzeile gesetzt: `notizbuch.js::formel_zeile` nimmt die
+  Zeile aus dem gespeicherten TeX (Teilung an `\\` der obersten Ebene, ohne
+  `\label`/`\tag`/`\nonumber`, align-Zeile in `aligned`, alignat in
+  `alignedat`, equation ohne Umgebung) und setzt sie mit
+  `MathJax.tex2svgPromise` als losen Knoten — ohne Nummer, also ohne Aufruf
+  von `tagformat.number()`: `eq_run_index` und alle Gleichungsnummern
+  bleiben unberührt (headless verglichen); ohne MathJax oder bei Satzfehler
+  bleibt der TeX. NE2 Satz um ein markiertes Wort grau:
+  `suche.js::satz_um` sucht ihn im Index der Volltextsuche (kennt auch nie
+  besuchte Seiten), wählt das Vorkommen mit dem besten Kontext und erweitert
+  bis zu den Satzgrenzen (Abkürzungen wie „z. B.“, „Abb.“ ausgenommen,
+  über 110 Zeichen je Seite gekürzt); sonst der gespeicherte Kontext mit „…“.
+  Inline-Formeln im markierten Text stehen als „[Formel]“. NK1 gilt durch
+  die eine Quelle (N1). NS1: Eintrag ist ein Knopf; Sprung über
+  `showPage` + `typeset_seite` (danach stehen die Markierungen im DOM),
+  `scrollToAnchor` auf den Absatz um die Markierung (oder die Markierung,
+  wenn sie sonst unter der Fenstermitte stünde), Aufleuchten als Ring in
+  Teal (`.nb-ziel`, Wort und Formelzeile); globale Markierungen öffnen die
+  Volltextsuche mit ihrem Wortlaut; verwaiste haben keinen Knopf. NS2:
+  „Zurück zum Notizbuch“ unten links (`#nb_rueckweg`,
+  `src/notizbuch_sprung.js`), öffnet das Notizbuch mit derselben Suche am
+  selben Eintrag (Fokus, kurzes Aufleuchten), schließt dabei eine offene
+  Suche; ✕ blendet ihn aus, Öffnen über die Taste ebenso. NA3 und NE2 als
+  Abschnitt „Notizbuch“ im Einstellungs-Popover (`skript_notizbuch_farben`,
+  `skript_notizbuch_satz`); „Ausgewählte Farben“ zeigt sechs Farbknöpfe,
+  zunächst alle an. Dabei gefunden und vorab behoben (v2.3.2, eigener
+  Commit): das Popover war schon seit P13-9 873 px hoch und bei 900 px
+  Fensterhöhe unten abgeschnitten, es scrollt jetzt in sich. Headless geprüft (1400×900): drei Einträge, Formel gesetzt,
+  Satz, Nummern unverändert, Sprung Wort/Formel mit Aufleuchten im Bild,
+  Rückweg mit Fokus, globale Suche (80 Treffer) und zurück, Schalter nach
+  Neuladen, Sprung auf eine nach dem Neuladen ungesetzte Seite, hell und
+  dunkel, keine Konsolenfehler.
 - [ ] **P13-N3** Notizen: an Markierungen (NF1), Randnotizen mit Symbol
   (NF2), freie Notizen (NF3); Text + Formeln `$…$` (NT1, NT2); Karten in der
   Marginalienspalte bzw. Symbol unter 1024 px (NO3). *(M)*
