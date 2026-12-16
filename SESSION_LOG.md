@@ -19,6 +19,14 @@ Mehrere Reviews pro Tag ergeben mehrere Einträge. Jeder Eintrag bleibt
 bei wenigen Zeilen.
 -->
 
+## 2026-12-15 – P13 Textmarker bis v2.3.1, Notizbuch-Grundgerüst (nachgeholt)
+- Ziel: P13 fortsetzen: Formelzeilen, Auswahl-UI, Farbreihen, Druck, Sichern, Touch, Verifikation, Notizbuch-Grundgerüst.
+- Erledigt: P13-3 Formelzeilen v1.72.0 (`0117f83`); P13-5 Radierer/Rückgängig/Farbleiste v1.73.0 (`1f46e7a`); v2.0.0 auf Ansage des Users, MAJOR-Regel in CLAUDE.md (`b5af3b8`); P13-6 Farbreihen je Palette v2.0.1 (`70e2ad9`); P13-7 Druck mit Markierungen v2.1.0 (`df0ab5e`); P13-9 Sichern/Alle löschen/verwaiste v2.2.0 (`16944dc`); P13-8a Finger-Ziehen v2.2.1 (`858c62c`); P13-8b Marker-Harness (`6b9bde8`); P13-N1 Notizbuch-Ansicht v2.3.0 (`266b344`); P13-8d träges Markieren v2.3.1 (`1725a2f`, `8f55551`); README je Stand (`5922921`, `536ed82`, `ae3b765`, `a64f3f3`); Design-System `dc169ac`…`3bc27bf`; Vault-Notiz „Markierfunktion wie ein Textmarker“ fortgeschrieben; alles gepusht, live v2.3.1.
+- Offen/Probleme: P13-8c Sicht am iPad/Desktop durch den User, Freigabe „JA“ steht aus (erster Test: „nicht wirklich responsiv“, darauf P13-8d); Formelzeilen im Notizbuch noch als TeX (→ P13-N2).
+- Nächster Schritt: P13-8c (iPad-Test des Users auf v2.3.1), parallel P13-N2 (Einträge aus Markierungen).
+- Regelprüfung: Gesprächsregeln (G1–G6, Push-Freigabe, Review-Frage) nicht prüfbar (nachgeholt). Eingehalten: Nur WIP; kleinschrittig (Feature, README, Doku je eigener Commit); Pages-Läufe grün, live v2.3.1 geprüft; Versionierung 1.72.0–2.3.1, MAJOR auf Ansage; README/Drift 7/7; keine Druckabweichung, keine neue Abbildung; Backlog je Commit mit Sub-Task-Zahl 11/6; Vault fortgeschrieben; Design-System je Gestaltungsänderung; kein Item abgeschlossen.
+- Stand: 8f55551
+
 ## 2026-12-14 – P13 Textmarker: Klärung, Grundgerüst, Markieren, Speichern
 - Ziel: P13 (Textmarker und Notizbuch) klären und die ersten Sub-Tasks umsetzen.
 - Erledigt: P13-0 und P13-N0 mit dem User geklärt, Varianten einstellbar (`ee8ec63`, `a104893`, `4fd6383`); P13-1 Markiermodus, sechs Farben, v1.69.0 (`d01546e`); P13-2 Wörter und Inline-Formeln lokal/global, v1.70.0 (`8148bf9`); P13-4 Speicherung, v1.71.0 (`7f5e09a`); P25-7/P25-8 angelegt, P25-8 Suchtreffer Teal, v1.70.1 (`2ad234d`, `303c436`); README (`fff7b97`); Design-System `148362d`, `872c32b`; Vault-Notizen „Markierfunktion wie ein Textmarker“, „Notizbuch als Sammelansicht der Markierungen“.
