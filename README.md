@@ -65,7 +65,9 @@ mitlaufen. Entstanden für die Physik-Vorlesung im Fachbereich 8 der
   sichern und wieder einspielen (v2.2.0). Mit dem Textmarker ist das Skript
   bei Version 2. Ein **Notizbuch** (seit v2.3.0, im Aufbau) zeigt alle
   Markierungen als Vollbild-Ansicht mit Suche, nach Abschnitt geordnet;
-  Sprung zur Stelle und eigene Notizen folgen (`BACKLOG.md`, P13-N).
+  seit v2.4.0 mit gesetzten Formelzeilen, dem Satz um ein markiertes Wort,
+  Sprung zur Stelle und zurück sowie einer Auswahl, welche Farben ins
+  Notizbuch gehen. Eigene Notizen folgen (`BACKLOG.md`, P13-N).
 - **Gemeinsame Gestaltung mit dem gedruckten Skript** (seit v1.48.0): dieselben
   Schriften wie im LaTeX-Satz (TeX Gyre Pagella und Heros — die OpenType-
   Fassungen von Palatino und Helvetica, selbst gehostet, kein Fremd-CDN), die
