@@ -70,7 +70,7 @@ export function init_suche() {
             const text = tex_lesbar(el.textContent).replace(/\s+/g, ' ').trim();
             if (text.length < MIN_LAENGE) return;
             const { f, k } = faltung(text);
-            index.push({ el, text, falt: f, karte: k, seite });
+            index.push({ el, text, falt: f, karte: k, seite, ...lesefassung(el.textContent) });
         });
     });
 
@@ -193,27 +193,48 @@ function satzende(t, pos) {
 function endung(a, b) { let n = 0; while (n < a.length && n < b.length && a[a.length - 1 - n] === b[b.length - 1 - n]) n++; return n; }
 function anfang(a, b) { let n = 0; while (n < a.length && n < b.length && a[n] === b[n]) n++; return n; }
 
-// Liefert { vor, nach } (Satzteile vor und nach `text`, ggf. mit „…“
-// gekürzt) oder null, wenn der Text auf der Seite nicht im Index steht.
+// Lesefassung eines Blocks wie beim Textmarker (marker_speicher.js): Leerraum
+// zusammengezogen, jede Inline-Formel ein Platzhalterzeichen; `tex` hält
+// deren Quelltext in Reihenfolge. Der Index entsteht vor dem ersten
+// MathJax-Lauf, die Formeln stehen also noch als \(…\) im Text.
+const FORMEL = '\ufffc';
+function lesefassung(roh) {
+    const tex = [];
+    const lese = roh.replace(/\\\((.*?)\\\)/gs, (_, t) => { tex.push(t.trim()); return FORMEL; })
+        .replace(/\s+/g, ' ').trim();
+    return { lese, tex };
+}
+const zahl_formeln = s => s.split(FORMEL).length - 1;
+
+// Liefert { vor, kern, nach, vorTex, kernTex, nachTex } — Satzteile vor und
+// nach `text`, `text` selbst, je mit dem TeX ihrer Inline-Formeln (Platzhalter
+// in Reihenfolge) — oder null, wenn der Text auf der Seite nicht im Index
+// steht. `text`, `vor`, `nach` in der Lesefassung des Textmarkers.
 export function satz_um(seiten_id, text, vor, nach) {
     if (!text) return null;
     let beste = null, wert = -1;
     index.forEach(b => {
         if (b.seite.id !== seiten_id) return;
-        for (let i = b.text.indexOf(text); i >= 0; i = b.text.indexOf(text, i + 1)) {
-            const w = endung(b.text.slice(Math.max(0, i - 40), i), vor || '') +
-                      anfang(b.text.slice(i + text.length), nach || '');
-            if (w > wert) { wert = w; beste = { t: b.text, i }; }
+        for (let i = b.lese.indexOf(text); i >= 0; i = b.lese.indexOf(text, i + 1)) {
+            const w = endung(b.lese.slice(Math.max(0, i - 40), i), vor || '') +
+                      anfang(b.lese.slice(i + text.length), nach || '');
+            if (w > wert) { wert = w; beste = { b, i }; }
         }
     });
     if (!beste) return null;
-    const { t, i } = beste;
-    const a = satzanfang(t, i), e = satzende(t, i + text.length);
-    let v = t.slice(a, i), n = t.slice(i + text.length, e);
+    const { b, i } = beste;
+    const t = b.lese, z = i + text.length;
+    let a = satzanfang(t, i), e = satzende(t, z);
     // Sehr lange Sätze an Wortgrenzen kürzen, die Markierung bleibt in der Mitte.
-    if (v.length > SATZ_MAX / 2) { v = v.slice(v.length - SATZ_MAX / 2); v = '… ' + v.slice(v.indexOf(' ') + 1); }
-    if (n.length > SATZ_MAX / 2) { n = n.slice(0, SATZ_MAX / 2); n = n.slice(0, n.lastIndexOf(' ')) + ' …'; }
-    return { vor: v, nach: n };
+    const halb = SATZ_MAX / 2;
+    let vorne = '', hinten = '';
+    if (i - a > halb) { a = i - halb; const l = t.indexOf(' ', a); a = l >= 0 && l < i ? l + 1 : a; vorne = '… '; }
+    if (e - z > halb) { e = z + halb; const r = t.lastIndexOf(' ', e); e = r > z ? r : e; hinten = ' …'; }
+    const n0 = zahl_formeln(t.slice(0, a)), n1 = n0 + zahl_formeln(t.slice(a, i)), n2 = n1 + zahl_formeln(text);
+    return {
+        vor: vorne + t.slice(a, i), kern: text, nach: t.slice(z, e) + hinten,
+        vorTex: b.tex.slice(n0, n1), kernTex: b.tex.slice(n1, n2), nachTex: b.tex.slice(n2, n2 + zahl_formeln(t.slice(z, e))),
+    };
 }
 
 export function markierung_loeschen() {

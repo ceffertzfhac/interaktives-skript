@@ -69,7 +69,6 @@ function eintraege() {
 }
 
 const farbname = id => (FARBEN.find(f => f.id === id) || {}).name || id;
-const lesbar = s => (s || "").split(FORMEL).join("[Formel]");
 
 // ── Formelzeile als TeX für sich ────────────────────────────────────────────
 // Teilt an \\ der obersten Ebene (nicht in {…} oder inneren Umgebungen wie
@@ -135,6 +134,48 @@ function setze_formel(platz, tex, zeile) {
 }
 
 // ── Ein Eintrag ─────────────────────────────────────────────────────────────
+// Text mit Platzhaltern in ein Element: Textstücke und Inline-Formeln, diese
+// erst als TeX, dann (async) gesetzt — tex2svgPromise ohne display, ohne Nummer.
+function mit_formeln(el, s, tex) {
+    s.split(FORMEL).forEach((stueck, k, alle) => {
+        if (stueck) el.append(stueck);
+        if (k === alle.length - 1) return;
+        const f = document.createElement("span");
+        f.className = "nb_inline";
+        const t = tex && tex[k];
+        f.textContent = t ? "\\(" + t + "\\)" : "[Formel]";
+        el.appendChild(f);
+        if (t) setze_inline(f, t);
+    });
+    return el;
+}
+
+function setze_inline(platz, tex) {
+    const mj = window.MathJax;
+    if (!(mj && mj.tex2svgPromise && mj.startup && mj.startup.promise)) return;
+    const schluessel = "inline\0" + tex;
+    const fertig = formel_cache.has(schluessel)
+        ? Promise.resolve(formel_cache.get(schluessel))
+        : mj.startup.promise.then(() => mj.tex2svgPromise(tex, { display: false }))
+            .then(k => { const gut = k && !k.querySelector('[data-mml-node="merror"]') ? k : null; formel_cache.set(schluessel, gut); return gut; })
+            .catch(() => { formel_cache.set(schluessel, null); return null; });
+    fertig.then(k => {
+        if (!k || !platz.isConnected) return;
+        platz.textContent = "";
+        platz.appendChild(k.cloneNode(true));
+    });
+}
+
+// Gespeicherter Kontext als Rückfall, an Wortgrenzen gekürzt (die 32 Zeichen
+// beginnen sonst mitten im Wort).
+function rueckfall(e) {
+    const v = e.vor || "", n = e.nach || "";
+    const vs = v.indexOf(" ");
+    const ns = n.lastIndexOf(" ");
+    return { vor: "… " + (vs >= 0 ? v.slice(vs + 1) : v).trimStart(), kern: e.text,
+             nach: (ns > 0 ? n.slice(0, ns) : n).trimEnd() + " …", vorTex: [], kernTex: [], nachTex: [] };
+}
+
 function zitat_el(e) {
     if (e.art === "formel") {
         const z = document.createElement("span");
@@ -144,17 +185,28 @@ function zitat_el(e) {
     }
     const z = document.createElement("span");
     z.className = "nb_zitat";
-    z.textContent = lesbar(e.text);
-    if (!satz_zeigen || e.art !== "wort") {
-        z.textContent = "„" + z.textContent + "“";
+    if (e.art !== "wort") {
+        z.textContent = "„" + e.text + "“";
         return z;
     }
-    // NE2: Satz grau, die Markierung darin auf ihrer Farbe.
-    const satz = (!e.text.includes(FORMEL) && satz_um(e.seite, e.text, e.vor, e.nach))
-        || { vor: "… " + lesbar(e.vor).trimStart(), nach: lesbar(e.nach).trimEnd() + " …" };
+    // Der Satz aus dem Index liefert auch das TeX der Inline-Formeln — für
+    // das Wort allein ebenso wie für den Satz (NE2).
+    const satz = satz_um(e.seite, e.text, e.vor, e.nach);
+    if (!satz_zeigen) {
+        z.append("„");
+        mit_formeln(z, e.text, satz && satz.kernTex);
+        z.append("“");
+        return z;
+    }
+    const st = satz || rueckfall(e);
+    mit_formeln(z, st.kern, st.kernTex);
     const s = document.createElement("span");
     s.className = "nb_satz";
-    s.append("„" + satz.vor, z, satz.nach + "“");
+    s.append("„");
+    mit_formeln(s, st.vor, st.vorTex);
+    s.appendChild(z);
+    mit_formeln(s, st.nach, st.nachTex);
+    s.append("“");
     return s;
 }
 

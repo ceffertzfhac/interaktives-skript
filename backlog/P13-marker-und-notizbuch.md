@@ -618,6 +618,18 @@ mehrere gewählte Varianten werden einstellbar):**
   Rückweg mit Fokus, globale Suche (80 Treffer) und zurück, Schalter nach
   Neuladen, Sprung auf eine nach dem Neuladen ungesetzte Seite, hell und
   dunkel, keine Konsolenfehler.
+  - [x] **P13-N2a** *(angelegt 2026-12-16 aus P13-8c)* Befund des Users am
+    iPad: eine Inline-Formel in einer markierten Wortgruppe erscheint im
+    Notizbuch als „[Formel]“; der Satz fehlte dann (Rückfall auf 32 Zeichen
+    Kontext, mitten im Wort beginnend). **Erledigt 2026-12-16 (v2.4.1):** der
+    Index der Volltextsuche führt je Block zusätzlich die Lesefassung des
+    Textmarkers (Inline-Formel = Platzhalter) samt TeX der Formeln
+    (`suche.js::lesefassung`); `satz_um` sucht darin und liefert Satzteile
+    und Markierung mit dem TeX ihrer Formeln. Das Notizbuch setzt sie mit
+    `tex2svgPromise` (inline, ohne Nummer), auch bei Schalter „Satz“ aus;
+    der Rückfall-Kontext beginnt und endet an Wortgrenzen. Headless geprüft
+    („die Zahl 24 000 betrachten“, Abschnitt 0.1: Formel gesetzt auf
+    Markerfläche, ganzer Satz) und P13-N2-Test erneut grün.
 - [ ] **P13-N3** Notizen: an Markierungen (NF1), Randnotizen mit Symbol
   (NF2), freie Notizen (NF3); Text + Formeln `$…$` (NT1, NT2); Karten in der
   Marginalienspalte bzw. Symbol unter 1024 px (NO3). *(M)*
