@@ -2194,6 +2194,12 @@ input[type="range"]::-moz-range-track {
     z-index: 41;
     padding: 14px 16px 16px;
     font-family: var(--font-ui);
+    /* Seit dem Abschnitt Markieren (P13-9) laenger als ein niedriges
+       Fenster: dann scrollt das Popover in sich, statt unten abgeschnitten
+       zu werden (bei 900 px Fensterhoehe ragte die Ansichtsbreite heraus). */
+    max-height: calc(100vh - 76px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
 }
 .settings_section + .settings_section {
     margin-top: 14px;
