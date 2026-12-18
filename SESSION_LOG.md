@@ -19,6 +19,14 @@ Mehrere Reviews pro Tag ergeben mehrere Einträge. Jeder Eintrag bleibt
 bei wenigen Zeilen.
 -->
 
+## 2026-12-16 – P13-N2 Notizbuch-Einträge, iPad-Befunde (nachgeholt)
+- Ziel: P13-N2 (Notizbuch-Einträge aus Markierungen) umsetzen und die Befunde aus dem iPad-Test (P13-8c) aufnehmen.
+- Erledigt: Einstellungs-Popover scrollt in sich, v2.3.2 (`2f39046`); P13-N2 Einträge mit Formel, Satz, Sprung und Rückweg, v2.4.0 (`18ec5e8`); README (`93cb473`); P13-8e/8f aus dem iPad-Test angelegt (`074dc9a`); P13-N2a Inline-Formeln im Notizbuch gesetzt, v2.4.1 (`af029c4`); Design-System `0de6b46`, `560fe8c`; Vault-Notiz „Notizbuch als Sammelansicht der Markierungen“ fortgeschrieben; gepusht bis `93cb473`, live v2.4.0.
+- Offen/Probleme: P13-8c Freigabe „JA“ steht aus; P13-8e (Vorschau in Safari) nur am Gerät prüfbar; P13-8f nach Test von v2.4.1 bestätigen oder schließen; `074dc9a`, `af029c4` und Design-System `560fe8c` nicht gepusht.
+- Nächster Schritt: iPad-Test des Users auf v2.4.1 (P13-8c/8e/8f), parallel P13-N3 (Notizen).
+- Regelprüfung: Gesprächsregeln (G1–G6, Push-Freigabe, Review-Frage) nicht prüfbar (nachgeholt). Eingehalten: Nur WIP; kleinschrittig (Fix, Feature, README, Backlog je eigener Commit); Pages-Lauf `93cb473` grün, live v2.4.0 geprüft; Versionierung 2.3.2/2.4.0/2.4.1; README/Drift 7/7; keine Druckabweichung, keine neue Abbildung; Backlog je Commit, Index 12/5 stimmt; Vault fortgeschrieben; Design-System je Gestaltungsänderung (Popover-Scroll ohne neue Gestaltung); kein Item abgeschlossen.
+- Stand: af029c4
+
 ## 2026-12-15 – P13 Textmarker bis v2.3.1, Notizbuch-Grundgerüst (nachgeholt)
 - Ziel: P13 fortsetzen: Formelzeilen, Auswahl-UI, Farbreihen, Druck, Sichern, Touch, Verifikation, Notizbuch-Grundgerüst.
 - Erledigt: P13-3 Formelzeilen v1.72.0 (`0117f83`); P13-5 Radierer/Rückgängig/Farbleiste v1.73.0 (`1f46e7a`); v2.0.0 auf Ansage des Users, MAJOR-Regel in CLAUDE.md (`b5af3b8`); P13-6 Farbreihen je Palette v2.0.1 (`70e2ad9`); P13-7 Druck mit Markierungen v2.1.0 (`df0ab5e`); P13-9 Sichern/Alle löschen/verwaiste v2.2.0 (`16944dc`); P13-8a Finger-Ziehen v2.2.1 (`858c62c`); P13-8b Marker-Harness (`6b9bde8`); P13-N1 Notizbuch-Ansicht v2.3.0 (`266b344`); P13-8d träges Markieren v2.3.1 (`1725a2f`, `8f55551`); README je Stand (`5922921`, `536ed82`, `ae3b765`, `a64f3f3`); Design-System `dc169ac`…`3bc27bf`; Vault-Notiz „Markierfunktion wie ein Textmarker“ fortgeschrieben; alles gepusht, live v2.3.1.
