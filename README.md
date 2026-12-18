@@ -70,7 +70,9 @@ mitlaufen. Entstanden für die Physik-Vorlesung im Fachbereich 8 der
   Notizbuch gehen. Seit v2.5.0 lassen sich dort eigene Notizen schreiben,
   zu einer Markierung oder frei, mit Formeln zwischen `$…$`; seit v2.6.0
   stehen sie auch als Karten am Seitenrand neben ihrer Markierung (auf dem
-  Tablet als Symbol). Randnotizen ohne Markierung folgen (`BACKLOG.md`,
+  Tablet als Symbol). Seit v2.7.0 bekommen die Farben auf Wunsch eigene
+  Namen (etwa Gelb = „noch lernen“), und `#tags` in Notizen lassen sich im
+  Notizbuch filtern. Randnotizen ohne Markierung folgen (`BACKLOG.md`,
   P13-N3c).
 - **Gemeinsame Gestaltung mit dem gedruckten Skript** (seit v1.48.0): dieselben
   Schriften wie im LaTeX-Satz (TeX Gyre Pagella und Heros — die OpenType-
