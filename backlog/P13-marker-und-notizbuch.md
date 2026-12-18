@@ -691,6 +691,15 @@ mehrere gewählte Varianten werden einstellbar):**
     Einstellungs-Abschnitt „Notizbuch“ (Voreinstellung an, gemerkt): aus
     blendet Karten und Symbole (`notiz_rand.js`) aus, die Notizen bleiben im
     Notizbuch.
+  - [ ] **P13-N3e** *(angelegt 2026-12-18, Befund des Users beim iPad-Test
+    von v2.7.0, Schritt 2: „im Handling umständlich“, Ursache A)* Rückgängig
+    ohne Tastatur nur über Schließen → Markiermodus → Rückgängig-Pfeil →
+    Öffnen. Abhilfe: eigener Rückgängig-Knopf in der Kopfleiste des
+    Notizbuchs (`marker_speicher.js::rueckgaengig`, gesperrt ohne Verlauf).
+  - [ ] **P13-N3f** *(angelegt 2026-12-18, derselbe Befund, Ursache C)*
+    Kein sichtbares Ende beim Schreiben einer Notiz (Speichern nur durch
+    Danebentippen). Abhilfe: Knopf „Fertig“ unter dem Textfeld (`notiz.js`),
+    gilt für Notizbuch und Randkarten.
 - [ ] **P13-N4** Bearbeiten/Löschen mit Rückgängig (NB1, NB2); Ordnen nach
   Ort/Farbe/Datum (NR1–NR3), Farbfilter (NR4), Volltextsuche (NR6). *(M)*
 - [ ] **P13-N5** Persistenz (NP1, NP3, NP5, Sicherungserinnerung NP4) +
