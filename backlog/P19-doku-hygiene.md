@@ -138,3 +138,11 @@ weiß es besser.**
   weiter. Rolle klären: Änderungshistorie (dann umbenennen, z. B.
   `CHANGES_aspekt_figuren.md`) oder abgeschlossene Begründungssammlung (dann
   einfrieren und Neues nur noch in die Modulköpfe).
+- [ ] **P19-6** *(angelegt 2026-12-18)* Lokaler Testserver: `python3 -m
+  http.server` hat eine Verbindungswarteschlange von 5; beim parallelen
+  Laden der vielen ES-Module brechen headless Läufe dann zeitweise mit
+  `ERR_CONNECTION_RESET`/`ERR_SOCKET_NOT_CONNECTED` ab (Ursache der
+  „sporadischen“ Ladehänger in P13-N3/N7 und im `marker_harness`). Mit
+  `ThreadingHTTPServer` und `request_queue_size = 128` liefen am 18.12.
+  alle Ladeproben fehlerfrei. In `CLAUDE.md` („Running it“) und im Skill
+  `v013-verifikation` einen kleinen Startbefehl dafür hinterlegen.
