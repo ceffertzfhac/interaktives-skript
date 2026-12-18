@@ -102,6 +102,12 @@ notizbuch.js   Notizbuch (P13-N): Vollbild-Ansicht wie das TOC (Rahmen geteilt, 
                Formelzeilen per MathJax.tex2svgPromise OHNE Nummer (eq_run_index bleibt
                unberührt), Satz um ein Wort aus suche.js::satz_um; Schalter „Ins
                Notizbuch“/„Satz um die Markierung“ im Popover-Abschnitt „Notizbuch“
+notiz.js       eine Notiz zeigen (Text, Formeln $…$/$$…$$ per tex2svgPromise, ohne
+               Nummer) und bearbeiten (Textfeld, Speichern beim Verlassen, leer =
+               löschen); kennt keine Ansicht. Notizen liegen im Stand von
+               marker_speicher.js (`notizen`, setze_notiz = ein Rückgängig-Schritt,
+               umhaenge() beim Übermalen); Notizbuch baut nur bei markerstand
+               detail.quelle "stand" neu
 notizbuch_sprung.js Sprung aus dem Notizbuch zur Markierung (showPage + typeset_seite +
                scrollToAnchor, Aufleuchten .nb-ziel), globale Markierung → Volltextsuche;
                Rückweg-Taste #nb_rueckweg; importiert notizbuch.js nicht (zyklenfrei)

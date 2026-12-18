@@ -633,6 +633,40 @@ mehrere gewählte Varianten werden einstellbar):**
 - [ ] **P13-N3** Notizen: an Markierungen (NF1), Randnotizen mit Symbol
   (NF2), freie Notizen (NF3); Text + Formeln `$…$` (NT1, NT2); Karten in der
   Marginalienspalte bzw. Symbol unter 1024 px (NO3). *(M)*
+  Begonnen 2026-12-18, geteilt in drei Schritte:
+  - [x] **P13-N3a** *(angelegt 2026-12-18)* Notizen im Notizbuch: an
+    Markierungen (NF1) und frei (NF3), Text + Formeln (NT1, NT2), Speicher,
+    Rückgängig, Sicherung. **Erledigt 2026-12-18 (v2.5.0):** Notizen liegen
+    im Stand von `marker_speicher.js` (`notizen`, ohne Versionssprung wie
+    `formeln`, NP1), also mit Rückgängig, Export, Import (zusammenführen,
+    ungültige verworfen); „Alle Markierungen löschen“ lässt sie stehen.
+    `setze_notiz` ist ein Rückgängig-Schritt, stellt aber keine Markierung
+    neu her. Eine Notiz an einer Markierung trägt deren Id und eine
+    Momentaufnahme des Zitats (NK1): radiert → Eintrag bleibt mit „Markierung
+    entfernt, die Notiz bleibt“; übermalt (neue Id) → `umhaenge()` hängt sie an
+    die Nachfolgerin mit gleichem Wortlaut an derselben Stelle, die Farbe
+    folgt. Neues Modul `src/notiz.js`: Darstellung mit `$…$`/`$$…$$` über
+    `tex2svgPromise` (ohne Nummer), `\$` als Dollar, Zeilenumbrüche bleiben;
+    Bearbeiten als Textfeld, Speichern beim Verlassen, Esc/Strg+Enter
+    beenden (Notizbuch bleibt offen, Fokus zurück auf die Notiz), leer =
+    löschen (Grundform von NB1; Löschen mit Rückfrage bleibt in N4). Im
+    Notizbuch „+ Notiz“ unter jedem Eintrag, „Neue Notiz“ oben, Gruppe
+    „Freie Notizen“ ganz oben (Antwort N5); Suche auch im Notiztext;
+    Einträge mit Notiz erscheinen auch in abgewählten Farben (NA3), weil die
+    Notiz eigener Inhalt ist. Rückgängig/Import bei offenem Notizbuch baut die
+    Ansicht neu (`markerstand` mit `detail.quelle`). Headless geprüft
+    (1400×900, hell und dunkel): Notiz mit gesetzter Formel, Esc, freie Notiz
+    mit Umbruch, Suche in Text und TeX, zweimal Strg+Z, Übermalen, Radieren,
+    Neuladen, Export → Löschen → Import, 947 Gleichungsnummern unverändert,
+    keine Konsolenfehler; `marker_harness` über 146 Seiten grün.
+  - [ ] **P13-N3b** *(angelegt 2026-12-18)* Karten am Rand (NO3): Notizen
+    der aktiven Seite als Karten in der rechten Marginalienspalte neben ihrer
+    Markierung (wie `.anmerkung`), unter 1024 px ein Symbol im Text, Tippen
+    öffnet die Notiz; Bearbeiten in der Karte über `notiz.js`.
+  - [ ] **P13-N3c** *(angelegt 2026-12-18)* Randnotizen (NF2) an einer
+    Stelle ohne Markierung (Absatz, Formel, Abbildung): Anlegen, Wiederfinden
+    wie die Markierungen (Wortlaut + Kontext bzw. TeX), Symbol am Rand und
+    Eintrag im Notizbuch. Wie man eine Randnotiz anlegt, mit dem User klären.
 - [ ] **P13-N4** Bearbeiten/Löschen mit Rückgängig (NB1, NB2); Ordnen nach
   Ort/Farbe/Datum (NR1–NR3), Farbfilter (NR4), Volltextsuche (NR6). *(M)*
 - [ ] **P13-N5** Persistenz (NP1, NP3, NP5, Sicherungserinnerung NP4) +

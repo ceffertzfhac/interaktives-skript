@@ -1,5 +1,5 @@
 // notizbuch.js — Notizbuch zum Textmarker (BACKLOG P13-N), Grundgerüst P13-N1,
-// Einträge aus Markierungen P13-N2.
+// Einträge aus Markierungen P13-N2, Notizen P13-N3.
 //
 // Eine Vollbild-Ansicht wie das Inhaltsverzeichnis (Antwort N4, NO1): Taste
 // „Notizbuch“ in der Kopfleiste, eigene Kopfleiste mit Suchfeld, Esc oder ✕
@@ -32,15 +32,24 @@
 // src/CLAUDE.md), sondern eine Umwandlung eines Strings in einen losen
 // Knoten. Ohne MathJax oder bei einem Satzfehler bleibt der TeX-Quelltext.
 //
-// Noch NICHT hier: Notizen (N3), Ordnen/Filtern/Bearbeiten (N4), Druck und
-// Export (N5). Skalierbarkeit (Antwort N8): aufgebaut wird erst beim Öffnen,
+// NOTIZEN (P13-N3, Antwort N2): unter jedem Eintrag „+ Notiz“ (NF1); eine
+// Notiz steht darunter und öffnet beim Tippen ihr Textfeld (notiz.js, Text
+// und Formeln $…$). Freie Notizen (NF3) über „Neue Notiz“, als eigene Gruppe
+// ganz oben (Antwort N5). Ein Eintrag mit Notiz erscheint auch, wenn seine
+// Farbe nicht ins Notizbuch geht (NA3) — die Notiz ist eigener Inhalt und
+// soll nicht still verschwinden; ist seine Markierung entfernt, steht das
+// gespeicherte Zitat mit Hinweis (NK1). Die Suche findet auch Notiztext.
+//
+// Noch NICHT hier: Karten am Rand und Randnotizen (N3b/N3c),
+// Ordnen/Filtern/Löschen mit Rückfrage (N4), Druck und Export (N5). Skalierbarkeit (Antwort N8): aufgebaut wird erst beim Öffnen,
 // ohne Listener je Eintrag (data-action über main.js).
 
 import { ge, show, hide } from './core.js';
 import { getPages } from './pages.js';
 import { toggle_body_scroll, toc } from './ui.js';
 import { FARBEN } from './marker.js';
-import { export_daten } from './marker_speicher.js';
+import { export_daten, alle_notizen, setze_notiz, neue_notiz_id } from './marker_speicher.js';
+import { notiz_text_el, bearbeite, setze_tex } from './notiz.js';
 import { satz_um } from './suche.js';
 import { springe_zu, suche_nach, zeige_rueckweg, verstecke_rueckweg, rueckweg } from './notizbuch_sprung.js';
 
@@ -57,15 +66,37 @@ export function notizbuch_offen() {
     return !!c && !c.classList.contains("hidden") && !c.classList.contains("toc_hiding");
 }
 
-// Einträge aus dem Markierungsstand, nur in den gewählten Farben (NA3).
+let aktuelle = new Map();       // Id → Eintrag der zuletzt gebauten Ansicht
+
+// Einträge aus dem Markierungsstand, nur in den gewählten Farben (NA3) — außer
+// sie tragen eine Notiz; dazu Notizen entfernter Markierungen (NK1) und freie
+// Notizen (NF3).
 function eintraege() {
     const d = export_daten();
+    const notizen = alle_notizen();
+    const an = new Map(notizen.filter(n => n.art === "markierung").map(n => [n.bezug, n]));
     const liste = [];
     d.global.forEach(g => liste.push({ art: "global", farbe: g.farbe, text: g.text, seite: null, id: g.id }));
     d.lokal.forEach(e => liste.push({ art: "wort", farbe: e.farbe, text: e.text, vor: e.vor, nach: e.nach,
                                       seite: e.seite, id: e.id, verwaist: !!e.verwaist }));
     d.formeln.forEach(e => liste.push({ art: "formel", farbe: e.farbe, text: e.tex, zeile: e.zeile, seite: e.seite, id: e.id, verwaist: !!e.verwaist }));
-    return farbwahl ? liste.filter(e => farbwahl.has(e.farbe)) : liste;
+    liste.forEach(e => { e.notiz = an.get(e.id) || null; an.delete(e.id); });
+    an.forEach(n => {
+        const z = n.zitat || { art: "wort", farbe: "gelb", text: "", seite: null };
+        liste.push({ art: z.art, farbe: z.farbe, text: z.text, vor: z.vor, zeile: z.zeile,
+                     seite: z.art === "global" ? null : z.seite, id: n.id, entfernt: true, notiz: n });
+    });
+    notizen.filter(n => n.art === "frei").forEach(n =>
+        liste.push({ art: "frei", farbe: "", text: "", seite: undefined, id: n.id, notiz: n }));
+    return farbwahl ? liste.filter(e => e.notiz || farbwahl.has(e.farbe)) : liste;
+}
+
+// Momentaufnahme des Zitats für eine Notiz (NK1).
+function zitat_von(e) {
+    const z = { art: e.art, farbe: e.farbe, text: e.text, seite: e.seite };
+    if (e.art === "formel") z.zeile = e.zeile;
+    if (e.art === "wort") z.vor = e.vor;
+    return z;
 }
 
 const farbname = id => (FARBEN.find(f => f.id === id) || {}).name || id;
@@ -150,21 +181,7 @@ function mit_formeln(el, s, tex) {
     return el;
 }
 
-function setze_inline(platz, tex) {
-    const mj = window.MathJax;
-    if (!(mj && mj.tex2svgPromise && mj.startup && mj.startup.promise)) return;
-    const schluessel = "inline\0" + tex;
-    const fertig = formel_cache.has(schluessel)
-        ? Promise.resolve(formel_cache.get(schluessel))
-        : mj.startup.promise.then(() => mj.tex2svgPromise(tex, { display: false }))
-            .then(k => { const gut = k && !k.querySelector('[data-mml-node="merror"]') ? k : null; formel_cache.set(schluessel, gut); return gut; })
-            .catch(() => { formel_cache.set(schluessel, null); return null; });
-    fertig.then(k => {
-        if (!k || !platz.isConnected) return;
-        platz.textContent = "";
-        platz.appendChild(k.cloneNode(true));
-    });
-}
+function setze_inline(platz, tex) { setze_tex(platz, tex, false); }
 
 // Gespeicherter Kontext als Rückfall, an Wortgrenzen gekürzt (die 32 Zeichen
 // beginnen sonst mitten im Wort).
@@ -210,15 +227,43 @@ function zitat_el(e) {
     return s;
 }
 
+// Notiz eines Eintrags bzw. „+ Notiz“ (NF1) in `platz`.
+function zeige_notiz(platz, e) {
+    platz.textContent = "";
+    const b = document.createElement("button");
+    b.type = "button";
+    b.dataset.action = "notiz_bearbeiten";
+    b.dataset.id = e.id;
+    if (e.notiz) {
+        b.className = "nb_notiz";
+        b.setAttribute("aria-label", "Notiz bearbeiten: " + e.notiz.text);
+        b.appendChild(notiz_text_el(e.notiz.text));
+    } else {
+        b.className = "nb_notiz_neu";
+        b.textContent = "+ Notiz";
+        b.setAttribute("aria-label", "Notiz zu dieser Markierung schreiben");
+    }
+    platz.appendChild(b);
+}
+
 function eintrag_el(e) {
     const li = document.createElement("li");
     li.className = "nb_eintrag";
     li.dataset.farbe = e.farbe;
     li.dataset.id = e.id;
-    // Verwaiste Einträge haben keine Stelle: kein Sprung, also kein Knopf.
-    const k = document.createElement(e.verwaist ? "div" : "button");
+    if (e.art === "frei") {
+        li.classList.add("nb_frei");
+        const platz = document.createElement("div");
+        platz.className = "nb_notiz_platz";
+        li.appendChild(platz);
+        zeige_notiz(platz, e);
+        return li;
+    }
+    // Verwaiste und entfernte Einträge haben keine Stelle: kein Sprung, also kein Knopf.
+    const ohne_stelle = e.verwaist || e.entfernt;
+    const k = document.createElement(ohne_stelle ? "div" : "button");
     k.className = "nb_knopf";
-    if (!e.verwaist) {
+    if (!ohne_stelle) {
         k.type = "button";
         k.dataset.action = "notizbuch_eintrag";
         k.dataset.id = e.id;
@@ -233,11 +278,49 @@ function eintrag_el(e) {
     info.textContent = farbname(e.farbe) +
         (e.art === "global" ? " · im ganzen Skript · Fundstellen suchen" : "") +
         (e.art === "formel" ? " · Formel, Zeile " + (e.zeile + 1) : "") +
-        (e.verwaist ? " · im Text nicht mehr gefunden" : "");
+        (e.verwaist ? " · im Text nicht mehr gefunden" : "") +
+        (e.entfernt ? " · Markierung entfernt, die Notiz bleibt" : "");
     k.appendChild(info);
     li.appendChild(k);
     if (e.art === "formel") setze_formel(zitat, e.text, e.zeile);
+    const platz = document.createElement("div");
+    platz.className = "nb_notiz_platz";
+    li.appendChild(platz);
+    zeige_notiz(platz, e);
     return li;
+}
+
+function enthaelt(e, f) {
+    return e.text.toLowerCase().includes(f) || (!!e.notiz && e.notiz.text.toLowerCase().includes(f));
+}
+
+function neue_notiz_knopf() {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "nb_neu";
+    b.dataset.action = "notiz_frei";
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>';
+    b.append("Neue Notiz");
+    b.setAttribute("aria-label", "Neue freie Notiz ohne Ort");
+    return b;
+}
+
+function gruppe_el(k, titel) {
+    const g = document.createElement("section");
+    g.className = "nb_gruppe";
+    g.dataset.gruppe = k;
+    const h = document.createElement("h3");
+    h.className = "nb_ort";
+    h.textContent = titel;
+    const ul = document.createElement("ul");
+    ul.className = "nb_liste";
+    g.append(h, ul);
+    return g;
+}
+
+function zeige_anzahl(gezeigt, alle, gefiltert) {
+    const anzahl = ge("notizbuch_anzahl");
+    if (anzahl) anzahl.textContent = gefiltert ? gezeigt + " von " + alle : alle + (alle === 1 ? " Eintrag" : " Einträge");
 }
 
 function baue(filter) {
@@ -247,11 +330,15 @@ function baue(filter) {
     const inner = document.createElement("div");
     inner.className = "nb_inner";
     ziel.appendChild(inner);
+    const leiste = document.createElement("div");
+    leiste.className = "nb_leiste";
+    leiste.appendChild(neue_notiz_knopf());
+    inner.appendChild(leiste);
     const alle = eintraege();
+    aktuelle = new Map(alle.map(e => [e.id, e]));
     const f = (filter || "").trim().toLowerCase();
-    const liste = f ? alle.filter(e => e.text.toLowerCase().includes(f)) : alle;
-    const anzahl = ge("notizbuch_anzahl");
-    if (anzahl) anzahl.textContent = f ? liste.length + " von " + alle.length : alle.length + (alle.length === 1 ? " Eintrag" : " Einträge");
+    const liste = f ? alle.filter(e => enthaelt(e, f)) : alle;
+    zeige_anzahl(liste.length, alle.length, !!f);
     if (!liste.length) {
         const leer = document.createElement("p");
         leer.className = "nb_leer";
@@ -259,37 +346,96 @@ function baue(filter) {
             ? "Kein Eintrag enthält „" + filter.trim() + "“."
             : farbwahl
                 ? "Keine Markierung in den Farben, die ins Notizbuch gehen (Einstellungen, Abschnitt Notizbuch)."
-                : "Noch keine Einträge. Was im Markiermodus markiert wird, erscheint hier, nach Abschnitt geordnet.";
+                : "Noch keine Einträge. Was im Markiermodus markiert wird, erscheint hier, nach Abschnitt geordnet; eigene Notizen ohne Ort über „Neue Notiz“.";
         inner.appendChild(leer);
         return;
     }
-    // Ordnung nach Ort: global zuerst, dann Seitenregister-Reihenfolge,
-    // innerhalb einer Seite in der Reihenfolge des Entstehens (Id).
+    // Ordnung nach Ort: freie Notizen zuerst (Antwort N5), dann global,
+    // dann Seitenregister-Reihenfolge, innerhalb einer Seite in der
+    // Reihenfolge des Entstehens (Id).
     const seiten = getPages();
     const rang = new Map(seiten.map((p, i) => [p.id, i]));
     const gruppen = new Map();
     liste.forEach(e => {
-        const k = e.seite === null ? "" : e.seite;
+        const k = gruppen_schluessel(e);
         if (!gruppen.has(k)) gruppen.set(k, []);
         gruppen.get(k).push(e);
     });
-    const schluessel = Array.from(gruppen.keys()).sort((a, b) =>
-        (a === "" ? -1 : rang.has(a) ? rang.get(a) : 1e9) - (b === "" ? -1 : rang.has(b) ? rang.get(b) : 1e9));
-    schluessel.forEach(k => {
-        const g = document.createElement("section");
-        g.className = "nb_gruppe";
-        const h = document.createElement("h3");
-        h.className = "nb_ort";
+    const platz = k => k === FREI ? -2 : k === "" ? -1 : rang.has(k) ? rang.get(k) : 1e9;
+    Array.from(gruppen.keys()).sort((a, b) => platz(a) - platz(b)).forEach(k => {
         const seite = seiten.find(p => p.id === k);
-        h.textContent = k === "" ? "Im ganzen Skript" : seite ? seite.title : k;
-        g.appendChild(h);
-        const ul = document.createElement("ul");
-        ul.className = "nb_liste";
-        // Ids beginnen mit einem Buchstaben je Art (m Wort, f Formel), dann der Zeit
+        const g = gruppe_el(k, k === FREI ? "Freie Notizen" : k === "" ? "Im ganzen Skript" : seite ? seite.title : k);
+        const ul = g.querySelector(".nb_liste");
+        // Ids beginnen mit einem Buchstaben je Art (m Wort, f Formel, n Notiz), dann der Zeit
         gruppen.get(k).sort((a, b) => (a.id.slice(1) < b.id.slice(1) ? -1 : 1)).forEach(e => ul.appendChild(eintrag_el(e)));
-        g.appendChild(ul);
         inner.appendChild(g);
     });
+}
+
+const FREI = "frei:";           // Gruppenschlüssel der freien Notizen (keine Seiten-Id)
+function gruppen_schluessel(e) { return e.art === "frei" ? FREI : e.seite === null ? "" : e.seite; }
+
+// ── Notizen bearbeiten (NF1, NF3) ───────────────────────────────────────────
+let speichert = false;          // eigene Änderung: markerstand nicht neu bauen
+
+function li_von(id) {
+    return document.querySelector('#notizbuch_content .nb_eintrag[data-id="' + CSS.escape(id) + '"]');
+}
+
+function bearbeite_eintrag(e) {
+    const li = li_von(e.id);
+    const platz = li && li.querySelector(".nb_notiz_platz");
+    if (!platz) return;
+    bearbeite(platz, e.notiz ? e.notiz.text : "", (text, grund) => {
+        const n = e.notiz
+            ? { ...e.notiz, text }
+            : e.art === "frei"
+                ? { id: e.id, art: "frei", text }
+                : { id: neue_notiz_id(), art: "markierung", bezug: e.id, zitat: zitat_von(e), text };
+        speichert = true;
+        try { setze_notiz(n); } finally { speichert = false; }
+        const leer = !text.trim();
+        if (leer && (e.art === "frei" || e.entfernt)) {
+            // Ohne Notiz bleibt von einem freien oder entfernten Eintrag nichts.
+            const g = li.closest(".nb_gruppe");
+            li.remove();
+            aktuelle.delete(e.id);
+            if (g && !g.querySelector(".nb_eintrag")) g.remove();
+            zeige_anzahl(aktuelle.size, aktuelle.size, false);
+            if (grund !== "blur") { const b = document.querySelector('#notizbuch_content .nb_neu'); if (b) b.focus({ preventScroll: true }); }
+            return;
+        }
+        e.notiz = leer ? null : { ...n, text: text.replace(/\s+$/, "") };
+        zeige_notiz(platz, e);
+        if (grund !== "blur") { const b = platz.querySelector("button"); if (b) b.focus({ preventScroll: true }); }
+    });
+}
+
+// NF3: neue freie Notiz oben in ihrer Gruppe, gleich im Textfeld.
+function neue_freie_notiz() {
+    const suche = ge("notizbuch_suche");
+    if (suche && suche.value) { suche.value = ""; baue(""); }
+    const inner = document.querySelector("#notizbuch_content .nb_inner");
+    if (!inner) return;
+    const leer = inner.querySelector(".nb_leer");
+    if (leer) leer.remove();
+    let g = inner.querySelector('.nb_gruppe[data-gruppe="' + FREI + '"]');
+    if (!g) {
+        g = gruppe_el(FREI, "Freie Notizen");
+        inner.querySelector(".nb_leiste").after(g);
+    }
+    const e = { art: "frei", farbe: "", text: "", id: neue_notiz_id(), notiz: null };
+    aktuelle.set(e.id, e);
+    g.querySelector(".nb_liste").appendChild(eintrag_el(e));
+    zeige_anzahl(aktuelle.size, aktuelle.size, false);
+    bearbeite_eintrag(e);
+}
+
+// Rückgängig, Import, Löschen ersetzen den ganzen Stand: Ansicht neu bauen.
+function bei_stand(ev) {
+    if (speichert || !notizbuch_offen() || !ev.detail || ev.detail.quelle !== "stand") return;
+    const suche = ge("notizbuch_suche");
+    baue(suche ? suche.value : "");
 }
 
 // ── Öffnen, Schließen ───────────────────────────────────────────────────────
@@ -399,6 +545,8 @@ export function notizbuch_aktion(el) {
             break;
         }
         case "notizbuch_zurueck": zurueck(); break;
+        case "notiz_bearbeiten": { const e = aktuelle.get(el.dataset.id); if (e) bearbeite_eintrag(e); break; }
+        case "notiz_frei": neue_freie_notiz(); break;
         case "notizbuch_zurueck_weg": rueckweg(); break;
         case "notizbuch_farben":
             // „ausgewählte“: zuerst alle sechs an, man nimmt weg, was nicht hinein soll
@@ -432,4 +580,5 @@ export function init_notizbuch() {
     zeige_einstellungen();
     const suche = ge("notizbuch_suche");
     if (suche) suche.addEventListener("input", () => baue(suche.value));
+    document.addEventListener("markerstand", bei_stand);
 }

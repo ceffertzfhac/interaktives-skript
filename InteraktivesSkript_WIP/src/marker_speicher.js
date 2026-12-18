@@ -5,9 +5,20 @@
 //   { v: 1,
 //     lokal:  [{ id, farbe, seite, text, vor, nach, verwaist? }],
 //     global: [{ id, farbe, text }],
-//     formeln: [{ id, farbe, seite, tex, nr, zeile, etikett?, verweise?, verwaist? }] }
-// `formeln` (P13-3) kam ohne Versionssprung dazu: ein Stand ohne den Schlüssel
-// liest sich als leere Liste.
+//     formeln: [{ id, farbe, seite, tex, nr, zeile, etikett?, verweise?, verwaist? }],
+//     notizen: [{ id, art: "markierung"|"frei", bezug?, zitat?, text, angelegt, geaendert }] }
+// `formeln` (P13-3) und `notizen` (P13-N3) kamen ohne Versionssprung dazu:
+// ein Stand ohne den Schlüssel liest sich als leere Liste.
+//
+// NOTIZEN (P13-N3, Antwort N2/NK1) liegen im selben Stand, damit Rückgängig,
+// Sicherung und Import sie ohne eigenen Weg mitnehmen (NP1). Eine Notiz an
+// einer Markierung trägt deren Id (`bezug`) und eine Momentaufnahme des
+// Zitats (`zitat`: art, farbe, text, seite, zeile?, vor?). Verschwindet die
+// Markierung, bleibt die Notiz stehen (NK1) — mit dem Zitat als Inhalt. Wird
+// eine Markierung übermalt (neue Farbe = neue Id), hängt umhaenge() die
+// Notiz an die Nachfolgerin mit demselben Wortlaut an derselben Stelle; so
+// folgt der Eintrag der Farbe. Eine Notizänderung ist ein Rückgängig-Schritt,
+// stellt aber keine Markierung neu her (neue_notizen).
 //
 // LOKALE Markierungen werden über ihren Wortlaut wiedergefunden, nicht über
 // DOM-Pfade: `text` ist der markierte Text, `vor`/`nach` je bis zu 32 Zeichen
@@ -70,6 +81,7 @@ const FORMEL = "￼";   // Platzhalter einer Inline-Formel in der Lesefassung
 
 let lokal = [];                    // alle lokalen Einträge (auch nicht geladener Seiten)
 let formeln = [];                  // alle Formelzeilen (ebenso)
+let notizen = [];                  // Notizen (P13-N3), s. Kopf
 const fertig = new Set();          // Seiten-Ids, die in dieser Sitzung wiederhergestellt sind
 let zeitgeber = null;
 const VERLAUF_MAX = 50;
@@ -156,17 +168,41 @@ function erfasse(ids) {
     });
     lokal = neu.sort(nach_alter);
     formeln = neuF.sort(nach_alter);
+    haenge_um();
+}
+
+// NK1: Notizen, deren Markierung fehlt, an eine Nachfolgerin hängen — gleicher
+// Wortlaut (bzw. Formelzeile) an derselben Stelle, bei mehreren die mit dem
+// gleichen Text davor. Ohne Nachfolgerin bleibt `bezug` stehen: kommt die
+// Markierung über Rückgängig zurück, gehört die Notiz wieder zu ihr.
+function haenge_um() {
+    const global = globale_regeln();
+    const ids = new Set([...lokal, ...formeln, ...global].map(e => e.id));
+    notizen.forEach(n => {
+        if (n.art !== "markierung" || ids.has(n.bezug) || !n.zitat) return;
+        const z = n.zitat;
+        let neu = null;
+        if (z.art === "wort") {
+            const k = lokal.filter(e => e.seite === z.seite && e.text === z.text);
+            neu = k.find(e => e.vor === z.vor) || k[0];
+        } else if (z.art === "formel") {
+            neu = formeln.find(e => e.seite === z.seite && e.tex === z.text && e.zeile === z.zeile);
+        } else if (z.art === "global") {
+            neu = global.find(g => g.text.toLowerCase() === z.text.toLowerCase());
+        }
+        if (neu && !notizen.some(m => m.bezug === neu.id)) { n.bezug = neu.id; z.farbe = neu.farbe; }
+    });
 }
 
 function kopie() {
-    return JSON.parse(JSON.stringify({ lokal, global: globale_regeln(), formeln }));
+    return JSON.parse(JSON.stringify({ lokal, global: globale_regeln(), formeln, notizen }));
 }
 
 function speichere() {
     zeitgeber = null;
     nachziehen_sofort();
     if (zeitgeber) { clearTimeout(zeitgeber); zeitgeber = null; }   // nachziehen plante neu
-    const daten = { v: VERSION, lokal, global: globale_regeln(), formeln };
+    const daten = { v: VERSION, lokal, global: globale_regeln(), formeln, notizen };
     try { localStorage.setItem(SPEICHER_KEY, JSON.stringify(daten)); }
     catch (err) { console.warn("[marker] Speichern fehlgeschlagen:", err); }
 }
@@ -176,7 +212,9 @@ function plane_speichern() {
     zeitgeber = setTimeout(speichere, 300);
 }
 
-function melde_stand() { document.dispatchEvent(new CustomEvent("markerstand")); }
+// detail.quelle "stand": der ganze Stand wurde ersetzt (Rückgängig, Import,
+// Löschen) — wer eine Ansicht daraus gebaut hat, baut sie neu (Notizbuch).
+function melde_stand(quelle) { document.dispatchEvent(new CustomEvent("markerstand", { detail: { quelle: quelle || "" } })); }
 
 function merke_vorher() {
     verlauf.push(letzter || kopie());
@@ -228,12 +266,13 @@ function stelle_alles_neu_her() {
 function setze_stand(st) {
     lokal = st.lokal;
     formeln = st.formeln;
+    notizen = st.notizen || [];
     setze_regeln(st.global);
     stelle_alles_neu_her();
     letzter = kopie();
     zeige_verlauf();
     plane_speichern();
-    melde_stand();
+    melde_stand("stand");
 }
 
 // Neuer Stand mit Verlaufseintrag (Löschen, Import, Entfernen).
@@ -260,8 +299,10 @@ export function anzahl_markierungen() {
     return lokal.length + formeln.length + globale_regeln().length;
 }
 
+// Notizen bleiben: an Markierungen mit ihrem Zitat (NK1), freie ohnehin.
 export function alle_loeschen() {
-    neuer_stand({ lokal: [], global: [], formeln: [] });
+    nachziehen_sofort();
+    neuer_stand({ lokal: [], global: [], formeln: [], notizen: kopie().notizen });
 }
 
 export function entferne_markierung(id) {
@@ -291,6 +332,7 @@ export function importiere(text) {
         lokal: (Array.isArray(d.lokal) ? d.lokal : []).filter(e => gueltig(e) && typeof e.text === "string" && typeof e.seite === "string"),
         global: (Array.isArray(d.global) ? d.global : []).filter(e => gueltig(e) && typeof e.text === "string"),
         formeln: (Array.isArray(d.formeln) ? d.formeln : []).filter(e => gueltig(e) && typeof e.tex === "string" && typeof e.seite === "string"),
+        notizen: (Array.isArray(d.notizen) ? d.notizen : []).filter(notiz_gueltig),
     };
     nachziehen_sofort();
     const st = kopie();
@@ -301,11 +343,51 @@ export function importiere(text) {
     };
     st.lokal = mische(st.lokal, neu.lokal);
     st.formeln = mische(st.formeln, neu.formeln);
+    st.notizen = mische(st.notizen, neu.notizen);
     // global: gleicher Text in anderer Id ersetzt die alte Regel (wie beim Markieren)
     const texte = new Set(neu.global.map(g => g.text.toLowerCase()));
     st.global = mische(st.global.filter(g => !texte.has(g.text.toLowerCase())), neu.global);
     neuer_stand(st);
-    return neu.lokal.length + neu.global.length + neu.formeln.length;
+    return neu.lokal.length + neu.global.length + neu.formeln.length + neu.notizen.length;
+}
+
+// ── Notizen (P13-N3) ────────────────────────────────────────────────────────
+const NOTIZ_ARTEN = ["markierung", "frei"];
+function notiz_gueltig(n) {
+    return n && typeof n.id === "string" && typeof n.text === "string" && NOTIZ_ARTEN.includes(n.art)
+        && (n.art !== "markierung" || typeof n.bezug === "string");
+}
+
+export function alle_notizen() {
+    nachziehen_sofort();
+    return JSON.parse(JSON.stringify(notizen));
+}
+
+let notiz_zaehler = 0;
+export function neue_notiz_id() { return "n" + Date.now().toString(36) + (notiz_zaehler++).toString(36); }
+
+// Legt an, ändert oder löscht (leerer Text) eine Notiz — ein Rückgängig-
+// Schritt, ohne die Markierungen neu herzustellen. `n` = { id, art, bezug?,
+// zitat?, text }. Liefert true, wenn sich etwas geändert hat.
+export function setze_notiz(n) {
+    nachziehen_sofort();
+    const text = (n.text || "").replace(/\s+$/, "");
+    const alt = notizen.find(m => m.id === n.id);
+    if (alt ? alt.text === text : !text) return false;
+    merke_vorher();
+    const jetzt = new Date().toISOString();
+    if (!text) notizen = notizen.filter(m => m.id !== n.id);
+    else if (alt) { alt.text = text; alt.geaendert = jetzt; if (n.zitat) alt.zitat = n.zitat; }
+    else {
+        const neu = { id: n.id, art: n.art, text, angelegt: jetzt, geaendert: jetzt };
+        if (n.art === "markierung") { neu.bezug = n.bezug; neu.zitat = n.zitat; }
+        notizen.push(neu);
+    }
+    letzter = kopie();
+    zeige_verlauf();
+    plane_speichern();
+    melde_stand("notiz");
+    return true;
 }
 
 function bei_taste(e) {
@@ -405,6 +487,7 @@ function lade() {
         lokal = Array.isArray(d.lokal) ? d.lokal : [];
         setze_regeln(Array.isArray(d.global) ? d.global : []);
         formeln = Array.isArray(d.formeln) ? d.formeln : [];
+        notizen = Array.isArray(d.notizen) ? d.notizen.filter(notiz_gueltig) : [];
     } catch (err) {
         // Nichts überschreiben, was sich nicht lesen ließ: zur Seite legen,
         // damit es von Hand (oder von einer späteren Version) zu retten ist.
@@ -412,6 +495,7 @@ function lade() {
         try { localStorage.setItem(SPEICHER_KEY + "_unlesbar", roh); } catch (_) {}
         lokal = [];
         formeln = [];
+        notizen = [];
     }
 }
 

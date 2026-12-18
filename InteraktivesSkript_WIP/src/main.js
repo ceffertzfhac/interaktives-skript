@@ -387,7 +387,9 @@ function dispatch_click(e) {
         case "notizbuch_zurueck_weg":
         case "notizbuch_farben":
         case "notizbuch_farbe":
-        case "notizbuch_satz": notizbuch_aktion(el); break;
+        case "notizbuch_satz":
+        case "notiz_bearbeiten":
+        case "notiz_frei": notizbuch_aktion(el); break;
         case "marker_rueckgaengig": rueckgaengig(); break;
         case "marker_auswahl": markiere_auswahl(el.dataset.arg); break;
         default: break;
