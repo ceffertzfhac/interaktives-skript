@@ -693,6 +693,13 @@ mehrere gewählte Varianten werden einstellbar):**
   Notizen“ (NX2). *(M)*
 - [ ] **P13-N6** Verifikation: DOM-Harness + Sicht (Stufe 5, Freigabe
   „JA"). *(M)*
+- [ ] **P13-N7** *(angelegt 2026-12-18, Wunsch des Users)* Farben eine
+  Bedeutung geben: Studierende benennen die Farben selbst, z. B. Gelb =
+  „Kinematik“, Rot = „noch lernen“, Grün = „nachfragen“ — oder statt dessen
+  Tags an Markierungen und Notizen (Frage des Users). Entscheidung
+  Farbnamen / Tags / beides steht aus. Berührt: Markierleiste (Name als
+  Tooltip), Notizbuch (Name statt Farbname, Farbfilter NR4, Ordnung nach
+  Farbe NR2), Sicherungsdatei, Druck. *(M)*
 
 ---
 
