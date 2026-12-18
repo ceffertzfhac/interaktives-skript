@@ -464,5 +464,9 @@ export function init_marker_wort() {
     document.addEventListener("pointermove", bei_pointermove, true);
     document.addEventListener("pointerup", bei_pointerup, true);
     document.addEventListener("pointercancel", () => { finger = null; vorschau_ende(); }, true);
+    // Finger-Strich im Modus: keine Systemauswahl (Lupe, Griffe), die den
+    // Strich überlagert. Früher per user-select: none, das aber in WebKit die
+    // Vorschau unsichtbar machte (P13-8e, s. marker.css).
+    document.addEventListener("selectstart", e => { if (finger && aktive_markerfarbe()) e.preventDefault(); }, true);
     document.addEventListener("click", bei_klick, true);
 }

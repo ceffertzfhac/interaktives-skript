@@ -138,16 +138,16 @@
    senkrechtes Scrollen und Zoomen, ein waagerechter Strich markiert
    (marker_wort.js); in abgesetzten Formeln markiert jeder Strich Zeilen
    (marker_formel.js), Scrollen geht daneben. Mausbedienung bleibt unberührt
-   (touch-action wirkt nur auf Touch). Mit Finger keine Systemauswahl und kein
-   Kontextmenü, die das Markieren überlagern würden. */
+   (touch-action wirkt nur auf Touch). Mit Finger kein Kontextmenü, das das
+   Markieren überlagern würde; die Systemauswahl unterbindet marker_wort.js
+   (selectstart während eines Finger-Strichs) — NICHT user-select: none:
+   WebKit malt auf solchem Text keine Custom Highlights, die Vorschau beim
+   Ziehen (::highlight(marker-vorschau)) bliebe auf dem iPad unsichtbar
+   (P13-8e, nachgestellt in Playwright-WebKit; Chrome malt sie). */
 :root[data-markier] #paper { touch-action: pan-y pinch-zoom; }
 :root[data-markier] #paper mjx-container[display="true"] { touch-action: pinch-zoom; }
 @media (pointer: coarse) {
-  :root[data-markier] #paper {
-    -webkit-user-select: none;
-    user-select: none;
-    -webkit-touch-callout: none;
-  }
+  :root[data-markier] #paper { -webkit-touch-callout: none; }
 }
 
 /* ── Markierleiste (Antwort 3, B1) ───────────────────────────────────────────

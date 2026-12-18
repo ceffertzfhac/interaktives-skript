@@ -359,6 +359,14 @@ sich als Gesten nicht stören, sind immer aktiv und brauchen keinen Schalter.
     Erster Test des Users am iPad 2026-12-15 (v2.2.1): „Funktionalität ist
     da, nur fühlt sich das Markieren auf dem iPad nicht wirklich responsiv
     an“ → P13-8d; Freigabe steht aus.
+    Zweiter Test des Users 2026-12-18 (v2.7.0, neun Schritte): Notiz an
+    Markierung OK; freie Notiz und Rückgängig OK, „im Handling umständlich“
+    → P13-N3e/N3f; Randkarte im Querformat OK; Symbol im schmalen Fenster
+    (Split View, das iPad ist hochkant breiter als 1024 px) OK; Farbnamen OK;
+    Tags OK; Umfärben/Radieren mit Notiz übersprungen (offen); Formel in
+    Wortgruppe OK (→ P13-8f); Vorschau beim Ziehen: Mac-Maus OK, iPad NOK
+    (→ P13-8e). Nebenbefunde: P13-8g, Wunsch P13-N3d. Freigabe „JA“ steht
+    weiter aus.
   - [x] **P13-8d** *(angelegt 2026-12-15 aus P13-8c)* Markieren reagiert
     am iPad träge. Messung (headless, 1024×768, Seite 1.1.7): das Färben
     selbst < 1 ms; die Speicher-/Rückgängig-Logik danach läuft SYNCHRON vor
@@ -386,17 +394,30 @@ sich als Gesten nicht stören, sind immer aktiv und brauchen keinen Schalter.
     Rückgängig-Schritte; alle Tests aus P13-3/5/9/7/N1 und `marker_harness`
     über alle Seiten grün. Ob es sich am iPad jetzt flüssig anfühlt, zeigt
     P13-8c.
-  - [ ] **P13-8e** *(angelegt 2026-12-16 aus P13-8c)* Befund des Users nach
+  - [x] **P13-8e** *(angelegt 2026-12-16 aus P13-8c)* Befund des Users nach
     dem Test von v2.4.0: „Vorschau während des Ziehens funktioniert auf
     iPad, Safari noch nicht“. Zu klären, welches Gerät und welcher Weg
     (Finger: `::highlight(marker-vorschau)`, Maus: `::selection`) betroffen
     ist; WebKit ist für Playwright auf diesem Mac nicht installiert, also
-    nur am Gerät prüfbar.
-  - [ ] **P13-8f** *(angelegt 2026-12-16 aus P13-8c)* Befund des Users: die
+    nur am Gerät prüfbar. — Test 2026-12-18: Mac-Safari mit Maus OK, iPad
+    mit Finger NOK. **Erledigt 2026-12-18 (v2.7.1):** Ursache in
+    Playwright-WebKit nachgestellt (jetzt installiert): WebKit malt Custom
+    Highlights nicht auf Text mit `user-select: none` (Minimalseite: mit
+    Regel keine Fläche, ohne Regel gelb; Chrome malt in beiden Fällen), und
+    genau diese Regel galt im Modus bei `pointer: coarse`. Jetzt dort nur
+    noch `-webkit-touch-callout: none`; die Systemauswahl während eines
+    Finger-Strichs unterbindet `marker_wort.js` per `selectstart`.
+    WebKit mit Touch-Emulation: Vorschau sichtbar, mit der alten
+    `marker.css` nicht; `marker_harness` grün. Ob iOS beim Strich jetzt
+    trotzdem Lupe oder Auswahlgriffe zeigt, klärt der nächste iPad-Test
+    (P13-8c).
+  - [x] **P13-8f** *(angelegt 2026-12-16 aus P13-8c)* Befund des Users: die
     Formel in einer markierten Wortgruppe „wird auch nicht korrekt
     markiert“. Im Notizbuch behoben mit P13-N2a; im Text färbt Chromium die
     Inline-Formel mit (`<mark>` um `mjx-container`). Offen, ob am iPad der
     Text gemeint ist — nach dem Test von v2.4.1 bestätigen oder schließen.
+    **Erledigt 2026-12-18:** im iPad-Test von v2.7.0 (Schritt 8) OK, im Text
+    und im Notizbuch.
   - [ ] **P13-8g** *(angelegt 2026-12-18, Nebenbefund des Users beim
     iPad-Test von v2.7.0)* Im Einstellungs-Popover kommt man auf dem iPad
     nicht bis ganz nach unten (Ansichtsbreite). Vermutete Ursache:
