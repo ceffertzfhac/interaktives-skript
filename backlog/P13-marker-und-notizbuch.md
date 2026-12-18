@@ -719,6 +719,12 @@ mehrere gewählte Varianten werden einstellbar):**
   Import, Neuladen, keine Konsolenfehler; Tests von N3a und N3b erneut grün.
   Bewusst offen für N4: Farbfilter (NR4) und Ordnung nach Farbe (NR2), die
   dann die Namen zeigen.
+- [ ] **P13-N8** *(angelegt 2026-12-18 aus P13-N7)* Vorgeschlagene
+  Bedeutungen: ein vom Lehrenden vorgegebener Satz von Farbnamen (etwa
+  Definition, Wichtig, noch lernen, nachfragen) als Voreinstellung bzw. per
+  Knopf „Vorschlag übernehmen“ — wie die Tag-Sätze, die Lehrende bei
+  Hypothesis vorgeben (Vault „Farbnamen und Tags beim Markieren“). Ob und
+  welcher Satz, entscheidet der User. *(S)*
 
 ---
 
