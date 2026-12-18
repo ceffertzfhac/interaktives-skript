@@ -397,6 +397,14 @@ sich als Gesten nicht stören, sind immer aktiv und brauchen keinen Schalter.
     markiert“. Im Notizbuch behoben mit P13-N2a; im Text färbt Chromium die
     Inline-Formel mit (`<mark>` um `mjx-container`). Offen, ob am iPad der
     Text gemeint ist — nach dem Test von v2.4.1 bestätigen oder schließen.
+  - [ ] **P13-8g** *(angelegt 2026-12-18, Nebenbefund des Users beim
+    iPad-Test von v2.7.0)* Im Einstellungs-Popover kommt man auf dem iPad
+    nicht bis ganz nach unten (Ansichtsbreite). Vermutete Ursache:
+    `#settings_panel` begrenzt die Höhe mit `calc(100vh - 76px)`; `100vh` ist
+    in Safari auf dem iPad die große Viewport-Höhe (ohne eingeblendete
+    Leisten), der untere Rand liegt also unter der Safari-Leiste. Seit P13-N7
+    ist das Popover zudem länger. Abhilfe: `100dvh` mit `100vh` als Rückfall,
+    am iPad bestätigen lassen.
 - [x] **P13-9** Einstellungs-Abschnitt „Markieren“ im Popover `#settings`
   (angelegt 2026-12-14 aus P13-0): Schalter „Reichweite“ (lokal/global —
   **steht seit P13-2**, v1.70.0),
