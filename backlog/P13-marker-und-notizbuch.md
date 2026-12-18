@@ -659,10 +659,29 @@ mehrere gewählte Varianten werden einstellbar):**
     mit Umbruch, Suche in Text und TeX, zweimal Strg+Z, Übermalen, Radieren,
     Neuladen, Export → Löschen → Import, 947 Gleichungsnummern unverändert,
     keine Konsolenfehler; `marker_harness` über 146 Seiten grün.
-  - [ ] **P13-N3b** *(angelegt 2026-12-18)* Karten am Rand (NO3): Notizen
+  - [x] **P13-N3b** *(angelegt 2026-12-18)* Karten am Rand (NO3): Notizen
     der aktiven Seite als Karten in der rechten Marginalienspalte neben ihrer
     Markierung (wie `.anmerkung`), unter 1024 px ein Symbol im Text, Tippen
-    öffnet die Notiz; Bearbeiten in der Karte über `notiz.js`.
+    öffnet die Notiz; Bearbeiten in der Karte über `notiz.js`. **Erledigt
+    2026-12-18 (v2.6.0):** neues Modul `src/notiz_rand.js`. Karten in
+    `#nb_rand` unter den Anmerkungen, je auf der Höhe ihrer Markierung,
+    überlappende rücken nach (8 px Abstand); Lage neu bei Seitenwechsel,
+    `seitegesetzt`, `markerstand`, Fenster- und Seitengröße (ResizeObserver,
+    gebündelt auf ein Bild). Die Spalte steht jetzt auch ohne Anmerkungen,
+    sobald Karten da sind (`shell.js::marginalie_sichtbarkeit`). Bis 1024 px
+    ein 18-px-Symbol in der Markerfarbe als Plakette auf der rechten oberen
+    Ecke der Markierung (verdeckt kein Folgewort), Tippen öffnet die Karte als
+    schwebendes Feld darunter (✕, Esc, Tippen daneben). Symbole und Feld
+    liegen an `<body>`, nicht im Text: Lesefassung, Nummern und Suche sehen
+    sie nie. Globale Markierung: Karte am ersten Vorkommen der Seite.
+    Headless geprüft (1400×900 und 1000×800, hell und dunkel): zwei Karten
+    ohne Überlappung, erste auf ±4 px an ihrer Markierung, auch nach
+    Textgröße +1; Bearbeiten mit Esc und Fokus; Seitenwechsel hin und
+    zurück; leere Notiz löscht die Karte, Strg+Z holt sie zurück; Symbole
+    statt Spalte, Feld öffnet und schließt; Neuladen; keine Konsolenfehler
+    außer Verbindungsabbrüchen des lokalen Servers beim Neuladen;
+    `marker_harness` (146 Seiten, 947 Nummern) gleich, nur dieselben
+    Serverabbrüche; P13-N3a-Test erneut grün.
   - [ ] **P13-N3c** *(angelegt 2026-12-18)* Randnotizen (NF2) an einer
     Stelle ohne Markierung (Absatz, Formel, Abbildung): Anlegen, Wiederfinden
     wie die Markierungen (Wortlaut + Kontext bzw. TeX), Symbol am Rand und

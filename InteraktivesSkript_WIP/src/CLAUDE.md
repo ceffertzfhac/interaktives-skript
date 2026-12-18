@@ -108,6 +108,10 @@ notiz.js       eine Notiz zeigen (Text, Formeln $…$/$$…$$ per tex2svgPromise
                marker_speicher.js (`notizen`, setze_notiz = ein Rückgängig-Schritt,
                umhaenge() beim Übermalen); Notizbuch baut nur bei markerstand
                detail.quelle "stand" neu
+notiz_rand.js  Notizkarten der aktiven Seite in #nb_rand (Marginalienspalte, auf
+               Höhe der Markierung, nachrückend); bis 1024 px Symbole in #nb_symbole an
+               <body> + schwebendes Feld #nb_rand_pop — nie im Skript-DOM (Lesefassung,
+               Nummern, Suche unberührt); Spalte sichtbar über shell.js::marginalie_sichtbarkeit
 notizbuch_sprung.js Sprung aus dem Notizbuch zur Markierung (showPage + typeset_seite +
                scrollToAnchor, Aufleuchten .nb-ziel), globale Markierung → Volltextsuche;
                Rückweg-Taste #nb_rueckweg; importiert notizbuch.js nicht (zyklenfrei)

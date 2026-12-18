@@ -250,6 +250,88 @@ rect.marker_zeile.nb-ziel { stroke-width: 70; animation: nb-aufleuchten-svg 2.4s
 .nb_feld:focus { outline: 2px solid var(--teal); outline-offset: 0; border-color: var(--teal); }
 .nb_feld_hinweis { margin-top: 3px; font-size: 11px; color: var(--ink-3); }
 
+/* ── Notizen am Rand (P13-N3b) ───────────────────────────────────────────────
+   Breiter als 1024 px: Karten in der Marginalienspalte auf Höhe ihrer
+   Markierung (notiz_rand.js setzt top), Randstrich in der Markerfarbe wie
+   die Einträge im Notizbuch. Bis 1024 px: rundes 18-px-Symbol in der
+   Markerfarbe als Plakette auf der rechten oberen Ecke der Markierung (es
+   verdeckt so kein Folgewort), darunter das schwebende Feld. Unter
+   der Kopfleiste (z-index < #header). */
+#nb_rand { position: relative; }
+.nb_karte {
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding: 6px 8px 7px;
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+}
+.nb_karte[hidden] { display: none; }
+.nb_karte_kopf {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 3px;
+  color: var(--ink-3);
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nb_karte .nb_notiz { width: 100%; margin: 0; padding: 3px 6px; font-size: 12.5px; line-height: 1.45; }
+.nb_karte .nb_feld { font-size: 12.5px; padding: 4px 6px; }
+.nb_karte .nb_feld_hinweis { font-size: 10.5px; }
+.nb_karte_zu {
+  margin-left: auto;
+  padding: 0 4px;
+  border: none;
+  background: none;
+  color: var(--ink-3);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.nb_karte_zu:hover { color: var(--ink); }
+.nb_karte[data-farbe="gelb"]   { border-left-color: var(--marker-gelb); }
+.nb_karte[data-farbe="orange"] { border-left-color: var(--marker-orange); }
+.nb_karte[data-farbe="pink"]   { border-left-color: var(--marker-pink); }
+.nb_karte[data-farbe="gruen"]  { border-left-color: var(--marker-gruen); }
+.nb_karte[data-farbe="blau"]   { border-left-color: var(--marker-blau); }
+.nb_karte[data-farbe="lila"]   { border-left-color: var(--marker-lila); }
+
+#nb_symbole { position: absolute; top: 0; left: 0; width: 0; height: 0; z-index: 5; }
+.nb_symbol {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid var(--border-2);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink-2);
+  box-shadow: 0 1px 4px rgba(0,0,0,.18);
+  cursor: pointer;
+}
+.nb_symbol[hidden] { display: none; }
+.nb_symbol[data-farbe="gelb"]   { background: var(--marker-gelb); }
+.nb_symbol[data-farbe="orange"] { background: var(--marker-orange); }
+.nb_symbol[data-farbe="pink"]   { background: var(--marker-pink); }
+.nb_symbol[data-farbe="gruen"]  { background: var(--marker-gruen); }
+.nb_symbol[data-farbe="blau"]   { background: var(--marker-blau); }
+.nb_symbol[data-farbe="lila"]   { background: var(--marker-lila); }
+.nb_symbol:focus-visible { outline: 2px solid var(--teal); outline-offset: 1px; }
+#nb_rand_pop { position: absolute; z-index: 9; }
+#nb_rand_pop[hidden] { display: none; }
+#nb_rand_pop .nb_karte { position: static; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
+
 @media print {
-  #nb_rueckweg { display: none !important; }
+  #nb_rueckweg, #nb_symbole, #nb_rand_pop, #nb_rand { display: none !important; }
 }

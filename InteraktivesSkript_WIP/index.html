@@ -172,7 +172,7 @@
                  alt="Lehr- und Forschungsgebiet Physik, Fachbereich 8">
             <div id="header_brand">
                 <span id="header_eyebrow">FH Aachen · FB 8 · Physik</span>
-                <span id="span_title">Interaktives <br class="title-narrow-br">Skript <span id="header_version">v2.5.0</span><!-- Deutlich sichtbarer Hinweis, dass Umsetzung UND Inhalte Prototyp sind
+                <span id="span_title">Interaktives <br class="title-narrow-br">Skript <span id="header_version">v2.6.0</span><!-- Deutlich sichtbarer Hinweis, dass Umsetzung UND Inhalte Prototyp sind
                      (Nutzervorgabe). Details im Kontakt-Kasten und in DISCLAIMER.md. --><span id="header_prototyp" title="Prototyp: Umsetzung und Inhalte sind vorlaeufig und ungeprueft">Prototyp</span></span>
                 <span id="header_author">Prof. Dr. rer. nat. C. Effertz</span>
             </div>
@@ -418,6 +418,11 @@
                 <div id="notizbuch_content"></div>
             </div>
         </div>
+        <!-- Notizsymbole neben Markierungen bis 1024 px und ihr schwebendes Feld
+             (P13-N3b), src/notiz_rand.js; ausserhalb von #paper, damit das
+             Skript-DOM unberuehrt bleibt -->
+        <div id="nb_symbole"></div>
+        <div id="nb_rand_pop" role="dialog" aria-label="Notiz" hidden></div>
         <!-- Rueckweg nach einem Sprung aus dem Notizbuch (P13-N2, NS2), src/notizbuch_sprung.js -->
         <div id="nb_rueckweg" hidden>
             <button type="button" class="nb_rueckweg_knopf" data-action="notizbuch_zurueck">
@@ -533,6 +538,8 @@
                 </div>
                 <aside id="chapter_marginalia" class="hidden">
                     <div id="chapter_marginalia_body"></div>
+                    <!-- Notizkarten der aktiven Seite (P13-N3b), src/notiz_rand.js -->
+                    <div id="nb_rand"></div>
                 </aside>
                 </div>
                 <div id="chapter_drawer" class="hidden">

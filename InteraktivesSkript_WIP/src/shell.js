@@ -1,6 +1,7 @@
 // shell.js — Kapitel-App-Shell: zweite App-Leiste (Breadcrumb + Fortschritt +
 // Hamburger), linke Rail (Seiten-Landmarken + Kapitel-Mininav), rechte
-// Marginalie (verschiebt .anmerkung-Boxen der aktiven Seite dorthin) und die
+// Marginalie (verschiebt .anmerkung-Boxen der aktiven Seite dorthin; darunter
+// #nb_rand mit den Notizkarten aus notiz_rand.js) und die
 // Tablet-Drawer-Variante derselben Rail-Inhalte. Reagiert auf das
 // "pagechange"-Event aus pages.js (keine Abhaengigkeit auf pages.js -> ui.js/
 // core.js bleiben die einzigen Importe, Zyklenfreiheit wie im Rest der App).
@@ -33,8 +34,8 @@ function renderMarginalia(page) {
     if (!col || !box) return;
     clearMarginalia();
     const notes = page ? Array.from(page.el.querySelectorAll('.anmerkung')) : [];
-    if (notes.length === 0) { hide('chapter_marginalia'); return; }
-    show('chapter_marginalia');
+    marginalie_sichtbarkeit(notes.length);
+    if (notes.length === 0) return;
     const heading = document.createElement('div');
     heading.className = 'rail-heading';
     heading.textContent = 'Anmerkungen';
@@ -43,6 +44,16 @@ function renderMarginalia(page) {
         movedAnmerkungen.set(el, { parent: el.parentElement, next: el.nextElementSibling });
         col.appendChild(el);
     });
+}
+
+// Die Spalte steht, wenn die Seite Anmerkungen hat oder notiz_rand.js
+// Notizkarten in #nb_rand gelegt hat (P13-N3b); sonst faellt sie weg.
+export function marginalie_sichtbarkeit(anmerkungen) {
+    const col = ge('chapter_marginalia_body');
+    const rand = ge('nb_rand');
+    const n = anmerkungen !== undefined ? anmerkungen : (col ? col.querySelectorAll('.anmerkung').length : 0);
+    if (n || (rand && rand.childElementCount)) show('chapter_marginalia');
+    else hide('chapter_marginalia');
 }
 
 // Seitenregister in Abschnitte gruppieren: jede h2-Seite eroeffnet einen

@@ -27,6 +27,7 @@ import { init_marker_speicher, rueckgaengig } from './marker_speicher.js';
 import { init_marker_auswahl, markiere_auswahl } from './marker_auswahl.js';
 import { init_marker_einstellungen, marker_einstellung } from './marker_einstellungen.js';
 import { init_notizbuch, toggle_notizbuch, schliesse_notizbuch, notizbuch_aktion } from './notizbuch.js';
+import { init_notiz_rand, randnotiz_aktion } from './notiz_rand.js';
 import { toggle_aspekt, close_aspekt_overlay, toggle_analyse, toggle_panel_left, buildKreisbahnFig, apply_farbwoerter } from './figures/aspekt_kreisbahn.js';
 import { buildWegZeitFig } from './figures/aspekt_weg_zeit.js';
 import { buildWinkelZeitFig } from './figures/aspekt_winkel_zeit.js';
@@ -390,6 +391,9 @@ function dispatch_click(e) {
         case "notizbuch_satz":
         case "notiz_bearbeiten":
         case "notiz_frei": notizbuch_aktion(el); break;
+        case "randnotiz_bearbeiten":
+        case "randnotiz_symbol":
+        case "randnotiz_zu": randnotiz_aktion(el); break;
         case "marker_rueckgaengig": rueckgaengig(); break;
         case "marker_auswahl": markiere_auswahl(el.dataset.arg); break;
         default: break;
@@ -511,6 +515,7 @@ async function init() {
     // zeigte die Schiene beim ersten Laden nur den Box-Typ („Beispiel") ohne
     // Nummer/Titel (s. BACKLOG P5). paginate() bleibt vorher (Seitenregister).
     init_shell();
+    init_notiz_rand();    // Notizkarten am Rand der aktiven Seite (P13-N3b), nach der Shell
     // Auto-Zentrierung des Papierbereichs (nach init_shell, Layout steht);
     // center.js staffelt selbst per rAF, damit der Überlauf messbar ist.
     // Tooltips zuletzt: der Listener haengt delegiert an document und deckt

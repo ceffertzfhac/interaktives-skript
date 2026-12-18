@@ -40,7 +40,7 @@
 // soll nicht still verschwinden; ist seine Markierung entfernt, steht das
 // gespeicherte Zitat mit Hinweis (NK1). Die Suche findet auch Notiztext.
 //
-// Noch NICHT hier: Karten am Rand und Randnotizen (N3b/N3c),
+// Karten am Rand: notiz_rand.js (N3b). Noch NICHT hier: Randnotizen (N3c),
 // Ordnen/Filtern/Löschen mit Rückfrage (N4), Druck und Export (N5). Skalierbarkeit (Antwort N8): aufgebaut wird erst beim Öffnen,
 // ohne Listener je Eintrag (data-action über main.js).
 
