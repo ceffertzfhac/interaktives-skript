@@ -68,8 +68,10 @@ mitlaufen. Entstanden für die Physik-Vorlesung im Fachbereich 8 der
   seit v2.4.0 mit gesetzten Formelzeilen, dem Satz um ein markiertes Wort,
   Sprung zur Stelle und zurück sowie einer Auswahl, welche Farben ins
   Notizbuch gehen. Seit v2.5.0 lassen sich dort eigene Notizen schreiben,
-  zu einer Markierung oder frei, mit Formeln zwischen `$…$`. Notizen am
-  Seitenrand folgen (`BACKLOG.md`, P13-N3).
+  zu einer Markierung oder frei, mit Formeln zwischen `$…$`; seit v2.6.0
+  stehen sie auch als Karten am Seitenrand neben ihrer Markierung (auf dem
+  Tablet als Symbol). Randnotizen ohne Markierung folgen (`BACKLOG.md`,
+  P13-N3c).
 - **Gemeinsame Gestaltung mit dem gedruckten Skript** (seit v1.48.0): dieselben
   Schriften wie im LaTeX-Satz (TeX Gyre Pagella und Heros — die OpenType-
   Fassungen von Palatino und Helvetica, selbst gehostet, kein Fremd-CDN), die
