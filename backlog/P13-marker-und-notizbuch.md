@@ -418,14 +418,20 @@ sich als Gesten nicht stören, sind immer aktiv und brauchen keinen Schalter.
     Text gemeint ist — nach dem Test von v2.4.1 bestätigen oder schließen.
     **Erledigt 2026-12-18:** im iPad-Test von v2.7.0 (Schritt 8) OK, im Text
     und im Notizbuch.
-  - [ ] **P13-8g** *(angelegt 2026-12-18, Nebenbefund des Users beim
+  - [x] **P13-8g** *(angelegt 2026-12-18, Nebenbefund des Users beim
     iPad-Test von v2.7.0)* Im Einstellungs-Popover kommt man auf dem iPad
     nicht bis ganz nach unten (Ansichtsbreite). Vermutete Ursache:
     `#settings_panel` begrenzt die Höhe mit `calc(100vh - 76px)`; `100vh` ist
     in Safari auf dem iPad die große Viewport-Höhe (ohne eingeblendete
     Leisten), der untere Rand liegt also unter der Safari-Leiste. Seit P13-N7
     ist das Popover zudem länger. Abhilfe: `100dvh` mit `100vh` als Rückfall,
-    am iPad bestätigen lassen.
+    am iPad bestätigen lassen. **Erledigt 2026-12-18 (v2.7.2):** `100dvh` mit `100vh` als
+    Rückfall, dazu ein zweiter Anteil, der überall galt: `#settings_panel`
+    hatte `box-sizing: content-box`, `max-height` rechnete also ohne 30 px
+    Innenabstand und 2 px Rahmen — das Ende lag auch am Desktop 20 px unter
+    dem Fenster (gemessen bei 1032×700: Breiten-Knöpfe bis 703 px). Jetzt
+    `border-box`: Ende bei 688 px, Knöpfe bis 671 px, in WebKit und Chrome.
+    Am iPad im nächsten Test bestätigen.
 - [x] **P13-9** Einstellungs-Abschnitt „Markieren“ im Popover `#settings`
   (angelegt 2026-12-14 aus P13-0): Schalter „Reichweite“ (lokal/global —
   **steht seit P13-2**, v1.70.0),

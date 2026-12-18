@@ -2196,8 +2196,16 @@ input[type="range"]::-moz-range-track {
     font-family: var(--font-ui);
     /* Seit dem Abschnitt Markieren (P13-9) laenger als ein niedriges
        Fenster: dann scrollt das Popover in sich, statt unten abgeschnitten
-       zu werden (bei 900 px Fensterhoehe ragte die Ansichtsbreite heraus). */
+       zu werden (bei 900 px Fensterhoehe ragte die Ansichtsbreite heraus).
+       dvh statt vh (P13-8g): in Safari auf dem iPad ist 100vh die Hoehe
+       OHNE eingeblendete Browserleisten, das untere Ende lag darunter und
+       war nicht zu erreichen; 100dvh folgt der sichtbaren Hoehe. vh bleibt
+       als Rueckfall fuer Browser ohne dvh. border-box, weil max-height
+       sonst ohne Innenabstand und Rahmen rechnet: das Popover ragte dann
+       32 px weiter, das Ende lag auch am Desktop 20 px unter dem Fenster. */
+    box-sizing: border-box;
     max-height: calc(100vh - 76px);
+    max-height: calc(100dvh - 76px);
     overflow-y: auto;
     overscroll-behavior: contain;
 }
