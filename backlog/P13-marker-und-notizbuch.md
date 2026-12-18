@@ -686,6 +686,11 @@ mehrere gewählte Varianten werden einstellbar):**
     Stelle ohne Markierung (Absatz, Formel, Abbildung): Anlegen, Wiederfinden
     wie die Markierungen (Wortlaut + Kontext bzw. TeX), Symbol am Rand und
     Eintrag im Notizbuch. Wie man eine Randnotiz anlegt, mit dem User klären.
+  - [ ] **P13-N3d** *(angelegt 2026-12-18, Wunsch des Users beim iPad-Test
+    von v2.7.0)* Schalter „Notizen am Rand: An / Aus“ im
+    Einstellungs-Abschnitt „Notizbuch“ (Voreinstellung an, gemerkt): aus
+    blendet Karten und Symbole (`notiz_rand.js`) aus, die Notizen bleiben im
+    Notizbuch.
 - [ ] **P13-N4** Bearbeiten/Löschen mit Rückgängig (NB1, NB2); Ordnen nach
   Ort/Farbe/Datum (NR1–NR3), Farbfilter (NR4), Volltextsuche (NR6). *(M)*
 - [ ] **P13-N5** Persistenz (NP1, NP3, NP5, Sicherungserinnerung NP4) +
