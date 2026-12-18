@@ -12,7 +12,7 @@
 // Die Färbelogik bleibt in marker_wort.js (markiere_bereich).
 
 import { ge } from './core.js';
-import { FARBEN, RADIERER, markiermodus_an, aktive_markerfarbe, farbleiste_bei_auswahl } from './marker.js';
+import { FARBEN, RADIERER, markiermodus_an, aktive_markerfarbe, farbleiste_bei_auswahl, zeige_farbnamen } from './marker.js';
 import { markiere_bereich, markierbar } from './marker_wort.js';
 
 let bereich = null;          // Auswahl, zu der die Leiste gerade steht
@@ -51,6 +51,7 @@ function baue_leiste() {
     // Die Auswahl nicht verlieren, wenn man auf die Leiste drückt.
     leiste.addEventListener("pointerdown", e => e.preventDefault());
     document.body.appendChild(leiste);
+    zeige_farbnamen();
     return leiste;
 }
 

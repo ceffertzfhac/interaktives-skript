@@ -37,6 +37,38 @@ export const FARBEN = [
 const FARB_IDS = FARBEN.map(f => f.id);
 export const RADIERER = "radierer";
 
+// Eigene Namen der Farben (P13-N7, Entscheidung C: Farbnamen plus #tags in
+// Notizen): z. B. Gelb = „noch lernen“. Gespeichert werden sie im Stand von
+// marker_speicher.js (Sicherungsdatei, Rückgängig), der sie hier setzt;
+// angezeigt in Markierleiste, Farbleiste, Notizbuch und Randkarten.
+let namen = {};             // Farb-Id → eigener Name (fehlt = Farbname)
+export const NAME_MAX = 30;
+export function farbname(id) {
+    const f = FARBEN.find(x => x.id === id);
+    return namen[id] || (f ? f.name : id);
+}
+export function eigener_farbname(id) { return namen[id] || ""; }
+export function setze_farbnamen(neu) {
+    namen = {};
+    Object.keys(neu || {}).forEach(id => {
+        const n = String(neu[id] || "").trim().slice(0, NAME_MAX);
+        if (FARB_IDS.includes(id) && n) namen[id] = n;
+    });
+    zeige_farbnamen();
+}
+// Beschriftet alle Farbknöpfe der Leisten (Markierleiste, Farbleiste bei
+// Auswahl): Tooltip = eigener Name, darunter der Farbname.
+export function zeige_farbnamen() {
+    document.querySelectorAll('#markierleiste .marker_farbe, #markier_auswahl .marker_farbe').forEach(b => {
+        const f = FARBEN.find(x => x.id === b.dataset.arg);
+        if (!f) return;
+        const n = namen[f.id];
+        b.dataset.tip = n || f.name;
+        if (n) b.dataset.tipDesc = f.name; else delete b.dataset.tipDesc;
+        b.setAttribute("aria-label", "Markieren in " + f.name + (n ? " („" + n + "“)" : ""));
+    });
+}
+
 // Gemerkt wird nur die zuletzt gewählte Farbe, nicht der Modus selbst: nach
 // einem Neuladen liest man zuerst, statt versehentlich zu markieren.
 const FARBE_STORAGE_KEY = "skript_marker_farbe";
@@ -143,6 +175,7 @@ function baue_leiste() {
         knoepfe[(ziel + knoepfe.length) % knoepfe.length].focus();
     });
     document.body.appendChild(leiste);
+    zeige_farbnamen();
 }
 
 function zeige_zustand() {

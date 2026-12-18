@@ -6,14 +6,52 @@
 //   - „Alle Markierungen löschen …“ mit Rückfrage IM Popover (Antwort 4, L4;
 //     kein Browser-Dialog — der blockierte die Seite),
 //   - Liste der verwaisten Markierungen (Antwort 5, V2) mit Wortlaut, Seite
-//     und „Entfernen“.
+//     und „Entfernen“,
+//   - „Bedeutung der Farben“ (P13-N7): je Farbe ein Textfeld für einen
+//     eigenen Namen, gespeichert beim Verlassen des Felds bzw. mit Enter
+//     (marker_speicher.js::setze_farbname, ein Rückgängig-Schritt).
 // Reichweite und Farbleiste bei Auswahl stehen in marker.js.
 // Alles über data-action="marker_einstellung" + data-arg (main.js).
 
 import { ge } from './core.js';
 import { getPages } from './pages.js';
 import { anzahl_markierungen, alle_loeschen, export_daten, importiere,
-         verwaiste_markierungen, entferne_markierung } from './marker_speicher.js';
+         verwaiste_markierungen, entferne_markierung, setze_farbname } from './marker_speicher.js';
+import { FARBEN, eigener_farbname, NAME_MAX } from './marker.js';
+
+// ── Bedeutung der Farben (P13-N7) ───────────────────────────────────────────
+function baue_namen() {
+    const box = ge("marker_namen");
+    if (!box || box.childElementCount) return;
+    FARBEN.forEach(f => {
+        const z = document.createElement("label");
+        z.className = "marker_name_zeile";
+        const s = document.createElement("span");
+        s.className = "marker_farbe marker_name_farbe";
+        s.dataset.arg = f.id;
+        s.setAttribute("aria-hidden", "true");
+        s.textContent = f.kurz;
+        const i = document.createElement("input");
+        i.type = "text";
+        i.className = "marker_name_feld";
+        i.dataset.farbe = f.id;
+        i.maxLength = NAME_MAX;
+        i.placeholder = f.name;
+        i.autocomplete = "off";
+        i.setAttribute("aria-label", "Bedeutung von " + f.name);
+        i.addEventListener("change", () => setze_farbname(f.id, i.value));
+        i.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); i.blur(); } });
+        z.append(s, i);
+        box.appendChild(z);
+    });
+    zeige_namen();
+}
+
+function zeige_namen() {
+    document.querySelectorAll("#marker_namen .marker_name_feld").forEach(i => {
+        if (document.activeElement !== i) i.value = eigener_farbname(i.dataset.farbe);
+    });
+}
 
 function melde(text) {
     const m = ge("marker_meldung");
@@ -126,5 +164,7 @@ export function init_marker_einstellungen() {
     const i = ge("marker_import_datei");
     if (i) i.addEventListener("change", bei_datei);
     document.addEventListener("markerstand", zeige_verwaiste);
+    document.addEventListener("markerstand", zeige_namen);
     zeige_verwaiste();
+    baue_namen();
 }

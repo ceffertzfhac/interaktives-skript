@@ -28,7 +28,7 @@ import { getCurrentPage } from './pages.js';
 import { marginalie_sichtbarkeit } from './shell.js';
 import { alle_notizen, setze_notiz } from './marker_speicher.js';
 import { notiz_text_el, bearbeite } from './notiz.js';
-import { FARBEN } from './marker.js';
+import { farbname } from './marker.js';
 
 const SCHMAL = window.matchMedia("(max-width: 1024px)");
 const ABSTAND = 8;              // px zwischen zwei Karten
@@ -38,7 +38,6 @@ let beobachter = null;
 let offen = null;               // Id der Notiz im schwebenden Feld (schmal)
 let speichert = false;          // eigene Änderung: markerstand nicht neu bauen
 
-const farbname = id => (FARBEN.find(f => f.id === id) || {}).name || id;
 
 function ziel_von(seite, id) {
     const sel = 'mark.marker[data-mid="' + CSS.escape(id) + '"], rect.marker_zeile[data-mid="' + CSS.escape(id) + '"]';

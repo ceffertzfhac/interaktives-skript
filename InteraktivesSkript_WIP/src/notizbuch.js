@@ -40,6 +40,11 @@
 // soll nicht still verschwinden; ist seine Markierung entfernt, steht das
 // gespeicherte Zitat mit Hinweis (NK1). Die Suche findet auch Notiztext.
 //
+// FARBNAMEN UND TAGS (P13-N7): statt „Gelb“ steht der eigene Name der Farbe
+// (marker.js::farbname), die Suche findet ihn. Oben links stehen alle Tags
+// der Notizen als Knöpfe; Tippen filtert auf „#tag“ (genau dieses Tag, nicht
+// Wörter, die damit beginnen), noch einmal Tippen hebt den Filter auf.
+//
 // Karten am Rand: notiz_rand.js (N3b). Noch NICHT hier: Randnotizen (N3c),
 // Ordnen/Filtern/Löschen mit Rückfrage (N4), Druck und Export (N5). Skalierbarkeit (Antwort N8): aufgebaut wird erst beim Öffnen,
 // ohne Listener je Eintrag (data-action über main.js).
@@ -47,9 +52,9 @@
 import { ge, show, hide } from './core.js';
 import { getPages } from './pages.js';
 import { toggle_body_scroll, toc } from './ui.js';
-import { FARBEN } from './marker.js';
+import { FARBEN, farbname } from './marker.js';
 import { export_daten, alle_notizen, setze_notiz, neue_notiz_id } from './marker_speicher.js';
-import { notiz_text_el, bearbeite, setze_tex } from './notiz.js';
+import { notiz_text_el, bearbeite, setze_tex, tags_von } from './notiz.js';
 import { satz_um } from './suche.js';
 import { springe_zu, suche_nach, zeige_rueckweg, verstecke_rueckweg, rueckweg } from './notizbuch_sprung.js';
 
@@ -99,7 +104,6 @@ function zitat_von(e) {
     return z;
 }
 
-const farbname = id => (FARBEN.find(f => f.id === id) || {}).name || id;
 
 // ── Formelzeile als TeX für sich ────────────────────────────────────────────
 // Teilt an \\ der obersten Ebene (nicht in {…} oder inneren Umgebungen wie
@@ -290,8 +294,44 @@ function eintrag_el(e) {
     return li;
 }
 
+const NUR_TAG = /^#[\p{L}\p{N}_-]+$/u;
 function enthaelt(e, f) {
-    return e.text.toLowerCase().includes(f) || (!!e.notiz && e.notiz.text.toLowerCase().includes(f));
+    if (NUR_TAG.test(f)) return !!e.notiz && tags_von(e.notiz.text).includes(f.slice(1));
+    return e.text.toLowerCase().includes(f) || (!!e.notiz && e.notiz.text.toLowerCase().includes(f))
+        || (!!e.farbe && farbname(e.farbe).toLowerCase().includes(f));
+}
+
+// Tag-Knöpfe aller Notizen (mit Anzahl) in die Leiste oben.
+function zeige_tags() {
+    const leiste = document.querySelector("#notizbuch_content .nb_leiste");
+    if (!leiste) return;
+    let box = leiste.querySelector(".nb_tags");
+    if (!box) {
+        box = document.createElement("div");
+        box.className = "nb_tags";
+        box.setAttribute("role", "group");
+        box.setAttribute("aria-label", "Nach Tag filtern");
+        leiste.prepend(box);
+    }
+    box.textContent = "";
+    const zahl = new Map();
+    aktuelle.forEach(e => { if (e.notiz) tags_von(e.notiz.text).forEach(t => zahl.set(t, (zahl.get(t) || 0) + 1)); });
+    const suche = ge("notizbuch_suche");
+    const aktiv = suche ? suche.value.trim().toLowerCase() : "";
+    Array.from(zahl.keys()).sort((a, b) => a.localeCompare(b, "de")).forEach(t => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "nb_tag nb_tag_knopf";
+        b.dataset.action = "notiz_tag";
+        b.dataset.arg = t;
+        b.setAttribute("aria-pressed", aktiv === "#" + t ? "true" : "false");
+        b.textContent = "#" + t;
+        const n = document.createElement("span");
+        n.className = "nb_tag_zahl";
+        n.textContent = zahl.get(t);
+        b.appendChild(n);
+        box.appendChild(b);
+    });
 }
 
 function neue_notiz_knopf() {
@@ -336,6 +376,7 @@ function baue(filter) {
     inner.appendChild(leiste);
     const alle = eintraege();
     aktuelle = new Map(alle.map(e => [e.id, e]));
+    zeige_tags();
     const f = (filter || "").trim().toLowerCase();
     const liste = f ? alle.filter(e => enthaelt(e, f)) : alle;
     zeige_anzahl(liste.length, alle.length, !!f);
@@ -407,6 +448,7 @@ function bearbeite_eintrag(e) {
         }
         e.notiz = leer ? null : { ...n, text: text.replace(/\s+$/, "") };
         zeige_notiz(platz, e);
+        zeige_tags();
         if (grund !== "blur") { const b = platz.querySelector("button"); if (b) b.focus({ preventScroll: true }); }
     });
 }
@@ -433,7 +475,8 @@ function neue_freie_notiz() {
 
 // Rückgängig, Import, Löschen ersetzen den ganzen Stand: Ansicht neu bauen.
 function bei_stand(ev) {
-    if (speichert || !notizbuch_offen() || !ev.detail || ev.detail.quelle !== "stand") return;
+    if (ev.detail && ev.detail.quelle === "namen") beschrifte_farbwahl();
+    if (speichert || !notizbuch_offen() || !ev.detail || !["stand", "namen"].includes(ev.detail.quelle)) return;
     const suche = ge("notizbuch_suche");
     baue(suche ? suche.value : "");
 }
@@ -526,10 +569,19 @@ function baue_farbwahl() {
         b.className = "marker_farbe";
         b.dataset.action = "notizbuch_farbe";
         b.dataset.arg = f.id;
-        b.setAttribute("aria-label", f.name);
-        b.dataset.tip = f.name;
         b.textContent = f.kurz;
         wahl.appendChild(b);
+    });
+    beschrifte_farbwahl();
+}
+
+function beschrifte_farbwahl() {
+    document.querySelectorAll('#nb_farbwahl [data-action="notizbuch_farbe"]').forEach(b => {
+        const f = FARBEN.find(x => x.id === b.dataset.arg);
+        const n = farbname(f.id);
+        b.setAttribute("aria-label", n === f.name ? f.name : f.name + " („" + n + "“)");
+        b.dataset.tip = n;
+        if (n !== f.name) b.dataset.tipDesc = f.name; else delete b.dataset.tipDesc;
     });
 }
 
@@ -547,6 +599,16 @@ export function notizbuch_aktion(el) {
         case "notizbuch_zurueck": zurueck(); break;
         case "notiz_bearbeiten": { const e = aktuelle.get(el.dataset.id); if (e) bearbeite_eintrag(e); break; }
         case "notiz_frei": neue_freie_notiz(); break;
+        case "notiz_tag": {
+            const suche = ge("notizbuch_suche");
+            const t = "#" + el.dataset.arg;
+            const neu = suche && suche.value.trim().toLowerCase() === t ? "" : t;
+            if (suche) suche.value = neu;
+            baue(neu);
+            const k = document.querySelector('#notizbuch_content .nb_tag_knopf[data-arg="' + CSS.escape(el.dataset.arg) + '"]');
+            if (k) k.focus({ preventScroll: true });
+            break;
+        }
         case "notizbuch_zurueck_weg": rueckweg(); break;
         case "notizbuch_farben":
             // „ausgewählte“: zuerst alle sechs an, man nimmt weg, was nicht hinein soll

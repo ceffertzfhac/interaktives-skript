@@ -390,7 +390,8 @@ function dispatch_click(e) {
         case "notizbuch_farbe":
         case "notizbuch_satz":
         case "notiz_bearbeiten":
-        case "notiz_frei": notizbuch_aktion(el); break;
+        case "notiz_frei":
+        case "notiz_tag": notizbuch_aktion(el); break;
         case "randnotiz_bearbeiten":
         case "randnotiz_symbol":
         case "randnotiz_zu": randnotiz_aktion(el); break;

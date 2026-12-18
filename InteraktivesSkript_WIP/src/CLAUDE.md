@@ -75,7 +75,8 @@ marker.js      Textmarker (BACKLOG P13): FARBEN (einzige Liste), Markiermodus
                (<html data-markier="<farbe>|radierer">, Esc beendet), Markierleiste an
                <body> unten mittig (Farben, Radierer, Rückgängig; ein Tab-Halt,
                Pfeiltasten); Farbwerte und Leistenoptik in marker.css; Einstellungen
-               Reichweite und Farbleiste bei Auswahl
+               Reichweite und Farbleiste bei Auswahl; eigene Farbnamen (P13-N7,
+               farbname()/setze_farbnamen, gespeichert im Stand als `namen`)
 marker_wort.js Wort-Lock (P13-2): Ziehen/Tippen im Modus färbt Wörter und Inline-
                Formeln (<mark class="marker" data-mid> um je EINEN Knoten), lokal
                oder global; nur auf gesetzten Seiten; meldet "markerchange"
@@ -104,7 +105,7 @@ notizbuch.js   Notizbuch (P13-N): Vollbild-Ansicht wie das TOC (Rahmen geteilt, 
                Notizbuch“/„Satz um die Markierung“ im Popover-Abschnitt „Notizbuch“
 notiz.js       eine Notiz zeigen (Text, Formeln $…$/$$…$$ per tex2svgPromise, ohne
                Nummer) und bearbeiten (Textfeld, Speichern beim Verlassen, leer =
-               löschen); kennt keine Ansicht. Notizen liegen im Stand von
+               löschen), #tags im Text (tags_von, nicht in Formeln); kennt keine Ansicht. Notizen liegen im Stand von
                marker_speicher.js (`notizen`, setze_notiz = ein Rückgängig-Schritt,
                umhaenge() beim Übermalen); Notizbuch baut nur bei markerstand
                detail.quelle "stand" neu

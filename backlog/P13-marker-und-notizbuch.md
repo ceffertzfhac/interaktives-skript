@@ -693,13 +693,32 @@ mehrere gewählte Varianten werden einstellbar):**
   Notizen“ (NX2). *(M)*
 - [ ] **P13-N6** Verifikation: DOM-Harness + Sicht (Stufe 5, Freigabe
   „JA"). *(M)*
-- [ ] **P13-N7** *(angelegt 2026-12-18, Wunsch des Users)* Farben eine
+- [x] **P13-N7** *(angelegt 2026-12-18, Wunsch des Users)* Farben eine
   Bedeutung geben: Studierende benennen die Farben selbst, z. B. Gelb =
   „Kinematik“, Rot = „noch lernen“, Grün = „nachfragen“ — oder statt dessen
-  Tags an Markierungen und Notizen (Frage des Users). Entscheidung
-  Farbnamen / Tags / beides steht aus. Berührt: Markierleiste (Name als
-  Tooltip), Notizbuch (Name statt Farbname, Farbfilter NR4, Ordnung nach
-  Farbe NR2), Sicherungsdatei, Druck. *(M)*
+  Tags an Markierungen und Notizen (Frage des Users). *(M)* — **Entschieden
+  2026-12-18 nach Recherche (Vault „Farbnamen und Tags beim Markieren“):
+  C — Farbnamen plus `#tags` im Notiztext.** Begründung: Markieren bleibt
+  ein Tipp (benannte Marker wie Publica/Highlightwell bzw. Zotero-Plugins),
+  feinere Ordnung über Tags im Notiztext wie bei Readwise, ohne eigene
+  Tag-Bedienung am iPad; das Thema folgt schon aus dem Ort im Skript.
+  **Erledigt 2026-12-18 (v2.7.0):** Einstellungen, Abschnitt „Markieren“,
+  „Bedeutung der Farben“: je Farbe ein Textfeld (bis 30 Zeichen, leer =
+  Farbname), gespeichert beim Verlassen bzw. mit Enter als Rückgängig-
+  Schritt (`marker_speicher.js::setze_farbname`, Stand `namen`, also auch in
+  Sicherungsdatei und Import; „Alle löschen“ lässt sie stehen). Angezeigt
+  als Tooltip in Markierleiste und Farbleiste bei Auswahl (Farbname
+  darunter), im Notizbuch statt des Farbnamens, im Farbwähler „Ins
+  Notizbuch“ und an den Randkarten; die Notizbuch-Suche findet ihn. Tags:
+  `#wort` im Notiztext (nicht in Formeln, nicht mitten im Wort wie „C#“,
+  Bindestrich erlaubt) erscheint als Marke; oben links im Notizbuch alle
+  Tags mit Anzahl als Filterknöpfe, Tippen filtert genau auf das Tag
+  (`#klaus` trifft nicht `#klausur`), noch einmal Tippen hebt auf.
+  Headless geprüft (1400×900): Namen speichern, Tooltip, Strg+Z, Anzeige im
+  Notizbuch, Tag-Knöpfe und -Marken, Filter, Suche nach Farbname, Export →
+  Import, Neuladen, keine Konsolenfehler; Tests von N3a und N3b erneut grün.
+  Bewusst offen für N4: Farbfilter (NR4) und Ordnung nach Farbe (NR2), die
+  dann die Namen zeigen.
 
 ---
 

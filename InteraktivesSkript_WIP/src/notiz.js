@@ -8,6 +8,10 @@
 // MathJax oder bei einem Satzfehler bleibt der TeX zwischen den Dollars.
 // Zeilenumbrüche bleiben (white-space: pre-wrap, notizbuch.css).
 //
+// TAGS (P13-N7, Entscheidung C): ein Wort mit # davor im Text (nicht in
+// Formeln, nicht mitten im Wort wie „C#“) ist ein Tag, z. B. #nachfragen.
+// Es erscheint als Marke; das Notizbuch listet alle Tags zum Filtern.
+//
 // Bearbeiten (Grundform von NB1, P13-N4 ergänzt Löschen mit Rückfrage und
 // Ordnen): ein Textfeld an der Stelle der Notiz; gespeichert wird beim
 // Verlassen des Felds, Esc und Strg/Cmd+Enter beenden. Leerer Text löscht
@@ -78,12 +82,40 @@ function suche_ende(s, ab, display) {
     return -1;
 }
 
-// Der Notiztext als Element (span mit Text und Formeln).
+// Tag: # am Anfang oder nach Nicht-Wortzeichen, dann Buchstaben, Ziffern,
+// _ oder - (nicht am Ende).
+const TAG = /(^|[^\p{L}\p{N}_&\\])#([\p{L}\p{N}_]+(?:-[\p{L}\p{N}_]+)*)/gu;
+
+// Alle Tags eines Notiztexts, klein geschrieben, ohne Doppelte.
+export function tags_von(s) {
+    const t = new Set();
+    zerlege(s || "").forEach(st => {
+        if (st.text === undefined) return;
+        for (const m of st.text.matchAll(TAG)) t.add(m[2].toLowerCase());
+    });
+    return Array.from(t);
+}
+
+function text_mit_tags(el, s) {
+    let a = 0;
+    for (const m of s.matchAll(TAG)) {
+        const b = m.index + m[1].length;
+        if (b > a) el.append(s.slice(a, b));
+        const t = document.createElement("span");
+        t.className = "nb_tag";
+        t.textContent = "#" + m[2];
+        el.appendChild(t);
+        a = b + 1 + m[2].length;
+    }
+    if (a < s.length) el.append(s.slice(a));
+}
+
+// Der Notiztext als Element (span mit Text, Tags und Formeln).
 export function notiz_text_el(s) {
     const el = document.createElement("span");
     el.className = "nb_notiz_text";
     zerlege(s).forEach(t => {
-        if (t.text !== undefined) { el.append(t.text); return; }
+        if (t.text !== undefined) { text_mit_tags(el, t.text); return; }
         const f = document.createElement("span");
         f.className = t.display ? "nb_tex nb_tex_display" : "nb_tex";
         f.textContent = t.display ? "$$" + t.tex + "$$" : "$" + t.tex + "$";
@@ -105,7 +137,7 @@ export function bearbeite(platz, text, beim_ende) {
     feld.value = text || "";
     feld.rows = 2;
     feld.setAttribute("aria-label", "Notiz");
-    feld.placeholder = "Notiz … Formeln zwischen $ und $, z. B. $\\omega = 2\\pi f$";
+    feld.placeholder = "Notiz … Formeln zwischen $ und $, z. B. $\\omega = 2\\pi f$; Tags mit #, z. B. #nachfragen";
     const hinweis = document.createElement("span");
     hinweis.className = "nb_feld_hinweis";
     hinweis.textContent = "Gespeichert wird beim Verlassen des Felds · leer = Notiz löschen · Esc beendet";

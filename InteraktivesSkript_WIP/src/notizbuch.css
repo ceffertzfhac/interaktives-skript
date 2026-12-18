@@ -177,7 +177,36 @@ rect.marker_zeile.nb-ziel { stroke-width: 70; animation: nb-aufleuchten-svg 2.4s
    schrift (eigener Text, kein Skripttext); „+ Notiz“ ist ein leiser
    Textknopf, damit die Liste der Markierungen ruhig bleibt. Freie Notizen
    tragen keine Markerfarbe, ihr Randstrich ist neutral. */
-.nb_leiste { display: flex; justify-content: flex-end; margin: 0 0 14px; }
+.nb_leiste { display: flex; align-items: flex-start; justify-content: flex-end; gap: 12px; margin: 0 0 14px; }
+
+/* Tags (P13-N7): im Notiztext eine ruhige Marke in Teal-Tönung, oben in der
+   Leiste dieselbe Marke als Filterknopf mit Anzahl. */
+.nb_tags { display: flex; flex-wrap: wrap; gap: 6px; margin-right: auto; }
+.nb_tag {
+  padding: 0 5px;
+  border-radius: 4px;
+  background: var(--teal-tint);
+  color: var(--teal-darker);
+  font-family: var(--font-ui);
+  font-size: .92em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.nb_tag_knopf {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 26px;
+  padding: 2px 8px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.nb_tag_knopf:hover { border-color: var(--teal); }
+.nb_tag_knopf[aria-pressed="true"] { background: var(--teal); color: var(--teal-ink); }
+.nb_tag_knopf:focus-visible { outline: 2px solid var(--teal); outline-offset: 1px; }
+.nb_tag_zahl { font-weight: 400; opacity: .75; }
 .nb_neu {
   display: inline-flex;
   align-items: center;

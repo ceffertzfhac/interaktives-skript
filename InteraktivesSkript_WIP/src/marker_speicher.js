@@ -6,8 +6,10 @@
 //     lokal:  [{ id, farbe, seite, text, vor, nach, verwaist? }],
 //     global: [{ id, farbe, text }],
 //     formeln: [{ id, farbe, seite, tex, nr, zeile, etikett?, verweise?, verwaist? }],
-//     notizen: [{ id, art: "markierung"|"frei", bezug?, zitat?, text, angelegt, geaendert }] }
-// `formeln` (P13-3) und `notizen` (P13-N3) kamen ohne Versionssprung dazu:
+//     notizen: [{ id, art: "markierung"|"frei", bezug?, zitat?, text, angelegt, geaendert }],
+//     namen: { <farb-id>: "eigener Name" } }
+// `formeln` (P13-3), `notizen` (P13-N3) und `namen` (P13-N7, Bedeutung der
+// Farben; Zustand und Anzeige in marker.js) kamen ohne Versionssprung dazu:
 // ein Stand ohne den Schlüssel liest sich als leere Liste.
 //
 // NOTIZEN (P13-N3, Antwort N2/NK1) liegen im selben Stand, damit Rückgängig,
@@ -72,7 +74,7 @@
 
 import { inline_formel, markierbar, wickle, globale_regeln, setze_regeln, wende_regeln_an, entferne_alle } from './marker_wort.js';
 import { formel_eintraege, stelle_formeln_her, stelle_verweise_her, entferne_alle_formeln } from './marker_formel.js';
-import { druck_mit_markierungen, FARBEN } from './marker.js';
+import { druck_mit_markierungen, FARBEN, farbname, eigener_farbname, setze_farbnamen, NAME_MAX } from './marker.js';
 
 const SPEICHER_KEY = "skript_markierungen";
 const VERSION = 1;
@@ -194,15 +196,21 @@ function haenge_um() {
     });
 }
 
+function namen_jetzt() {
+    const n = {};
+    FARBEN.forEach(f => { const e = eigener_farbname(f.id); if (e) n[f.id] = e; });
+    return n;
+}
+
 function kopie() {
-    return JSON.parse(JSON.stringify({ lokal, global: globale_regeln(), formeln, notizen }));
+    return JSON.parse(JSON.stringify({ lokal, global: globale_regeln(), formeln, notizen, namen: namen_jetzt() }));
 }
 
 function speichere() {
     zeitgeber = null;
     nachziehen_sofort();
     if (zeitgeber) { clearTimeout(zeitgeber); zeitgeber = null; }   // nachziehen plante neu
-    const daten = { v: VERSION, lokal, global: globale_regeln(), formeln, notizen };
+    const daten = { v: VERSION, lokal, global: globale_regeln(), formeln, notizen, namen: namen_jetzt() };
     try { localStorage.setItem(SPEICHER_KEY, JSON.stringify(daten)); }
     catch (err) { console.warn("[marker] Speichern fehlgeschlagen:", err); }
 }
@@ -267,6 +275,7 @@ function setze_stand(st) {
     lokal = st.lokal;
     formeln = st.formeln;
     notizen = st.notizen || [];
+    setze_farbnamen(st.namen || {});
     setze_regeln(st.global);
     stelle_alles_neu_her();
     letzter = kopie();
@@ -302,7 +311,8 @@ export function anzahl_markierungen() {
 // Notizen bleiben: an Markierungen mit ihrem Zitat (NK1), freie ohnehin.
 export function alle_loeschen() {
     nachziehen_sofort();
-    neuer_stand({ lokal: [], global: [], formeln: [], notizen: kopie().notizen });
+    const st = kopie();
+    neuer_stand({ lokal: [], global: [], formeln: [], notizen: st.notizen, namen: st.namen });
 }
 
 export function entferne_markierung(id) {
@@ -333,6 +343,7 @@ export function importiere(text) {
         global: (Array.isArray(d.global) ? d.global : []).filter(e => gueltig(e) && typeof e.text === "string"),
         formeln: (Array.isArray(d.formeln) ? d.formeln : []).filter(e => gueltig(e) && typeof e.tex === "string" && typeof e.seite === "string"),
         notizen: (Array.isArray(d.notizen) ? d.notizen : []).filter(notiz_gueltig),
+        namen: d.namen && typeof d.namen === "object" ? d.namen : {},
     };
     nachziehen_sofort();
     const st = kopie();
@@ -344,6 +355,7 @@ export function importiere(text) {
     st.lokal = mische(st.lokal, neu.lokal);
     st.formeln = mische(st.formeln, neu.formeln);
     st.notizen = mische(st.notizen, neu.notizen);
+    st.namen = { ...st.namen, ...neu.namen };      // Namen aus der Datei gewinnen
     // global: gleicher Text in anderer Id ersetzt die alte Regel (wie beim Markieren)
     const texte = new Set(neu.global.map(g => g.text.toLowerCase()));
     st.global = mische(st.global.filter(g => !texte.has(g.text.toLowerCase())), neu.global);
@@ -374,21 +386,39 @@ export function setze_notiz(n) {
     const text = (n.text || "").replace(/\s+$/, "");
     const alt = notizen.find(m => m.id === n.id);
     if (alt ? alt.text === text : !text) return false;
+    kleine_aenderung(() => {
+        const jetzt = new Date().toISOString();
+        if (!text) notizen = notizen.filter(m => m.id !== n.id);
+        else if (alt) { alt.text = text; alt.geaendert = jetzt; if (n.zitat) alt.zitat = n.zitat; }
+        else {
+            const neu = { id: n.id, art: n.art, text, angelegt: jetzt, geaendert: jetzt };
+            if (n.art === "markierung") { neu.bezug = n.bezug; neu.zitat = n.zitat; }
+            notizen.push(neu);
+        }
+    }, "notiz");
+    return true;
+}
+
+// Eine Änderung ohne Markierungs-DOM (Notiz, Farbname): ein Rückgängig-
+// Schritt, aber kein Neuherstellen der Seiten.
+function kleine_aenderung(fn, quelle) {
     merke_vorher();
-    const jetzt = new Date().toISOString();
-    if (!text) notizen = notizen.filter(m => m.id !== n.id);
-    else if (alt) { alt.text = text; alt.geaendert = jetzt; if (n.zitat) alt.zitat = n.zitat; }
-    else {
-        const neu = { id: n.id, art: n.art, text, angelegt: jetzt, geaendert: jetzt };
-        if (n.art === "markierung") { neu.bezug = n.bezug; neu.zitat = n.zitat; }
-        notizen.push(neu);
-    }
+    fn();
     letzter = kopie();
     zeige_verlauf();
     plane_speichern();
-    melde_stand("notiz");
+    melde_stand(quelle);
+}
+
+// P13-N7: eigener Name einer Farbe; leer = wieder der Farbname.
+export function setze_farbname(id, name) {
+    nachziehen_sofort();
+    const n = String(name || "").trim().slice(0, NAME_MAX);
+    if (!FARBEN.some(f => f.id === id) || n === eigener_farbname(id)) return false;
+    kleine_aenderung(() => setze_farbnamen({ ...namen_jetzt(), [id]: n }), "namen");
     return true;
 }
+export { farbname };
 
 function bei_taste(e) {
     if (!(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey || (e.key || "").toLowerCase() !== "z") return;
@@ -488,6 +518,7 @@ function lade() {
         setze_regeln(Array.isArray(d.global) ? d.global : []);
         formeln = Array.isArray(d.formeln) ? d.formeln : [];
         notizen = Array.isArray(d.notizen) ? d.notizen.filter(notiz_gueltig) : [];
+        setze_farbnamen(d.namen && typeof d.namen === "object" ? d.namen : {});
     } catch (err) {
         // Nichts überschreiben, was sich nicht lesen ließ: zur Seite legen,
         // damit es von Hand (oder von einer späteren Version) zu retten ist.
